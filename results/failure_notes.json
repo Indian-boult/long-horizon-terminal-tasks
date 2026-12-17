@@ -1,0 +1,7 @@
+{
+  "sensor-data-reconciliation__ZwbpMVJ": [
+    "Not a model failure: the trial was stopped by the task's builder after 7 exploration episodes.",
+    "The remaining DeepSeek budget at that moment was kept for the config-migration trial.",
+    "It never wrote an output and was never graded; its cost (0.0074 USD) is counted in the totals."
+  ]
+}
