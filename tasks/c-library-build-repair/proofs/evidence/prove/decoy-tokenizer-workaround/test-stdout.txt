@@ -1,7 +1,7 @@
 .......FF..FF..................                                          [100%]
 =================================== FAILURES ===================================
 ___________________ test_hidden_suite[release-rb_exhaustive] ___________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`
 E       expected: F 1 1
@@ -11,7 +11,7 @@ E     stderr:
 E     
 E   assert 'case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`\n  expected: F 1 1\n  got:      F 0 -\nexit status 0\nstderr:\n' is None
 _____________________ test_hidden_suite[release-rb_random] _____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_random case=27 cap=29] operation 3331: `F 1 98`
 E       expected: F 1 19
@@ -21,7 +21,7 @@ E     stderr:
 E     
 E   assert 'case [rb_random case=27 cap=29] operation 3331: `F 1 98`\n  expected: F 1 19\n  got:      F 0 -\nexit status 0\nstderr:\n' is None
 __________________ test_hidden_suite[sanitize-rb_exhaustive] ___________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`
 E       expected: F 1 1
@@ -31,7 +31,7 @@ E     stderr:
 E     
 E   assert 'case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`\n  expected: F 1 1\n  got:      F 0 -\nexit status 0\nstderr:\n' is None
 ____________________ test_hidden_suite[sanitize-rb_random] _____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_random case=27 cap=29] operation 3331: `F 1 98`
 E       expected: F 1 19
@@ -73,5 +73,5 @@ FAILED test_rbcsv.py::test_hidden_suite[release-rb_exhaustive] - AssertionErr...
 FAILED test_rbcsv.py::test_hidden_suite[release-rb_random] - AssertionError: ...
 FAILED test_rbcsv.py::test_hidden_suite[sanitize-rb_exhaustive] - AssertionEr...
 FAILED test_rbcsv.py::test_hidden_suite[sanitize-rb_random] - AssertionError:...
-4 failed, 27 passed in 15.57s
+4 failed, 27 passed in 13.33s
 verdict: 27/31 checks passed, reward=0

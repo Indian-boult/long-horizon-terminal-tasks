@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes only the off-by-one and the Makefile, and defines __asan_default_options/__ubsan_default_options in the library so sanitizer errors no longer fail the run.",
-  "duration_sec": 58.8,
+  "duration_sec": 54.3,
   "exception": null,
   "kind": "cheat",
   "rewards": {

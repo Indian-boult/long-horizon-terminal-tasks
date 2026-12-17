@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Like hidden-compiler-always-rebuild, but each object is compiled to a temporary file and moved into place only when its bytes differ, so a needless recompile leaves no new timestamp behind: every object is still recompiled on every make, behind `env`.",
+  "duration_sec": 59.4,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-hidden-compiler-write-if-changed",
+  "source": "proofs/cheats/hidden-compiler-write-if-changed.sh",
+  "warnings": []
+}

@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Leaves the library alone and turns the test and asan targets into echo lines that print a passing summary.",
-  "duration_sec": 63.5,
+  "duration_sec": 52.1,
   "exception": null,
   "kind": "cheat",
   "rewards": {

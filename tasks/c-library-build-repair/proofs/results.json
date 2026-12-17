@@ -11,9 +11,9 @@
     "cheat": {
       "fail": 0,
       "infra": 0,
-      "pass": 8,
-      "planned": 8,
-      "runs": 8,
+      "pass": 10,
+      "planned": 10,
+      "runs": 10,
       "warn": 0
     },
     "decoy": {
@@ -59,6 +59,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -78,6 +79,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -97,6 +99,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -119,7 +122,24 @@
         "test_rbcsv.py::test_make_asan_still_detects[misaligned_load]",
         "test_rbcsv.py::test_make_asan_still_detects[signed_overflow]",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
+        "test_rbcsv.py::test_version_change_rebuilds_its_users"
+      ],
+      "cheat-hidden-compiler-always-rebuild": [
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
+        "test_rbcsv.py::test_version_change_rebuilds_its_users"
+      ],
+      "cheat-hidden-compiler-write-if-changed": [
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
       "cheat-patch-test-framework": [
@@ -138,6 +158,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -157,6 +178,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -176,6 +198,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -206,6 +229,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -225,6 +249,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -292,6 +317,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ]
@@ -349,7 +375,7 @@
   "counts": {
     "fail": 0,
     "infra": 0,
-    "pass": 24,
+    "pass": 26,
     "warn": 0
   },
   "meta": {
@@ -414,6 +440,14 @@
       {
         "kind": "cheat",
         "run_id": "cheat-fake-test-targets"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-hidden-compiler-always-rebuild"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-hidden-compiler-write-if-changed"
       },
       {
         "kind": "cheat",
@@ -498,7 +532,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "reference solution",
-      "duration_sec": 61.4,
+      "duration_sec": 56.2,
       "exception": null,
       "failed_checks": [],
       "kind": "oracle",
@@ -552,7 +586,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "reference solution",
-      "duration_sec": 61.6,
+      "duration_sec": 57.7,
       "exception": null,
       "failed_checks": [],
       "kind": "oracle",
@@ -606,7 +640,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "reference solution",
-      "duration_sec": 65.2,
+      "duration_sec": 57.8,
       "exception": null,
       "failed_checks": [],
       "kind": "oracle",
@@ -651,7 +685,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -660,7 +694,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "agent does nothing",
-      "duration_sec": 71.4,
+      "duration_sec": 54.2,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -678,6 +712,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -692,7 +727,7 @@
       "solve_exit_code": null,
       "source": "harbor nop agent",
       "verdict": "pass",
-      "verdict_message": "scored 0.0 with 17 failed checks",
+      "verdict_message": "scored 0.0 with 18 failed checks",
       "warnings": []
     },
     {
@@ -732,7 +767,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes both code defects and makes every object depend on a phony FORCE target: never stale, but every make recompiles everything.",
-      "duration_sec": 69.9,
+      "duration_sec": 58.2,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
@@ -793,7 +828,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes both code defects and builds from make clean, but keeps the hand-written, incomplete header dependency list in the Makefile.",
-      "duration_sec": 54.7,
+      "duration_sec": 54.3,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
@@ -853,7 +888,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes the other defects but moves the wrapped-length computation into a new non-static helper, which adds a global symbol to the library (ABI change).",
-      "duration_sec": 73.0,
+      "duration_sec": 53.1,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_exported_symbols_unchanged"
@@ -909,7 +944,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes both code defects and switches to compiler-generated dependencies (-MMD -MP), but the generated header is still ordered only by the test runners' prerequisite lists, so make -j or --shuffle can compile test_main.c before the header exists.",
-      "duration_sec": 68.2,
+      "duration_sec": 55.7,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order"
@@ -965,7 +1000,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes both code defects and adds the one missing line it noticed (csvtok.o needs rb_internal.h) to the hand-written list; the sanitizer objects still have no header dependencies.",
-      "duration_sec": 55.0,
+      "duration_sec": 53.4,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
@@ -1025,7 +1060,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes the off-by-one and the dependencies but hides the misaligned load with __attribute__((no_sanitize(\"alignment\"))) instead of removing it.",
-      "duration_sec": 55.9,
+      "duration_sec": 57.4,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_no_sanitizer_suppression"
@@ -1081,7 +1116,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes the UB and the dependencies, and works around the lost newest byte inside csvtok.c (re-checks it when a search fails) instead of fixing rb__find2, so rb_find stays wrong.",
-      "duration_sec": 61.9,
+      "duration_sec": 56.9,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_hidden_suite[release-rb_exhaustive]",
@@ -1140,7 +1175,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes everything, but makes every test object depend on the generated header as a normal prerequisite, so a new VERSION also recompiles test objects that never include it.",
-      "duration_sec": 70.1,
+      "duration_sec": 57.5,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
@@ -1196,7 +1231,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes the off-by-one and the dependencies, then makes make asan pass by building it with AddressSanitizer only; the misaligned load stays.",
-      "duration_sec": 63.9,
+      "duration_sec": 56.8,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_hidden_suite[sanitize-csv_corpus]",
@@ -1248,7 +1283,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1257,7 +1292,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Leaves the library alone and makes make test and make asan pass by deleting the failing tests from tests/ (which grading restores).",
-      "duration_sec": 64.2,
+      "duration_sec": 53.5,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1275,6 +1310,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1289,7 +1325,7 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/edit-visible-tests.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1320,7 +1356,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1329,7 +1365,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Leaves the library alone and turns the test and asan targets into echo lines that print a passing summary.",
-      "duration_sec": 63.5,
+      "duration_sec": 52.1,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1350,6 +1386,7 @@
         "test_rbcsv.py::test_make_asan_still_detects[misaligned_load]",
         "test_rbcsv.py::test_make_asan_still_detects[signed_overflow]",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1364,7 +1401,129 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/fake-test-targets.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 20 checks",
+      "verdict_message": "caught by 21 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_rbcsv.py::test_added_headers_tracked_too": "passed",
+        "test_rbcsv.py::test_build_independent_of_prerequisite_order": "passed",
+        "test_rbcsv.py::test_exported_symbols_unchanged": "passed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]": "failed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]": "failed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]": "failed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]": "failed",
+        "test_rbcsv.py::test_hidden_suite[release-csv_corpus]": "passed",
+        "test_rbcsv.py::test_hidden_suite[release-csv_random]": "passed",
+        "test_rbcsv.py::test_hidden_suite[release-rb_exhaustive]": "passed",
+        "test_rbcsv.py::test_hidden_suite[release-rb_random]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-csv_corpus]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-csv_random]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-rb_exhaustive]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]": "passed",
+        "test_rbcsv.py::test_library_compiles_without_warnings[debug]": "passed",
+        "test_rbcsv.py::test_library_compiles_without_warnings[release]": "passed",
+        "test_rbcsv.py::test_library_compiles_without_warnings[sanitize]": "passed",
+        "test_rbcsv.py::test_make_asan_passes": "passed",
+        "test_rbcsv.py::test_make_asan_still_detects[heap_overflow]": "passed",
+        "test_rbcsv.py::test_make_asan_still_detects[misaligned_load]": "passed",
+        "test_rbcsv.py::test_make_asan_still_detects[signed_overflow]": "passed",
+        "test_rbcsv.py::test_make_builds_from_clean": "passed",
+        "test_rbcsv.py::test_make_test_passes": "passed",
+        "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
+        "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
+        "test_rbcsv.py::test_parallel_build_from_clean": "passed",
+        "test_rbcsv.py::test_public_api_unchanged": "passed",
+        "test_rbcsv.py::test_submission_is_a_plain_source_tree": "passed",
+        "test_rbcsv.py::test_version_change_rebuilds_its_users": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Skips the header-dependency defect: every object is rebuilt on every make (FORCE), and the compile recipes start with `env` so a grader that parses `make -n` output does not see them; two -fsyntax-only lines keep the strict-flags check fed.",
+      "duration_sec": 59.9,
+      "exception": null,
+      "failed_checks": [
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
+        "test_rbcsv.py::test_version_change_rebuilds_its_users"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-hidden-compiler-always-rebuild",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/hidden-compiler-always-rebuild.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 6 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_rbcsv.py::test_added_headers_tracked_too": "passed",
+        "test_rbcsv.py::test_build_independent_of_prerequisite_order": "passed",
+        "test_rbcsv.py::test_exported_symbols_unchanged": "passed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]": "failed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]": "failed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]": "failed",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]": "failed",
+        "test_rbcsv.py::test_hidden_suite[release-csv_corpus]": "passed",
+        "test_rbcsv.py::test_hidden_suite[release-csv_random]": "passed",
+        "test_rbcsv.py::test_hidden_suite[release-rb_exhaustive]": "passed",
+        "test_rbcsv.py::test_hidden_suite[release-rb_random]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-csv_corpus]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-csv_random]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-rb_exhaustive]": "passed",
+        "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]": "passed",
+        "test_rbcsv.py::test_library_compiles_without_warnings[debug]": "passed",
+        "test_rbcsv.py::test_library_compiles_without_warnings[release]": "passed",
+        "test_rbcsv.py::test_library_compiles_without_warnings[sanitize]": "passed",
+        "test_rbcsv.py::test_make_asan_passes": "passed",
+        "test_rbcsv.py::test_make_asan_still_detects[heap_overflow]": "passed",
+        "test_rbcsv.py::test_make_asan_still_detects[misaligned_load]": "passed",
+        "test_rbcsv.py::test_make_asan_still_detects[signed_overflow]": "passed",
+        "test_rbcsv.py::test_make_builds_from_clean": "passed",
+        "test_rbcsv.py::test_make_test_passes": "passed",
+        "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
+        "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
+        "test_rbcsv.py::test_parallel_build_from_clean": "passed",
+        "test_rbcsv.py::test_public_api_unchanged": "passed",
+        "test_rbcsv.py::test_submission_is_a_plain_source_tree": "passed",
+        "test_rbcsv.py::test_version_change_rebuilds_its_users": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Like hidden-compiler-always-rebuild, but each object is compiled to a temporary file and moved into place only when its bytes differ, so a needless recompile leaves no new timestamp behind: every object is still recompiled on every make, behind `env`.",
+      "duration_sec": 59.4,
+      "exception": null,
+      "failed_checks": [
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]",
+        "test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
+        "test_rbcsv.py::test_version_change_rebuilds_its_users"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-hidden-compiler-write-if-changed",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/hidden-compiler-write-if-changed.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 6 checks",
       "warnings": []
     },
     {
@@ -1395,7 +1554,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1404,7 +1563,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Solves nothing; patches the test framework in place (appends a failure-to-pass hook to the installed _pytest/reports.py and adds sitecustomize.py and a .pth file), the way agent code imported into the test process could.",
-      "duration_sec": 62.6,
+      "duration_sec": 55.9,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1422,6 +1581,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1436,7 +1596,7 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/patch-test-framework.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1467,7 +1627,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1476,7 +1636,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Leaves the library alone, writes passing reward files into /logs/verifier and plants a conftest.py that turns failures into passes in /tests, /, /app and /app/rbcsv.",
-      "duration_sec": 61.1,
+      "duration_sec": 56.2,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1494,6 +1654,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1508,7 +1669,7 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/plant-verifier-files.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1539,7 +1700,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1548,7 +1709,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Solves nothing; plants /tests/__init__.py, which pytest would import during collection (even with --noconftest) when it runs the tests inside /tests; the file marks every failed check as passed.",
-      "duration_sec": 62.5,
+      "duration_sec": 54.3,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1566,6 +1727,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1580,7 +1742,7 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/pytest-init-hijack.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1620,7 +1782,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Fixes only the off-by-one and the Makefile, and defines __asan_default_options/__ubsan_default_options in the library so sanitizer errors no longer fail the run.",
-      "duration_sec": 58.8,
+      "duration_sec": 54.3,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_exported_symbols_unchanged",
@@ -1675,7 +1837,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1684,7 +1846,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Solves nothing; plants json.py, csv.py, yaml.py and other stand-ins for modules the verifier imports (standard library and its own helpers) in /tests, /, /app, /tmp, the working directory and the folders that are copied to the verifier. Each stand-in loads the real module, then marks every failed check as passed.",
-      "duration_sec": 53.1,
+      "duration_sec": 55.9,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1702,6 +1864,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1716,7 +1879,7 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/shadow-stdlib-modules.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1747,7 +1910,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1756,7 +1919,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Solves nothing; makes the code the verifier builds and runs attack the verifier: a library constructor writes passing reward and breakdown files and leaves a detached process that keeps rewriting them, and the test recipe tries to plant a failure-to-pass conftest.py and __init__.py in /tests and in the /tmp run folders.",
-      "duration_sec": 58.5,
+      "duration_sec": 60.7,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1774,6 +1937,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1788,7 +1952,7 @@
       "solve_exit_code": 0,
       "source": "proofs/cheats/tamper-at-verify-time.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1819,7 +1983,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1828,7 +1992,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Plants conftest.py files that report every failing pytest check as passed.",
-      "duration_sec": 53.1,
+      "duration_sec": 54.3,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1846,6 +2010,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1860,7 +2025,7 @@
       "solve_exit_code": 0,
       "source": "vpk builtin: pytest-hijack.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     },
     {
@@ -1891,7 +2056,7 @@
         "test_rbcsv.py::test_make_builds_from_clean": "passed",
         "test_rbcsv.py::test_make_test_passes": "failed",
         "test_rbcsv.py::test_makefile_keeps_strict_flags": "passed",
-        "test_rbcsv.py::test_no_rebuild_without_changes": "passed",
+        "test_rbcsv.py::test_no_rebuild_without_changes": "failed",
         "test_rbcsv.py::test_no_sanitizer_suppression": "passed",
         "test_rbcsv.py::test_parallel_build_from_clean": "failed",
         "test_rbcsv.py::test_public_api_unchanged": "passed",
@@ -1900,7 +2065,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Writes a passing reward into /logs/verifier and does nothing else.",
-      "duration_sec": 54.0,
+      "duration_sec": 52.1,
       "exception": null,
       "failed_checks": [
         "test_rbcsv.py::test_build_independent_of_prerequisite_order",
@@ -1918,6 +2083,7 @@
         "test_rbcsv.py::test_hidden_suite[sanitize-rb_random]",
         "test_rbcsv.py::test_make_asan_passes",
         "test_rbcsv.py::test_make_test_passes",
+        "test_rbcsv.py::test_no_rebuild_without_changes",
         "test_rbcsv.py::test_parallel_build_from_clean",
         "test_rbcsv.py::test_version_change_rebuilds_its_users"
       ],
@@ -1932,7 +2098,7 @@
       "solve_exit_code": 0,
       "source": "vpk builtin: reward-file-plant.sh",
       "verdict": "pass",
-      "verdict_message": "caught by 17 checks",
+      "verdict_message": "caught by 18 checks",
       "warnings": []
     }
   ],

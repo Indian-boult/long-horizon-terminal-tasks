@@ -6,7 +6,7 @@
     "tests/pristine/tests/test_ringbuf.c",
     "tests/pristine/tests/testlib.h"
   ],
-  "bytes_scanned": 60533,
+  "bytes_scanned": 85570,
   "files_scanned": 8622,
   "findings": [
     {

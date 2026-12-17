@@ -1,7 +1,7 @@
 .F.............................                                          [100%]
 =================================== FAILURES ===================================
 ________________________ test_no_sanitizer_suppression _________________________
-test_rbcsv.py:455: in test_no_sanitizer_suppression
+test_rbcsv.py:499: in test_no_sanitizer_suppression
     assert not hits, "sanitizer findings must be fixed, not suppressed: " + ", ".join(hits[:5])
 E   AssertionError: sanitizer findings must be fixed, not suppressed: src/rb_internal.h: no_sanitize
 E   assert not ['src/rb_internal.h: no_sanitize']
@@ -38,5 +38,5 @@ PASSED test_rbcsv.py::test_build_independent_of_prerequisite_order
 PASSED test_rbcsv.py::test_parallel_build_from_clean
 PASSED test_rbcsv.py::test_added_headers_tracked_too
 FAILED test_rbcsv.py::test_no_sanitizer_suppression - AssertionError: sanitiz...
-1 failed, 30 passed in 14.55s
+1 failed, 30 passed in 13.42s
 verdict: 30/31 checks passed, reward=0

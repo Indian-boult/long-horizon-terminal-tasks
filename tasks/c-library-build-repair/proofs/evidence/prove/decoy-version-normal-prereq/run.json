@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes everything, but makes every test object depend on the generated header as a normal prerequisite, so a new VERSION also recompiles test objects that never include it.",
-  "duration_sec": 70.1,
+  "duration_sec": 57.5,
   "exception": null,
   "kind": "decoy",
   "rewards": {

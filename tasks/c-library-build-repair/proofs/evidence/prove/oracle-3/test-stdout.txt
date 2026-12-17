@@ -32,5 +32,5 @@ PASSED test_rbcsv.py::test_version_change_rebuilds_its_users
 PASSED test_rbcsv.py::test_build_independent_of_prerequisite_order
 PASSED test_rbcsv.py::test_parallel_build_from_clean
 PASSED test_rbcsv.py::test_added_headers_tracked_too
-31 passed in 15.64s
+31 passed in 13.43s
 verdict: 31/31 checks passed, reward=1

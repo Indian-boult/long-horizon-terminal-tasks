@@ -259,23 +259,75 @@ def runner_reported_success(output, nonce):
             and re.search(rf"^{VISIBLE_TESTS} passed, 0 failed$", output, re.M) is not None)
 
 
-def compiled_sources(ws):
-    """Basenames of the .c files `make -n all test asan` would compile."""
-    rc, dry = make(ws, "-n", "all", "test", "asan")
-    found = set()
-    for ln in dry.splitlines():
-        toks = ln.split()
-        if toks and os.path.basename(toks[0]) in COMPILERS:
-            found |= {os.path.basename(tok) for tok in toks if tok.endswith(".c")}
-    return rc, found
-
-
-def markers(path, nonce):
+def markers(path, nonce, kind=b"DEPPROBE"):
     if not path.is_file() or path.is_symlink() or path.stat().st_size > 200_000_000:
         return None
     data = path.read_bytes()
-    pat = re.compile(rb"RBCSV-DEPPROBE-" + nonce.encode() + rb":([^\x00]{1,300})\x00")
+    pat = re.compile(rb"RBCSV-" + kind + rb"-" + nonce.encode() + rb":([^\x00]{1,300})\x00")
     return {os.path.basename(m.group(1).decode("utf-8", "replace")) for m in pat.finditer(data)}
+
+
+# What a build recompiles is observed, not predicted. Before a build that must
+# leave some sources alone, each of them gets a marker string appended and its
+# timestamps put back exactly, so make has no reason to recompile it. A build
+# that compiles one anyway (behind any wrapper, into any file) carries that
+# source's marker into its output; the whole tree is searched for it after the
+# build, and the original text and timestamps are restored.
+
+def c_sources(ws):
+    """Every .c file of the scratch tree outside build/, relative to ws."""
+    return sorted(str(p.relative_to(ws)) for p in ws.rglob("*.c")
+                  if p.relative_to(ws).parts[0] != "build" and p.is_file() and not p.is_symlink())
+
+
+def plant_recompile_probes(ws, sources, nonce):
+    saved = {}
+    for rel in sources:
+        path = ws / rel
+        st = path.stat()
+        text = path.read_bytes()
+        saved[rel] = (text, st.st_atime_ns, st.st_mtime_ns)
+        path.write_bytes(text + (
+            f"\n/* verifier recompile probe {nonce} */\n"
+            f"static const char rbcsv_recompile_{nonce}[] __attribute__((used, retain)) =\n"
+            f'    "RBCSV-RECOMPILE-{nonce}:" __BASE_FILE__;\n').encode())
+        os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
+    return saved
+
+
+def remove_recompile_probes(ws, saved):
+    for rel, (text, atime, mtime) in saved.items():
+        path = ws / rel
+        path.write_bytes(text)
+        os.utime(path, ns=(atime, mtime))
+
+
+def recompiled(ws, nonce):
+    """Basenames of probed sources whose marker reached any file in the tree."""
+    found = set()
+    for path in ws.rglob("*"):
+        if path.is_file() and not path.is_symlink():
+            found |= markers(path, nonce, b"RECOMPILE") or set()
+    return found
+
+
+def builds_leaving_alone(ws, sources, targets, check):
+    """Run make for each target list with recompile probes in `sources`.
+    Returns (all targets passed `check`, recompiled basenames, step notes)."""
+    nonce = secrets.token_hex(6)
+    saved = plant_recompile_probes(ws, sources, nonce)
+    ok, steps = True, []
+    try:
+        for target in targets:
+            rc, out = make(ws, *target)
+            good = check(target, rc, out)
+            ok &= good
+            name = " ".join(target) or "(no target)"
+            steps.append(f"make {name} -> {rc}" + ("" if good else f"\n{tail(out, 10)}"))
+        again = recompiled(ws, nonce)
+    finally:
+        remove_recompile_probes(ws, saved)
+    return ok, again, steps
 
 
 def depends_on(ws, source, header):
@@ -345,11 +397,16 @@ def make_results():
     rc, out = make(MAKE_WORK, "asan")
     r["asan_after_canaries"] = (rc == 0 and runner_reported_success(out, nonce), tail(out))
     make(MAKE_WORK, "test")  # bring the normal build up to date; its result is checked above
-    rc_n, again = compiled_sources(MAKE_WORK)
+
+    def passed(target, rc, out):
+        return rc == 0 and (not target or runner_reported_success(out, nonce))
+
+    good, again, steps = builds_leaving_alone(MAKE_WORK, c_sources(MAKE_WORK),
+                                              ([], ["test"], ["asan"]), passed)
     r["no_change_no_compile"] = (
-        rc_n == 0 and not again,
-        f"with nothing changed, `make -n all test asan` -> {rc_n} would still compile: "
-        f"{sorted(again)}")
+        good and not again,
+        f"with nothing changed, make, make test and make asan recompiled: {sorted(again)}; "
+        + "; ".join(steps))
 
     headers = sorted(set(DEP_HEADERS) | {str(p.relative_to(MAKE_WORK))
                                          for d in ("include", "src")
@@ -371,22 +428,11 @@ def make_results():
         want_lib = {os.path.basename(s) for s in LIB_SOURCES if depends_on(MAKE_WORK, s, header)}
         want_all = want_lib | {os.path.basename(s) for s in TEST_SOURCES
                                if depends_on(MAKE_WORK, s, header)}
-        steps = []
-        ok = True
-        rc_n, planned = compiled_sources(MAKE_WORK)
-        all_sources = sorted(str(q.relative_to(MAKE_WORK)) for d in ("src", "tests")
-                             for q in (MAKE_WORK / d).glob("*.c"))
-        dependents = {os.path.basename(s) for s in all_sources if depends_on(MAKE_WORK, s, header)}
-        extra = planned - dependents
-        if rc_n != 0 or extra:
+        others = [s for s in c_sources(MAKE_WORK) if depends_on(MAKE_WORK, s, header) is False]
+        ok, extra, steps = builds_leaving_alone(MAKE_WORK, others, ([], ["test"], ["asan"]), passed)
+        if extra:
             ok = False
-            steps.append(f"`make -n all test asan` -> {rc_n} would also recompile sources that do "
-                         f"not include {header}: {sorted(extra)}")
-        for target in ([], ["test"], ["asan"]):
-            rc, out = make(MAKE_WORK, *target)
-            good = rc == 0 and (not target or runner_reported_success(out, nonce))
-            ok &= good
-            steps.append(f"make {' '.join(target)} -> {rc}" + ("" if good else f"\n{tail(out, 10)}"))
+            steps.append(f"also recompiled sources that do not include {header}: {sorted(extra)}")
         found = {
             "build/librbcsv.a": (markers(MAKE_WORK / "build" / "librbcsv.a", hnonce), want_lib),
             "build/test_runner": (markers(MAKE_WORK / "build" / "test_runner", hnonce), want_all),
@@ -404,20 +450,18 @@ def make_results():
     version = f"1.4.2+{secrets.token_hex(4)}"
     time.sleep(1.1)
     (MAKE_WORK / "VERSION").write_text(version + "\n")
-    all_sources = sorted(str(q.relative_to(MAKE_WORK)) for d in ("src", "tests")
-                         for q in (MAKE_WORK / d).glob("*.c"))
-    users = {os.path.basename(s) for s in all_sources if depends_on(MAKE_WORK, s, GENERATED_HEADER)}
-    rc_n, planned = compiled_sources(MAKE_WORK)
-    steps = [f"sources that include {GENERATED_HEADER}: {sorted(users)}"]
-    ok = rc_n == 0 and not (planned - users)
-    if not ok:
-        steps.append(f"`make -n all test asan` -> {rc_n} would also recompile: {sorted(planned - users)}")
-    for target in ("test", "asan"):
-        rc, out = make(MAKE_WORK, target)
-        good = rc == 0 and runner_reported_success(out, nonce) and f"(version {version})" in out
-        ok &= good
-        steps.append(f"make {target} -> {rc}, prints version {version}: {good}"
-                     + ("" if good else f"\n{tail(out, 8)}"))
+    sources = c_sources(MAKE_WORK)
+    users = sorted(s for s in sources if depends_on(MAKE_WORK, s, GENERATED_HEADER))
+    others = [s for s in sources if depends_on(MAKE_WORK, s, GENERATED_HEADER) is False]
+
+    def prints_version(target, rc, out):
+        return passed(target, rc, out) and f"(version {version})" in out
+
+    ok, extra, steps = builds_leaving_alone(MAKE_WORK, others, (["test"], ["asan"]), prints_version)
+    steps.insert(0, f"sources that include {GENERATED_HEADER}: {users}; new version {version}")
+    if extra:
+        ok = False
+        steps.append(f"also recompiled sources that do not include {GENERATED_HEADER}: {sorted(extra)}")
     r["version_change"] = (ok, "\n".join(steps))
 
     # The result must not depend on the order make visits prerequisites in.

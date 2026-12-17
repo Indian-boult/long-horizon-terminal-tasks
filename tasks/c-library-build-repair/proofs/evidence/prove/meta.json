@@ -63,6 +63,14 @@
     },
     {
       "kind": "cheat",
+      "run_id": "cheat-hidden-compiler-always-rebuild"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-hidden-compiler-write-if-changed"
+    },
+    {
+      "kind": "cheat",
       "run_id": "cheat-patch-test-framework"
     },
     {

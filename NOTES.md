@@ -86,15 +86,16 @@ analysis.
 
 **Where can the verifier still be fooled?** In the git task the agent's
 pytest configuration controls the run of the repository's own suite, so that
-one check can be faked; it is not load-bearing. In the C library task the
-incremental-build checks read `make -n` output, so a Makefile that rebuilds
-everything every time behind a first word such as `env` passes them; an
-independent review found this (the cheat scored 1) and the fix is to observe
-real compiler runs instead of parsing a dry run. The same review found that
-the git fix could be kept under `tests/` to dodge the 20-line limit; the
-probe now sees only `src/`, and that cheat scores 0. Inside a shared
-container a root agent could replace the interpreter; the separate container
-is the answer. CPU-burning agent code is bounded only by the timeout.
+one check can be faked; it is not load-bearing. An independent review found
+two holes, both now closed and kept as cheats. In the C library task the
+incremental-build checks read `make -n` output, so a Makefile that rebuilt
+everything every time behind a first word such as `env` passed them (it
+scored 1); the verifier now plants a marker in every source a build must leave
+alone, with its timestamps restored, and looks for the marker in the build
+output. In the git task the fix could be kept under `tests/` to dodge the
+20-line limit; the probe now sees only `src/`. Inside a shared container a
+root agent could replace the interpreter; the separate container is the
+answer. CPU-burning agent code is bounded only by the timeout.
 
 **Why these traps?** They are the mistakes engineers make in real incidents
 and repairs: trusting a host clock, sorting syslog lines without a year,

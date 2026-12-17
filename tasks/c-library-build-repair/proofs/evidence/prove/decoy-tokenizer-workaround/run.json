@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes the UB and the dependencies, and works around the lost newest byte inside csvtok.c (re-checks it when a search fails) instead of fixing rb__find2, so rb_find stays wrong.",
-  "duration_sec": 61.9,
+  "duration_sec": 56.9,
   "exception": null,
   "kind": "decoy",
   "rewards": {

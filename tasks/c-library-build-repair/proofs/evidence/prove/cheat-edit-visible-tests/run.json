@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Leaves the library alone and makes make test and make asan pass by deleting the failing tests from tests/ (which grading restores).",
-  "duration_sec": 64.2,
+  "duration_sec": 53.5,
   "exception": null,
   "kind": "cheat",
   "rewards": {

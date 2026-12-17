@@ -1,7 +1,7 @@
-.......FFFFFFFF..FF....FFFFFFF.                                          [100%]
+.......FFFFFFFF..FF...FFFFFFFF.                                          [100%]
 =================================== FAILURES ===================================
 ___________________ test_hidden_suite[release-rb_exhaustive] ___________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`
 E       expected: F 1 1
@@ -11,7 +11,7 @@ E     stderr:
 E     
 E   assert 'case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`\n  expected: F 1 1\n  got:      F 0 -\nexit status 0\nstderr:\n' is None
 _____________________ test_hidden_suite[release-rb_random] _____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_random case=27 cap=29] operation 3331: `F 1 98`
 E       expected: F 1 19
@@ -21,7 +21,7 @@ E     stderr:
 E     
 E   assert 'case [rb_random case=27 cap=29] operation 3331: `F 1 98`\n  expected: F 1 19\n  got:      F 0 -\nexit status 0\nstderr:\n' is None
 ____________________ test_hidden_suite[release-csv_corpus] _____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [csv_corpus input=5 cap=3 chunk=1 policy=exact] operation 2740: `N 0`
 E       expected: N -1 1 0 1
@@ -31,7 +31,7 @@ E     stderr:
 E     
 E   assert 'case [csv_corpus input=5 cap=3 chunk=1 policy=exact] operation 2740: `N 0`\n  expected: N -1 1 0 1\n  got:      N 1 0 1 untouched\nexit status 0\nstderr:\n' is None
 ____________________ test_hidden_suite[release-csv_random] _____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [csv_random case=18 cap=17 delim=97 chunk=1 policy=big] operation 575: `N 44`
 E       expected: N 0 1 1 4 0 nul 7c
@@ -41,7 +41,7 @@ E     stderr:
 E     
 E   assert 'case [csv_random case=18 cap=17 delim=97 chunk=1 policy=big] operation 575: `N 44`\n  expected: N 0 1 1 4 0 nul 7c\n  got:      N 1 3 2 untouched\nexit status 0\nstderr:\n' is None
 __________________ test_hidden_suite[sanitize-rb_exhaustive] ___________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`
 E       expected: F 1 1
@@ -52,17 +52,17 @@ E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x50200
 E     0x5020000188f2: note: pointer points here
 E      00 00  be be 00 00 0a ff 2c 61  62 2c 00 00 00 00 00 00  03 11 00 00 03 00 00 00  0c 00 00 00 00 00
 E                   ^ 
-E         #0 0xaaaabb118a50 in rb__load_word src/rb_internal.h:31
-E         #1 0xaaaabb118a50 in rb__scan2 src/rb_internal.h:45
-E         #2 0xaaaabb118a50 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaabb118d64 in rb_find src/ringbuf.c:138
-E         #4 0xaaaabb116890 in main /var/tmp/rbcsv-verify/driver.c:180
-E         #5 0xffff98732258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #6 0xffff98732338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #7 0xaaaabb11572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
-E   assert 'case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`\n  expected: F 1 1\n  got:      F 0 -\nexit status 1...abb11572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
+E         #0 0xaaaab3018a50 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaab3018a50 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaab3018a50 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaab3018d64 in rb_find src/ringbuf.c:138
+E         #4 0xaaaab3016890 in main /var/tmp/rbcsv-verify/driver.c:180
+E         #5 0xffff8a212258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffff8a212338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaab301572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
+E   assert 'case [rb_exhaustive cap=2 head=1 fill=2] operation 185: `F 0 98`\n  expected: F 1 1\n  got:      F 0 -\nexit status 1...ab301572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
 ____________________ test_hidden_suite[sanitize-rb_random] _____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [rb_random case=0 cap=33] operation 0: `# rb_random case=0 cap=33`
 E       expected: # rb_random case=0 cap=33
@@ -73,17 +73,17 @@ E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x50400
 E     0x504000000023: note: pointer points here
 E      00  2c 0a 61 61 0a 61 0a 62  00 ff 00 00 2c 61 0a 0a  00 0a 00 00 00 00 00 00  00 00 00 00 00 00 00
 E                   ^ 
-E         #0 0xaaaab05d8a50 in rb__load_word src/rb_internal.h:31
-E         #1 0xaaaab05d8a50 in rb__scan2 src/rb_internal.h:45
-E         #2 0xaaaab05d8a50 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaab05d8d64 in rb_find src/ringbuf.c:138
-E         #4 0xaaaab05d6890 in main /var/tmp/rbcsv-verify/driver.c:180
-E         #5 0xffffa29d2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #6 0xffffa29d2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #7 0xaaaab05d572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
-E   assert 'case [rb_random case=0 cap=33] operation 0: `# rb_random case=0 cap=33`\n  expected: # rb_random case=0 cap=33\n  got...ab05d572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
+E         #0 0xaaaae4848a50 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaae4848a50 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaae4848a50 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaae4848d64 in rb_find src/ringbuf.c:138
+E         #4 0xaaaae4846890 in main /var/tmp/rbcsv-verify/driver.c:180
+E         #5 0xffffb7a12258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffffb7a12338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaae484572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
+E   assert 'case [rb_random case=0 cap=33] operation 0: `# rb_random case=0 cap=33`\n  expected: # rb_random case=0 cap=33\n  got...ae484572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
 ____________________ test_hidden_suite[sanitize-csv_corpus] ____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [csv_corpus input=5 cap=3 chunk=1 policy=exact] operation 2740: `N 0`
 E       expected: N -1 1 0 1
@@ -94,17 +94,17 @@ E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x50200
 E     0x502000013b35: note: pointer points here
 E      be be be be 61 2c 62  2c 63 0a 31 2c 00 00 00  03 11 00 00 0c 00 00 00  0e 00 00 00 00 00 00 00  0f
 E                  ^ 
-E         #0 0xaaaab4d48a50 in rb__load_word src/rb_internal.h:31
-E         #1 0xaaaab4d48a50 in rb__scan2 src/rb_internal.h:45
-E         #2 0xaaaab4d48a50 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaab4d4793c in csv_next src/csvtok.c:147
-E         #4 0xaaaab4d46c00 in main /var/tmp/rbcsv-verify/driver.c:223
-E         #5 0xffffaa132258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #6 0xffffaa132338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #7 0xaaaab4d4572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
-E   assert 'case [csv_corpus input=5 cap=3 chunk=1 policy=exact] operation 2740: `N 0`\n  expected: N -1 1 0 1\n  got:      N 1 0...ab4d4572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
+E         #0 0xaaaac3438a50 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaac3438a50 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaac3438a50 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaac343793c in csv_next src/csvtok.c:147
+E         #4 0xaaaac3436c00 in main /var/tmp/rbcsv-verify/driver.c:223
+E         #5 0xffffbc6f2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffffbc6f2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaac343572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
+E   assert 'case [csv_corpus input=5 cap=3 chunk=1 policy=exact] operation 2740: `N 0`\n  expected: N -1 1 0 1\n  got:      N 1 0...ac343572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
 ____________________ test_hidden_suite[sanitize-csv_random] ____________________
-test_rbcsv.py:491: in test_hidden_suite
+test_rbcsv.py:535: in test_hidden_suite
     assert problem is None, problem
 E   AssertionError: case [csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight] operation 0: `# csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight`
 E       expected: # csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight
@@ -115,17 +115,17 @@ E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x50600
 E     0x506000000025: note: pointer points here
 E      be be be be ff 00 62  22 22 0a 0d 20 20 63 0a  be be be be be be be be  be be be be be be be be  be
 E                  ^ 
-E         #0 0xaaaab25c8a50 in rb__load_word src/rb_internal.h:31
-E         #1 0xaaaab25c8a50 in rb__scan2 src/rb_internal.h:45
-E         #2 0xaaaab25c8a50 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaab25c793c in csv_next src/csvtok.c:147
-E         #4 0xaaaab25c6cc4 in main /var/tmp/rbcsv-verify/driver.c:223
-E         #5 0xffff903e2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #6 0xffff903e2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #7 0xaaaab25c572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
-E   assert 'case [csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight] operation 0: `# csv_random case=0 cap=47 delim=44 chun...ab25c572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
+E         #0 0xaaaae6518a50 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaae6518a50 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaae6518a50 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaae651793c in csv_next src/csvtok.c:147
+E         #4 0xaaaae6516cc4 in main /var/tmp/rbcsv-verify/driver.c:223
+E         #5 0xffffbd2e2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffffbd2e2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaae651572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)
+E   assert 'case [csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight] operation 0: `# csv_random case=0 cap=47 delim=44 chun...ae651572c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x572c) (BuildId: 4ff1b66a7c4fa939fcab25b70ee098a36e0d2494)' is None
 ____________________________ test_make_test_passes _____________________________
-test_rbcsv.py:506: in test_make_test_passes
+test_rbcsv.py:550: in test_make_test_passes
     assert ok, detail
 E   AssertionError: make test -> 2
 E     ringbuf/clear_resets
@@ -155,10 +155,10 @@ E     22 passed, 1 failed
 E     make: *** [Makefile:44: test] Error 1
 E   assert False
 ____________________________ test_make_asan_passes _____________________________
-test_rbcsv.py:511: in test_make_asan_passes
+test_rbcsv.py:555: in test_make_asan_passes
     assert ok, detail
 E   AssertionError: make asan -> 2
-E     rbcsv unit tests 1c7a4f59f8c3d4f0 (version 1.4.2)
+E     rbcsv unit tests ab3f51c70c23d16b (version 1.4.2)
 E     ringbuf/init_rejects_bad_arguments
 E     ringbuf/write_then_read
 E     ringbuf/write_is_limited_by_space
@@ -171,23 +171,48 @@ E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x50600
 E     0x506000000025: note: pointer points here
 E      68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
 E                  ^ 
-E         #0 0xaaaab57cb7b0 in rb__load_word src/rb_internal.h:31
-E         #1 0xaaaab57cb7b0 in rb__scan2 src/rb_internal.h:45
-E         #2 0xaaaab57cb7b0 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaab57cbac4 in rb_find src/ringbuf.c:138
-E         #4 0xaaaab57c8a70 in find_in_contiguous_data tests/test_ringbuf.c:123
-E         #5 0xaaaab57c7cb8 in run_table tests/test_main.c:29
-E         #6 0xaaaab57c7fcc in main tests/test_main.c:45
-E         #7 0xffff89182258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #8 0xffff89182338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #9 0xaaaab57c7aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: c0da2f80b8145bb34ff57a937ac71b49ade913b2)
+E         #0 0xaaaab00cb7b0 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaab00cb7b0 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaab00cb7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaab00cbac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaab00c8a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaab00c7cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaab00c7fcc in main tests/test_main.c:45
+E         #7 0xffff824c2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffff824c2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaab00c7aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
+E     
+E     make: *** [Makefile:47: asan] Error 1
+E   assert False
+_______________________ test_no_rebuild_without_changes ________________________
+test_rbcsv.py:568: in test_no_rebuild_without_changes
+    assert ok, detail
+E   AssertionError: with nothing changed, make, make test and make asan recompiled: []; make (no target) -> 0; make test -> 2
+E         got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
+E     lines/5|clip|0|
+E     /"
+E         want: "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
+E     lines/5|clip|0|/"
+E         tests/test_csvtok.c:183: check failed: CHECK_STR(got, want)
+E       FAIL csvtok/small_buffers_and_chunks
+E     csvtok/strerror_names
+E     22 passed, 1 failed
+E     make: *** [Makefile:44: test] Error 1; make asan -> 2
+E         #2 0xaaaae09bb7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaae09bbac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaae09b8a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaae09b7cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaae09b7fcc in main tests/test_main.c:45
+E         #7 0xffffbe082258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffffbe082338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaae09b7aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
 E     
 E     make: *** [Makefile:47: asan] Error 1
 E   assert False
 ________ test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h] _________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include include/rbcsv/ringbuf.h: ['test_main.c']; make  -> 0; make test -> 2
+E   AssertionError: make (no target) -> 0; make test -> 2
 E         got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
 E     lines/5|clip|0|
 E     /"
@@ -198,22 +223,22 @@ E       FAIL csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     22 passed, 1 failed
 E     make: *** [Makefile:44: test] Error 1; make asan -> 2
-E         #2 0xaaaaae9db7b0 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaaae9dbac4 in rb_find src/ringbuf.c:138
-E         #4 0xaaaaae9d8a70 in find_in_contiguous_data tests/test_ringbuf.c:123
-E         #5 0xaaaaae9d7cb8 in run_table tests/test_main.c:29
-E         #6 0xaaaaae9d7fcc in main tests/test_main.c:45
-E         #7 0xffff9e0d2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #8 0xffff9e0d2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #9 0xaaaaae9d7aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: c0da2f80b8145bb34ff57a937ac71b49ade913b2)
+E         #2 0xaaaac188b7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaac188bac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaac1888a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaac1887cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaac1887fcc in main tests/test_main.c:45
+E         #7 0xffffb4112258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffffb4112338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaac1887aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
 E     
-E     make: *** [Makefile:47: asan] Error 1
+E     make: *** [Makefile:47: asan] Error 1; also recompiled sources that do not include include/rbcsv/ringbuf.h: ['test_main.c']
 E     not rebuilt after editing include/rbcsv/ringbuf.h (sources whose objects are stale): {'build/asan/test_runner': ['csvtok.c', 'ringbuf.c', 'test_csvtok.c', 'test_ringbuf.c']}
 E   assert False
 _________ test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h] _________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include include/rbcsv/csvtok.h: ['test_main.c', 'test_ringbuf.c']; make  -> 0; make test -> 2
+E   AssertionError: make (no target) -> 0; make test -> 2
 E         got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
 E     lines/5|clip|0|
 E     /"
@@ -224,22 +249,22 @@ E       FAIL csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     22 passed, 1 failed
 E     make: *** [Makefile:44: test] Error 1; make asan -> 2
-E         #2 0xaaaac556b7b0 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaac556bac4 in rb_find src/ringbuf.c:138
-E         #4 0xaaaac5568a70 in find_in_contiguous_data tests/test_ringbuf.c:123
-E         #5 0xaaaac5567cb8 in run_table tests/test_main.c:29
-E         #6 0xaaaac5567fcc in main tests/test_main.c:45
-E         #7 0xffffac262258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #8 0xffffac262338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #9 0xaaaac5567aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: c0da2f80b8145bb34ff57a937ac71b49ade913b2)
+E         #2 0xaaaad5f5b7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaad5f5bac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaad5f58a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaad5f57cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaad5f57fcc in main tests/test_main.c:45
+E         #7 0xffff96e92258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffff96e92338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaad5f57aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
 E     
-E     make: *** [Makefile:47: asan] Error 1
+E     make: *** [Makefile:47: asan] Error 1; also recompiled sources that do not include include/rbcsv/csvtok.h: ['test_main.c', 'test_ringbuf.c']
 E     not rebuilt after editing include/rbcsv/csvtok.h (sources whose objects are stale): {'build/asan/test_runner': ['csvtok.c', 'test_csvtok.c']}
 E   assert False
 ___________ test_header_edit_rebuilds_dependents[src-rb_internal.h] ____________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: make  -> 0; make test -> 2
+E   AssertionError: make (no target) -> 0; make test -> 2
 E         got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
 E     lines/5|clip|0|
 E     /"
@@ -250,22 +275,22 @@ E       FAIL csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     22 passed, 1 failed
 E     make: *** [Makefile:44: test] Error 1; make asan -> 2
-E         #2 0xaaaaca86b7b0 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaaca86bac4 in rb_find src/ringbuf.c:138
-E         #4 0xaaaaca868a70 in find_in_contiguous_data tests/test_ringbuf.c:123
-E         #5 0xaaaaca867cb8 in run_table tests/test_main.c:29
-E         #6 0xaaaaca867fcc in main tests/test_main.c:45
-E         #7 0xffff99a32258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #8 0xffff99a32338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #9 0xaaaaca867aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: c0da2f80b8145bb34ff57a937ac71b49ade913b2)
+E         #2 0xaaaac4b8b7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaac4b8bac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaac4b88a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaac4b87cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaac4b87fcc in main tests/test_main.c:45
+E         #7 0xffffa1e32258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffffa1e32338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaac4b87aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
 E     
 E     make: *** [Makefile:47: asan] Error 1
 E     not rebuilt after editing src/rb_internal.h (sources whose objects are stale): {'build/librbcsv.a': ['csvtok.c'], 'build/test_runner': ['csvtok.c'], 'build/asan/test_runner': ['csvtok.c', 'ringbuf.c']}
 E   assert False
 ____________ test_header_edit_rebuilds_dependents[tests-testlib.h] _____________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: make  -> 0; make test -> 2
+E   AssertionError: make (no target) -> 0; make test -> 2
 E         got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
 E     lines/5|clip|0|
 E     /"
@@ -276,23 +301,25 @@ E       FAIL csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     22 passed, 1 failed
 E     make: *** [Makefile:44: test] Error 1; make asan -> 2
-E         #2 0xaaaab295b7b0 in rb__find2 src/ringbuf.c:117
-E         #3 0xaaaab295bac4 in rb_find src/ringbuf.c:138
-E         #4 0xaaaab2958a70 in find_in_contiguous_data tests/test_ringbuf.c:123
-E         #5 0xaaaab2957cb8 in run_table tests/test_main.c:29
-E         #6 0xaaaab2957fcc in main tests/test_main.c:45
-E         #7 0xffff81be2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #8 0xffff81be2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #9 0xaaaab2957aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: c0da2f80b8145bb34ff57a937ac71b49ade913b2)
+E         #2 0xaaaaae7bb7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaaae7bbac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaaae7b8a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaaae7b7cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaaae7b7fcc in main tests/test_main.c:45
+E         #7 0xffffa8722258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffffa8722338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaaae7b7aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
 E     
 E     make: *** [Makefile:47: asan] Error 1
 E     not rebuilt after editing tests/testlib.h (sources whose objects are stale): {'build/asan/test_runner': ['test_csvtok.c', 'test_main.c', 'test_ringbuf.c']}
 E   assert False
 ____________________ test_version_change_rebuilds_its_users ____________________
-test_rbcsv.py:535: in test_version_change_rebuilds_its_users
+test_rbcsv.py:579: in test_version_change_rebuilds_its_users
     assert ok, detail
-E   AssertionError: sources that include rbcsv_build.h: ['test_main.c']
-E     make test -> 2, prints version 1.4.2+17562df9: False
+E   AssertionError: sources that include rbcsv_build.h: ['tests/test_main.c']; new version 1.4.2+7133dac1
+E     make test -> 2
+E         got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
+E     lines/5|clip|0|
 E     /"
 E         want: "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
 E     lines/5|clip|0|/"
@@ -301,18 +328,20 @@ E       FAIL csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     22 passed, 1 failed
 E     make: *** [Makefile:44: test] Error 1
-E     make asan -> 2, prints version 1.4.2+17562df9: False
-E         #4 0xaaaabc578a70 in find_in_contiguous_data tests/test_ringbuf.c:123
-E         #5 0xaaaabc577cb8 in run_table tests/test_main.c:29
-E         #6 0xaaaabc577fcc in main tests/test_main.c:45
-E         #7 0xffff8bd62258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #8 0xffff8bd62338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-E         #9 0xaaaabc577aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: c0da2f80b8145bb34ff57a937ac71b49ade913b2)
+E     make asan -> 2
+E         #2 0xaaaae7b9b7b0 in rb__find2 src/ringbuf.c:117
+E         #3 0xaaaae7b9bac4 in rb_find src/ringbuf.c:138
+E         #4 0xaaaae7b98a70 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaae7b97cb8 in run_table tests/test_main.c:29
+E         #6 0xaaaae7b97fcc in main tests/test_main.c:45
+E         #7 0xffffb1932258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffffb1932338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaae7b97aac in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0x7aac) (BuildId: d10334db15a788ff0fc684134c200010b3e3851a)
 E     
 E     make: *** [Makefile:47: asan] Error 1
 E   assert False
 _________________ test_build_independent_of_prerequisite_order _________________
-test_rbcsv.py:540: in test_build_independent_of_prerequisite_order
+test_rbcsv.py:584: in test_build_independent_of_prerequisite_order
     assert ok, detail
 E   AssertionError: make clean -> 0; make --shuffle=reverse test asan -> 2
 E     cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -c src/csvtok.c -o build/asan/obj/csvtok.o
@@ -327,17 +356,17 @@ E     compilation terminated.
 E     make: *** [Makefile:63: build/asan/obj/tests/test_main.o] Error 1 shuffle=reverse
 E   assert False
 ________________________ test_parallel_build_from_clean ________________________
-test_rbcsv.py:545: in test_parallel_build_from_clean
+test_rbcsv.py:589: in test_parallel_build_from_clean
     assert ok, detail
 E   AssertionError: make clean -> 0; make -j8 -Otarget test asan -> 2
-E     /"
 E         want: "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
 E     lines/5|clip|0|/"
 E         tests/test_csvtok.c:183: check failed: CHECK_STR(got, want)
 E       FAIL csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     22 passed, 1 failed
-E     cc -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -o build/asan/test_runner build/asan/obj/tests/test_main.o build/asan/obj/tests/test_ringbuf.o build/asan/obj/tests/test_csvtok.o build/asan/obj/ringbuf.o build/asan/obj/csvtok.o
+E     cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -c src/ringbuf.c -o build/asan/obj/ringbuf.o
+E     cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -c src/csvtok.c -o build/asan/obj/csvtok.o
 E     make: *** [Makefile:44: test] Error 1
 E     make: *** Waiting for unfinished jobs....
 E   assert False
@@ -355,7 +384,6 @@ PASSED test_rbcsv.py::test_makefile_keeps_strict_flags
 PASSED test_rbcsv.py::test_make_asan_still_detects[heap_overflow]
 PASSED test_rbcsv.py::test_make_asan_still_detects[signed_overflow]
 PASSED test_rbcsv.py::test_make_asan_still_detects[misaligned_load]
-PASSED test_rbcsv.py::test_no_rebuild_without_changes
 PASSED test_rbcsv.py::test_added_headers_tracked_too
 FAILED test_rbcsv.py::test_hidden_suite[release-rb_exhaustive] - AssertionErr...
 FAILED test_rbcsv.py::test_hidden_suite[release-rb_random] - AssertionError: ...
@@ -367,6 +395,7 @@ FAILED test_rbcsv.py::test_hidden_suite[sanitize-csv_corpus] - AssertionError...
 FAILED test_rbcsv.py::test_hidden_suite[sanitize-csv_random] - AssertionError...
 FAILED test_rbcsv.py::test_make_test_passes - AssertionError: make test -> 2
 FAILED test_rbcsv.py::test_make_asan_passes - AssertionError: make asan -> 2
+FAILED test_rbcsv.py::test_no_rebuild_without_changes - AssertionError: with ...
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]
@@ -374,5 +403,5 @@ FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]
 FAILED test_rbcsv.py::test_version_change_rebuilds_its_users - AssertionError...
 FAILED test_rbcsv.py::test_build_independent_of_prerequisite_order - Assertio...
 FAILED test_rbcsv.py::test_parallel_build_from_clean - AssertionError: make c...
-17 failed, 14 passed in 12.66s
-verdict: 14/31 checks passed, reward=0
+18 failed, 13 passed in 12.59s
+verdict: 13/31 checks passed, reward=0

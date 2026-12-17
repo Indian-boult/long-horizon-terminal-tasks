@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "reference solution",
-  "duration_sec": 61.4,
+  "duration_sec": 56.2,
   "exception": null,
   "kind": "oracle",
   "rewards": {

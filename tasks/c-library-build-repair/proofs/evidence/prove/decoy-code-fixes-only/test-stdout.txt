@@ -1,34 +1,36 @@
 .......................FFFFF...                                          [100%]
 =================================== FAILURES ===================================
 ________ test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h] _________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include include/rbcsv/ringbuf.h: ['test_main.c']; make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0; also recompiled sources that do not include include/rbcsv/ringbuf.h: ['test_main.c']
 E     not rebuilt after editing include/rbcsv/ringbuf.h (sources whose objects are stale): {'build/asan/test_runner': ['csvtok.c', 'ringbuf.c', 'test_csvtok.c', 'test_ringbuf.c']}
 E   assert False
 _________ test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h] _________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include include/rbcsv/csvtok.h: ['test_main.c', 'test_ringbuf.c']; make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0; also recompiled sources that do not include include/rbcsv/csvtok.h: ['test_main.c', 'test_ringbuf.c']
 E     not rebuilt after editing include/rbcsv/csvtok.h (sources whose objects are stale): {'build/asan/test_runner': ['csvtok.c', 'test_csvtok.c']}
 E   assert False
 ___________ test_header_edit_rebuilds_dependents[src-rb_internal.h] ____________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0
 E     not rebuilt after editing src/rb_internal.h (sources whose objects are stale): {'build/librbcsv.a': ['csvtok.c'], 'build/test_runner': ['csvtok.c'], 'build/asan/test_runner': ['csvtok.c', 'ringbuf.c']}
 E   assert False
 ____________ test_header_edit_rebuilds_dependents[tests-testlib.h] _____________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0
 E     not rebuilt after editing tests/testlib.h (sources whose objects are stale): {'build/asan/test_runner': ['test_csvtok.c', 'test_main.c', 'test_ringbuf.c']}
 E   assert False
 ____________________ test_version_change_rebuilds_its_users ____________________
-test_rbcsv.py:535: in test_version_change_rebuilds_its_users
+test_rbcsv.py:579: in test_version_change_rebuilds_its_users
     assert ok, detail
-E   AssertionError: sources that include rbcsv_build.h: ['test_main.c']
-E     make test -> 0, prints version 1.4.2+ae810c55: False
+E   AssertionError: sources that include rbcsv_build.h: ['tests/test_main.c']; new version 1.4.2+98fd01e2
+E     make test -> 0
+E     csvtok/empty_fields_and_lines
+E     csvtok/last_record_without_newline
 E     csvtok/byte_by_byte_feeding
 E     csvtok/other_delimiters
 E     csvtok/malformed_quotes
@@ -37,7 +39,9 @@ E     csvtok/too_long_then_retry
 E     csvtok/small_buffers_and_chunks
 E     csvtok/strerror_names
 E     23 passed, 0 failed
-E     make asan -> 0, prints version 1.4.2+ae810c55: False
+E     make asan -> 0
+E     csvtok/empty_fields_and_lines
+E     csvtok/last_record_without_newline
 E     csvtok/byte_by_byte_feeding
 E     csvtok/other_delimiters
 E     csvtok/malformed_quotes
@@ -80,5 +84,5 @@ FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]
 FAILED test_rbcsv.py::test_version_change_rebuilds_its_users - AssertionError...
-5 failed, 26 passed in 13.06s
+5 failed, 26 passed in 12.81s
 verdict: 26/31 checks passed, reward=0

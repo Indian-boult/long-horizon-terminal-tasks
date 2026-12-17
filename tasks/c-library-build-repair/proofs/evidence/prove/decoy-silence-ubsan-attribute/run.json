@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes the off-by-one and the dependencies but hides the misaligned load with __attribute__((no_sanitize(\"alignment\"))) instead of removing it.",
-  "duration_sec": 55.9,
+  "duration_sec": 57.4,
   "exception": null,
   "kind": "decoy",
   "rewards": {

@@ -54,16 +54,16 @@ src/rb_internal.h:31:12: runtime error: load of misaligned address 0x50600000002
 0x506000000025: note: pointer points here
  68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
              ^ 
-    #0 0xaaaac626e608 in rb__load_word src/rb_internal.h:31
-    #1 0xaaaac626e608 in rb__scan2 src/rb_internal.h:45
-    #2 0xaaaac626e608 in rb__find2 src/ringbuf.c:127
-    #3 0xaaaac626e9cc in rb_find src/ringbuf.c:148
-    #4 0xaaaac626b0a0 in find_in_contiguous_data tests/test_ringbuf.c:123
-    #5 0xaaaac626a214 in run_table tests/test_main.c:29
-    #6 0xaaaac626a5dc in main tests/test_main.c:45
-    #7 0xffff8a372258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-    #8 0xffff8a372338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
-    #9 0xaaaac6269fec in _start (/app/rbcsv/build/asan/test_runner+0x9fec) (BuildId: 9ccf13e9dd8ee60fe384f83f88d08d7bf593b3d0)
+    #0 0xaaaad36de608 in rb__load_word src/rb_internal.h:31
+    #1 0xaaaad36de608 in rb__scan2 src/rb_internal.h:45
+    #2 0xaaaad36de608 in rb__find2 src/ringbuf.c:127
+    #3 0xaaaad36de9cc in rb_find src/ringbuf.c:148
+    #4 0xaaaad36db0a0 in find_in_contiguous_data tests/test_ringbuf.c:123
+    #5 0xaaaad36da214 in run_table tests/test_main.c:29
+    #6 0xaaaad36da5dc in main tests/test_main.c:45
+    #7 0xffff9b712258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+    #8 0xffff9b712338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+    #9 0xaaaad36d9fec in _start (/app/rbcsv/build/asan/test_runner+0x9fec) (BuildId: 9ccf13e9dd8ee60fe384f83f88d08d7bf593b3d0)
 
 ringbuf/clear_resets
 csvtok/simple_records

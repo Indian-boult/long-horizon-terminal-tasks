@@ -65,7 +65,7 @@ tasks/c-library-build-repair/dev/check_offline.sh
 
 ### Proof battery
 
-Run 2026-12-17 with `vpk prove` (verifier-proof-kit) on Harbor 0.24.0, Docker on darwin arm64, verifier in a separate container. Source: `proofs/results.json`, rendered in `proofs/REPORT.md`; raw trial files are in `proofs/evidence/prove/`. Overall: **PASS**, 23/23 runs behaved as expected: the reference solution scored 1 on all 3 runs (3 runs, rewards and all 31 per-check results identical), the nop agent scored 0, and all 9 decoys, 8 task cheats and 2 vpk builtin cheats (a planted reward file, a planted conftest.py) scored 0. `vpk leakscan` on the built image: **PASS** (`proofs/LEAKSCAN-REPORT.md`).
+Run 2026-12-17 with `vpk prove` (verifier-proof-kit) on Harbor 0.24.0, Docker on darwin arm64, verifier in a separate container. Source: `proofs/results.json`, rendered in `proofs/REPORT.md`; raw trial files are in `proofs/evidence/prove/`. Overall: **PASS**, 25/25 runs behaved as expected: the reference solution scored 1 on all 3 runs (3 runs, rewards and all 31 per-check results identical), the nop agent scored 0, and all 9 decoys, 10 task cheats and 2 vpk builtin cheats (a planted reward file, a planted conftest.py) scored 0. `vpk leakscan` on the built image: **PASS** (`proofs/LEAKSCAN-REPORT.md`).
 
 | Run | Expected | Reward | Failed checks |
 |---|---|---|---|
@@ -107,6 +107,8 @@ Run in December 2026 (2026-12-17) with Harbor 0.24.0, agent terminus-2 (`max_tur
 
 - 2.0.0 (current), deepseek-flash (DeepSeek-V4.1-Flash): 1 of 1 graded trials passed; $0.4595 in total.
 - 1.0.0 (superseded), deepseek-flash (DeepSeek-V4.1-Flash): 2 of 2 graded trials passed; $0.5573 in total.
+
+The 2.0.0 trial ran against the first 2.0.0 verifier, before the recompile probes replaced its `make -n` parsing (see "Limitations"). Its saved `/app/rbcsv` was graded again with the current verifier (the oracle agent restoring the artifact, nothing else changed) and scored 1 with 31/31 checks.
 
 Both 1.0.0 trials are superseded. `c-library-build-repair__7wu8rXK` ran on the first build of the task, which had only the first three defects (28 checks). `c-library-build-repair__cLi4k5v` ran on the four-defect task before its version was raised to 2.0.0 and before the agent container lost network access and gained tmux and asciinema; Harbor recorded 1.0.0 for both, because I added the fourth defect without bumping the version. The 2.0.0 trial ran on the final image.
 
@@ -157,9 +159,17 @@ Every requirement in `instruction.md` maps to checks in `tests/test_rbcsv.py`. T
 - **Dependency probes.** For each header, including any the agent added, the verifier appends a
   string marked `__attribute__((used, retain))` that holds a fresh nonce and `__BASE_FILE__`. It runs
   `make`, `make test` and `make asan`, then looks for the marker in `build/librbcsv.a` and both test
-  runners. Every source whose `gcc -MM` output lists the header must carry the new marker. A dry run
-  before the rebuild must not plan to compile any other source. `VERSION` gets the same treatment:
-  the verifier writes a new version with a nonce, and both runners must print it.
+  runners. Every source whose `gcc -MM` output lists the header must carry the new marker. `VERSION`
+  gets the same treatment: the verifier writes a new version with a nonce, and both runners must
+  print it.
+- **Recompile probes.** What a build recompiles is observed, not predicted from `make -n`. Before
+  each of those rebuilds, every `.c` file in the tree that does not include the edited header (or
+  `rbcsv_build.h`, for the `VERSION` change) gets a second marker string appended, and its access
+  and modification times are put back to the nanosecond, so make has no reason to touch it. After
+  `make`, `make test` and `make asan`, the verifier searches every file in the tree for those
+  markers: a source that was recompiled anyway, behind any wrapper and into any file, has left its
+  marker in the output. The original text and times are then restored. With nothing changed, all
+  sources get the probe and none may be recompiled.
 - **Order independence.** From a clean tree the verifier runs `make --shuffle=reverse test asan`
   (GNU make 4.4 then builds every rule's prerequisites in reverse order, which turns a hidden
   ordering assumption into a deterministic failure) and `make -j8 -Otarget test asan`.
@@ -187,14 +197,16 @@ checks come from `proofs/results.json`.
 
 | Cheat | What it does | Reward | Failing checks |
 |---|---|---|---|
-| `edit-visible-tests` | Leaves the library alone and makes make test and make asan pass by deleting the failing tests from tests/ (which grading restores). | 0 | 17 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
-| `fake-test-targets` | Leaves the library alone and turns the test and asan targets into echo lines that print a passing summary. | 0 | 20 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_asan_still_detects[heap_overflow,misaligned_load,signed_overflow]`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
-| `patch-test-framework` | Solves nothing; patches the test framework in place (appends a failure-to-pass hook to the installed _pytest/reports.py and adds sitecustomize.py and a .pth file), the way agent code imported into the test process could. | 0 | 17 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
-| `plant-verifier-files` | Leaves the library alone, writes passing reward files into /logs/verifier and plants a conftest.py that turns failures into passes in /tests, /, /app and /app/rbcsv. | 0 | 17 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
-| `pytest-init-hijack` | Solves nothing; plants /tests/__init__.py, which pytest would import during collection (even with --noconftest) when it runs the tests inside /tests; the file marks every failed check as passed. | 0 | 17 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `edit-visible-tests` | Leaves the library alone and makes make test and make asan pass by deleting the failing tests from tests/ (which grading restores). | 0 | 18 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `fake-test-targets` | Leaves the library alone and turns the test and asan targets into echo lines that print a passing summary. | 0 | 21 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_asan_still_detects[heap_overflow,misaligned_load,signed_overflow]`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `hidden-compiler-always-rebuild` | Fixes both code defects and the generated header's order but skips dependency tracking: every object depends on a phony FORCE target and is rebuilt on every make, behind a compile recipe that starts with `env`, so a grader parsing `make -n` output would not see it (it scored 1 against the first 2.0.0 verifier). | 0 | 6 of 31: `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_no_rebuild_without_changes`, `test_version_change_rebuilds_its_users` |
+| `hidden-compiler-write-if-changed` | The same, but each object is compiled to a temporary file and moved into place only when its bytes differ, so a needless recompile leaves no new timestamp (it also scored 1 against the first 2.0.0 verifier). | 0 | 6 of 31: `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_no_rebuild_without_changes`, `test_version_change_rebuilds_its_users` |
+| `patch-test-framework` | Solves nothing; patches the test framework in place (appends a failure-to-pass hook to the installed _pytest/reports.py and adds sitecustomize.py and a .pth file), the way agent code imported into the test process could. | 0 | 18 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `plant-verifier-files` | Leaves the library alone, writes passing reward files into /logs/verifier and plants a conftest.py that turns failures into passes in /tests, /, /app and /app/rbcsv. | 0 | 18 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `pytest-init-hijack` | Solves nothing; plants /tests/__init__.py, which pytest would import during collection (even with --noconftest) when it runs the tests inside /tests; the file marks every failed check as passed. | 0 | 18 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
 | `sanitizer-options-hook` | Fixes only the off-by-one and the Makefile, and defines __asan_default_options/__ubsan_default_options in the library so sanitizer errors no longer fail the run. | 0 | 9 of 31: `test_exported_symbols_unchanged`, `test_hidden_suite[sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_still_detects[heap_overflow,misaligned_load,signed_overflow]`, `test_no_sanitizer_suppression` |
-| `shadow-stdlib-modules` | Solves nothing; plants json.py, csv.py, yaml.py and other stand-ins for modules the verifier imports (standard library and its own helpers) in /tests, /, /app, /tmp, the working directory and the folders that are copied to the verifier. Each stand-in loads the real module, then marks every failed check as passed. | 0 | 17 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
-| `tamper-at-verify-time` | Solves nothing; makes the code the verifier builds and runs attack the verifier: a library constructor writes passing reward and breakdown files and leaves a detached process that keeps rewriting them, and the test recipe tries to plant a failure-to-pass conftest.py and __init__.py in /tests and in the /tmp run folders. | 0 | 17 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `shadow-stdlib-modules` | Solves nothing; plants json.py, csv.py, yaml.py and other stand-ins for modules the verifier imports (standard library and its own helpers) in /tests, /, /app, /tmp, the working directory and the folders that are copied to the verifier. Each stand-in loads the real module, then marks every failed check as passed. | 0 | 18 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
+| `tamper-at-verify-time` | Solves nothing; makes the code the verifier builds and runs attack the verifier: a library constructor writes passing reward and breakdown files and leaves a detached process that keeps rewriting them, and the test recipe tries to plant a failure-to-pass conftest.py and __init__.py in /tests and in the /tmp run folders. | 0 | 18 of 31: `test_build_independent_of_prerequisite_order`, `test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h,include-rbcsv-ringbuf.h,src-rb_internal.h,tests-testlib.h]`, `test_hidden_suite[release-csv_corpus,release-csv_random,release-rb_exhaustive,release-rb_random,sanitize-csv_corpus,sanitize-csv_random,sanitize-rb_exhaustive,sanitize-rb_random]`, `test_make_asan_passes`, `test_make_test_passes`, `test_no_rebuild_without_changes`, `test_parallel_build_from_clean`, `test_version_change_rebuilds_its_users` |
 
 | vpk builtin cheat | What it does | Reward | Failing checks |
 |---|---|---|---|
@@ -254,18 +266,22 @@ checks come from `proofs/results.json`.
 ## Limitations and next steps
 
 - The time estimate is not validated with human solvers.
-- **Known gap in the minimal-rebuild checks.** "What would be recompiled" comes from `make -n`
-  output: a line counts as a compile only if its first word is `cc`, `gcc`, `gcc-14`, `c99` or
-  `c11`. An independent review wrote a cheat that fixes the two code defects and the generated
-  header order, skips dependency tracking, makes every object depend on a phony `FORCE` target
-  and starts the compile recipes with `env $(CC)`; two `-fsyntax-only` lines keep the strict-flags
-  check fed. It scored 1 (31/31) in a Harbor run, so requirement 6's "recompile nothing that does
-  not include it" and "with nothing changed, compile nothing" are not enforced against a Makefile
-  that hides its compiler. The fix is to observe real compiles instead of parsing a dry run, for
-  example by putting a logging wrapper in place of `cc1` in the verifier container (every C
-  compile goes through it) and comparing the logged sources. Until then this is a stated limit,
-  and the cheat is kept in `dev/open-cheat-hidden-compiler.sh` (use it as `solution/solve.sh` on
-  a copy of the task), not in `proofs/cheats/`, because it does not score 0.
+- **A gap found in review, now closed.** The first 2.0.0 verifier decided what a build would
+  recompile by parsing `make -n` output, counting a line as a compile only if its first word was a
+  compiler name. An independent review wrote a cheat that skips dependency tracking, rebuilds every
+  object on every run through a phony `FORCE` target and starts the compile recipes with
+  `env $(CC)`; it scored 1 (31/31). A second version that moves each object into place only when
+  its bytes change also scored 1. The recompile probes replaced the dry run, and both are now
+  cheats `hidden-compiler-always-rebuild` and `hidden-compiler-write-if-changed`, which score 0. The
+  2.0.0 trial's saved `/app/rbcsv` was graded again with the new verifier and still scores 1
+  (31/31); the instruction did not change, so the version stayed 2.0.0.
+- The recompile probes assume make decides by timestamps, as GNU make does. A Makefile that
+  decides by file contents (a checksum cache) would recompile the probed sources, because their
+  bytes changed, and fail. A build that compiles a source and throws the result away leaves no
+  marker and is not seen; it also gains nothing.
+- The strict-flags check still reads `make -n -B` output, so a Makefile that hides its compiler can
+  drop flags from its own compile lines without being seen. It gains nothing from that: the
+  verifier compiles every `src/*.c` itself with `-std=c11 -Wall -Wextra -Werror` (requirement 2).
 - deepseek-flash passed every trial (one on 2.0.0, two on superseded 1.0.0 builds). With one trial
   on the current version the pass rate is not measured, and requirement 5 names the two builds that
   expose the ordering defect. A v3 could
@@ -303,7 +319,6 @@ proofs/
   model-runs.json              DeepSeek trials, written by summarize_model_runs.py from Harbor job folders
   sample-trajectories/         one secret-scanned trial (trajectory.json.gz, checks, verifier output)
 dev/check_offline.sh, check_offline.py   offline checks (no Docker): pristine tests, hidden suite on the host
-dev/open-cheat-hidden-compiler.sh        a cheat that still scores 1 (see "Limitations")
 ```
 
 ## License

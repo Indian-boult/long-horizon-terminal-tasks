@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes both code defects and adds the one missing line it noticed (csvtok.o needs rb_internal.h) to the hand-written list; the sanitizer objects still have no header dependencies.",
-  "duration_sec": 55.0,
+  "duration_sec": 53.4,
   "exception": null,
   "kind": "decoy",
   "rewards": {

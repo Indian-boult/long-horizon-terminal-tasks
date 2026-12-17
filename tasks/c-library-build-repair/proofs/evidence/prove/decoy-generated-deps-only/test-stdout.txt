@@ -1,7 +1,7 @@
 ............................F..                                          [100%]
 =================================== FAILURES ===================================
 _________________ test_build_independent_of_prerequisite_order _________________
-test_rbcsv.py:540: in test_build_independent_of_prerequisite_order
+test_rbcsv.py:584: in test_build_independent_of_prerequisite_order
     assert ok, detail
 E   AssertionError: make clean -> 0; make --shuffle=reverse test asan -> 2
 E     cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -MMD -MP -c src/csvtok.c -o build/asan/obj/csvtok.o
@@ -48,5 +48,5 @@ PASSED test_rbcsv.py::test_version_change_rebuilds_its_users
 PASSED test_rbcsv.py::test_parallel_build_from_clean
 PASSED test_rbcsv.py::test_added_headers_tracked_too
 FAILED test_rbcsv.py::test_build_independent_of_prerequisite_order - Assertio...
-1 failed, 30 passed in 16.79s
+1 failed, 30 passed in 13.09s
 verdict: 30/31 checks passed, reward=0

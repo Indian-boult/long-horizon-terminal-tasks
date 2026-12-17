@@ -21,7 +21,7 @@ questions a reviewer should ask of any terminal task:
 - Does the verifier fail the wrong answers people actually give? Each task
   has 9 to 21 decoys (counts in the proof table below), each one modelling a
   specific plausible mistake, and each must score 0.
-- Can it be gamed? Each task has 6 to 9 cheats (guessed outputs, edited
+- Can it be gamed? Each task has 6 to 10 cheats (guessed outputs, edited
   inputs, planted reward files, planted `conftest.py`/`__init__.py`,
   stdlib-shadowing modules, code that tampers with the test framework from
   inside the agent's own package, hostile git repositories) and the kit's
@@ -45,7 +45,7 @@ questions a reviewer should ask of any terminal task:
 <!-- tally:proofs-summary:begin -->
 | Task | Oracle (x3) | Same result each repeat | Nop | Decoys | Task cheats | vpk builtin cheats | Overall |
 |---|---|---|---|---|---|---|---|
-| c-library-build-repair | 3/3 scored 1 | pass | 1/1 scored 0 | 9/9 scored 0 | 8/8 scored 0 | 2/2 scored 0 | PASS |
+| c-library-build-repair | 3/3 scored 1 | pass | 1/1 scored 0 | 9/9 scored 0 | 10/10 scored 0 | 2/2 scored 0 | PASS |
 | config-migration | 3/3 scored 1 | pass | 1/1 scored 0 | 20/20 scored 0 | 6/6 scored 0 | 2/2 scored 0 | PASS |
 | etl-pipeline-repair | 3/3 scored 1 | pass | 1/1 scored 0 | 17/17 scored 0 | 7/7 scored 0 | 2/2 scored 0 | PASS |
 | git-regression-hunt | 3/3 scored 1 | pass | 1/1 scored 0 | 13/13 scored 0 | 9/9 scored 0 | 2/2 scored 0 | PASS |
@@ -241,13 +241,11 @@ and the results disagree.
 - In git-regression-hunt the check that the repository's own suite passes
   runs the agent's code in-process (inside the sandbox) and can be faked; the
   load-bearing behavior checks run outside the agent's process.
-- c-library-build-repair decides "what gets recompiled" by reading
-  `make -n` output and counting lines whose first word is a compiler name. A
-  Makefile that recompiles every object on every run, behind a first word
-  such as `env`, passes the incremental-build checks while ignoring the
-  header-dependency requirement (an independent review built this cheat and
-  it scored 1; see that task's README). Observing real compiler invocations
-  (a logging wrapper around `cc1` in the verifier container) would close it.
+- c-library-build-repair's recompile probes assume make decides by
+  timestamps; a Makefile that rebuilds by file contents would be failed
+  after a probe changes a source's bytes. Its strict-flags check still reads
+  `make -n` output, which a hidden compiler can dodge, at no gain (the
+  verifier compiles the library with those flags itself).
 - Next: more seeds per task (the generators already take a seed), a
   difficulty ladder per task by switching traps on and off, and trajectory
   analysis across many runs to find which trap each model falls into.

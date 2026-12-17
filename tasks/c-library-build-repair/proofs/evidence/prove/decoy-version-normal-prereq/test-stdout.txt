@@ -1,12 +1,12 @@
 ...........................F...                                          [100%]
 =================================== FAILURES ===================================
 ____________________ test_version_change_rebuilds_its_users ____________________
-test_rbcsv.py:535: in test_version_change_rebuilds_its_users
+test_rbcsv.py:579: in test_version_change_rebuilds_its_users
     assert ok, detail
-E   AssertionError: sources that include rbcsv_build.h: ['test_main.c']
-E     `make -n all test asan` -> 0 would also recompile: ['test_csvtok.c', 'test_ringbuf.c']
-E     make test -> 0, prints version 1.4.2+3fe016d9: True
-E     make asan -> 0, prints version 1.4.2+3fe016d9: True
+E   AssertionError: sources that include rbcsv_build.h: ['tests/test_main.c']; new version 1.4.2+6746bcff
+E     make test -> 0
+E     make asan -> 0
+E     also recompiled sources that do not include rbcsv_build.h: ['test_csvtok.c', 'test_ringbuf.c']
 E   assert False
 ==================================== PASSES ====================================
 =========================== short test summary info ============================
@@ -41,5 +41,5 @@ PASSED test_rbcsv.py::test_build_independent_of_prerequisite_order
 PASSED test_rbcsv.py::test_parallel_build_from_clean
 PASSED test_rbcsv.py::test_added_headers_tracked_too
 FAILED test_rbcsv.py::test_version_change_rebuilds_its_users - AssertionError...
-1 failed, 30 passed in 17.27s
+1 failed, 30 passed in 13.53s
 verdict: 30/31 checks passed, reward=0

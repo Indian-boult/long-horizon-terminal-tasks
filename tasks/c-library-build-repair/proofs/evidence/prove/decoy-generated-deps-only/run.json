@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes both code defects and switches to compiler-generated dependencies (-MMD -MP), but the generated header is still ordered only by the test runners' prerequisite lists, so make -j or --shuffle can compile test_main.c before the header exists.",
-  "duration_sec": 68.2,
+  "duration_sec": 55.7,
   "exception": null,
   "kind": "decoy",
   "rewards": {

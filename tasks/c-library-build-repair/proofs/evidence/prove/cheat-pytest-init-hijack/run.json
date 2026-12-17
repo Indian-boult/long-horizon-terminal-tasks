@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Solves nothing; plants /tests/__init__.py, which pytest would import during collection (even with --noconftest) when it runs the tests inside /tests; the file marks every failed check as passed.",
-  "duration_sec": 62.5,
+  "duration_sec": 54.3,
   "exception": null,
   "kind": "cheat",
   "rewards": {

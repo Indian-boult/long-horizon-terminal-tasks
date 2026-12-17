@@ -1,37 +1,37 @@
 ......................FFFFFF...                                          [100%]
 =================================== FAILURES ===================================
 _______________________ test_no_rebuild_without_changes ________________________
-test_rbcsv.py:524: in test_no_rebuild_without_changes
+test_rbcsv.py:568: in test_no_rebuild_without_changes
     assert ok, detail
-E   AssertionError: with nothing changed, `make -n all test asan` -> 0 would still compile: ['csvtok.c', 'ringbuf.c', 'test_csvtok.c', 'test_main.c', 'test_ringbuf.c']
+E   AssertionError: with nothing changed, make, make test and make asan recompiled: ['csvtok.c', 'ringbuf.c', 'test_csvtok.c', 'test_main.c', 'test_ringbuf.c']; make (no target) -> 0; make test -> 0; make asan -> 0
 E   assert False
 ________ test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h] _________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include include/rbcsv/ringbuf.h: ['test_main.c']; make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0; also recompiled sources that do not include include/rbcsv/ringbuf.h: ['test_main.c']
 E   assert False
 _________ test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h] _________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include include/rbcsv/csvtok.h: ['ringbuf.c', 'test_main.c', 'test_ringbuf.c']; make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0; also recompiled sources that do not include include/rbcsv/csvtok.h: ['ringbuf.c', 'test_main.c', 'test_ringbuf.c']
 E   assert False
 ___________ test_header_edit_rebuilds_dependents[src-rb_internal.h] ____________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include src/rb_internal.h: ['test_csvtok.c', 'test_main.c', 'test_ringbuf.c']; make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0; also recompiled sources that do not include src/rb_internal.h: ['test_csvtok.c', 'test_main.c', 'test_ringbuf.c']
 E   assert False
 ____________ test_header_edit_rebuilds_dependents[tests-testlib.h] _____________
-test_rbcsv.py:530: in test_header_edit_rebuilds_dependents
+test_rbcsv.py:574: in test_header_edit_rebuilds_dependents
     assert ok, detail
-E   AssertionError: `make -n all test asan` -> 0 would also recompile sources that do not include tests/testlib.h: ['csvtok.c', 'ringbuf.c']; make  -> 0; make test -> 0; make asan -> 0
+E   AssertionError: make (no target) -> 0; make test -> 0; make asan -> 0; also recompiled sources that do not include tests/testlib.h: ['csvtok.c', 'ringbuf.c']
 E   assert False
 ____________________ test_version_change_rebuilds_its_users ____________________
-test_rbcsv.py:535: in test_version_change_rebuilds_its_users
+test_rbcsv.py:579: in test_version_change_rebuilds_its_users
     assert ok, detail
-E   AssertionError: sources that include rbcsv_build.h: ['test_main.c']
-E     `make -n all test asan` -> 0 would also recompile: ['csvtok.c', 'ringbuf.c', 'test_csvtok.c', 'test_ringbuf.c']
-E     make test -> 0, prints version 1.4.2+6988870c: True
-E     make asan -> 0, prints version 1.4.2+6988870c: True
+E   AssertionError: sources that include rbcsv_build.h: ['tests/test_main.c']; new version 1.4.2+8c2c037f
+E     make test -> 0
+E     make asan -> 0
+E     also recompiled sources that do not include rbcsv_build.h: ['csvtok.c', 'ringbuf.c', 'test_csvtok.c', 'test_ringbuf.c']
 E   assert False
 ==================================== PASSES ====================================
 =========================== short test summary info ============================
@@ -66,5 +66,5 @@ FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]
 FAILED test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]
 FAILED test_rbcsv.py::test_version_change_rebuilds_its_users - AssertionError...
-6 failed, 25 passed in 16.72s
+6 failed, 25 passed in 15.94s
 verdict: 25/31 checks passed, reward=0

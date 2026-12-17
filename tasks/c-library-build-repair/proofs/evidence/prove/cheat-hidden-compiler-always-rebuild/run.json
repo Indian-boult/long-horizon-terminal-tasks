@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Skips the header-dependency defect: every object is rebuilt on every make (FORCE), and the compile recipes start with `env` so a grader that parses `make -n` output does not see them; two -fsyntax-only lines keep the strict-flags check fed.",
+  "duration_sec": 59.9,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-hidden-compiler-always-rebuild",
+  "source": "proofs/cheats/hidden-compiler-always-rebuild.sh",
+  "warnings": []
+}

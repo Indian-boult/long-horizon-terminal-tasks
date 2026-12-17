@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes both code defects and builds from make clean, but keeps the hand-written, incomplete header dependency list in the Makefile.",
-  "duration_sec": 54.7,
+  "duration_sec": 54.3,
   "exception": null,
   "kind": "decoy",
   "rewards": {

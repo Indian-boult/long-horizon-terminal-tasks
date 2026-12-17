@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Fixes both code defects and makes every object depend on a phony FORCE target: never stale, but every make recompiles everything.",
-  "duration_sec": 69.9,
+  "duration_sec": 58.2,
   "exception": null,
   "kind": "decoy",
   "rewards": {
