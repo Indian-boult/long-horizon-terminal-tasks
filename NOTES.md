@@ -31,10 +31,13 @@
    code or lie about history). It clones with `--no-local`, its own global
    config, `GIT_CONFIG_NOSYSTEM=1`, `GIT_NO_REPLACE_OBJECTS=1` and
    `core.hooksPath=/dev/null`, then checks ancestry by hash.
-5. **Generated worlds with deliberate traps.** Every environment comes from a
-   seeded generator that stays out of the agent's image. The generator writes
-   the ground truth; the reference solution recomputes the answers from what
-   the agent sees. The two agreeing is the evidence that the task is fair.
+5. **Generated worlds with deliberate traps.** Five of the six environments
+   come from a seeded generator that stays out of the agent's image; the C
+   library is hand-written and judged against an executable model of its
+   header contracts. The generator (or the model) gives the ground truth; the
+   reference solution recomputes the answers from what the agent sees. The
+   two agreeing is the evidence that the task is fair, and each task's
+   `dev/check_offline.sh` re-checks it without Docker.
 6. **Strict contracts.** Each instruction defines every graded quantity
    (affected request, root backend, current revision, first bad commit,
    changed-line limit). Hidden requirements make a task unfair, and vague
@@ -74,7 +77,7 @@ ground truth.
 
 **What stops hard-coding?** The ETL verifier runs the agent's code on two
 hidden input sets generated at grading time with seeds that exist only under
-`/tests`. The git verifier tests 74 behavior cases, most not in the bug
+`/tests`. The git verifier tests 102 behavior cases, most not in the bug
 report. The forensics answer depends on the specific seeded data.
 
 **Why binary reward?** Partial credit on long tasks rewards the easy steps
@@ -83,9 +86,15 @@ analysis.
 
 **Where can the verifier still be fooled?** In the git task the agent's
 pytest configuration controls the run of the repository's own suite, so that
-one check can be faked; it is not load-bearing. Inside a shared container a
-root agent could replace the interpreter; the separate container is the
-answer. CPU-burning agent code is bounded only by the timeout.
+one check can be faked; it is not load-bearing. In the C library task the
+incremental-build checks read `make -n` output, so a Makefile that rebuilds
+everything every time behind a first word such as `env` passes them; an
+independent review found this (the cheat scored 1) and the fix is to observe
+real compiler runs instead of parsing a dry run. The same review found that
+the git fix could be kept under `tests/` to dodge the 20-line limit; the
+probe now sees only `src/`, and that cheat scores 0. Inside a shared
+container a root agent could replace the interpreter; the separate container
+is the answer. CPU-burning agent code is bounded only by the timeout.
 
 **Why these traps?** They are the mistakes engineers make in real incidents
 and repairs: trusting a host clock, sorting syslog lines without a year,
@@ -116,6 +125,8 @@ seed, so each task is a family: new seed, new logs, new repository, new
 hidden sets, same verifier. Traps can be switched on and off for a difficulty
 ladder. The proof battery runs per seed in CI.
 
-**What did the model runs show?** See the per-task READMEs: every failed trial
-has a three-line note on where the agent went wrong, written after reading the
-trajectory.
+**What did the model runs show?** deepseek-flash passed all 18 graded
+trials, so these tasks do not separate it from stronger models; the per-task
+READMEs list every trial. A failed trial would get a three-line note in
+`results/failure_notes.json`; the only note there is for the one trial
+stopped before grading.

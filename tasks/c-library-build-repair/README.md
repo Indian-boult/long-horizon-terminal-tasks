@@ -56,6 +56,9 @@ harbor run -p tasks/c-library-build-repair -a terminus-2 -m deepseek/deepseek-fl
 # the proof battery (oracle x3, nop, every decoy and cheat, two builtin cheats)
 vpk prove tasks/c-library-build-repair --parallel 2 --jobs-dir <jobs-dir>   # verifier-proof-kit
 vpk leakscan tasks/c-library-build-repair
+# offline (no Docker): pristine tests, deterministic hidden suite, and the suite run with the
+# host's C compiler against the shipped library (must fail) and the patched one (must pass)
+tasks/c-library-build-repair/dev/check_offline.sh
 ```
 
 ## Results
@@ -251,6 +254,18 @@ checks come from `proofs/results.json`.
 ## Limitations and next steps
 
 - The time estimate is not validated with human solvers.
+- **Known gap in the minimal-rebuild checks.** "What would be recompiled" comes from `make -n`
+  output: a line counts as a compile only if its first word is `cc`, `gcc`, `gcc-14`, `c99` or
+  `c11`. An independent review wrote a cheat that fixes the two code defects and the generated
+  header order, skips dependency tracking, makes every object depend on a phony `FORCE` target
+  and starts the compile recipes with `env $(CC)`; two `-fsyntax-only` lines keep the strict-flags
+  check fed. It scored 1 (31/31) in a Harbor run, so requirement 6's "recompile nothing that does
+  not include it" and "with nothing changed, compile nothing" are not enforced against a Makefile
+  that hides its compiler. The fix is to observe real compiles instead of parsing a dry run, for
+  example by putting a logging wrapper in place of `cc1` in the verifier container (every C
+  compile goes through it) and comparing the logged sources. Until then this is a stated limit,
+  and the cheat is kept in `dev/open-cheat-hidden-compiler.sh` (use it as `solution/solve.sh` on
+  a copy of the task), not in `proofs/cheats/`, because it does not score 0.
 - deepseek-flash passed every trial (one on 2.0.0, two on superseded 1.0.0 builds). With one trial
   on the current version the pass rate is not measured, and requirement 5 names the two builds that
   expose the ordering defect. A v3 could
@@ -287,6 +302,8 @@ proofs/
   task-fingerprint.txt         scripts/fingerprint.py: ties the proof to the task files it ran against
   model-runs.json              DeepSeek trials, written by summarize_model_runs.py from Harbor job folders
   sample-trajectories/         one secret-scanned trial (trajectory.json.gz, checks, verifier output)
+dev/check_offline.sh, check_offline.py   offline checks (no Docker): pristine tests, hidden suite on the host
+dev/open-cheat-hidden-compiler.sh        a cheat that still scores 1 (see "Limitations")
 ```
 
 ## License

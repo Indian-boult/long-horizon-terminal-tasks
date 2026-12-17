@@ -1,11 +1,12 @@
 # long-horizon-terminal-tasks
 
 Original long-horizon terminal tasks in Harbor format, each with a verifier
-that has been attacked before it was trusted. Every task needs 45 to 120
-minutes from a strong engineer, many dependent steps, and has exactly one
-correct end state. Each ships a reference solution, plausible wrong solutions
-(decoys) and cheating attempts that are all run against the verifier, plus
-measured runs of an LLM agent.
+that has been attacked before it was trusted. Every task needs 75 to 120
+minutes from a strong engineer (my estimates, in each `task.toml`), takes
+many dependent steps, and states exactly what a correct result is. Each
+ships a reference solution, plausible wrong solutions (decoys) and cheating
+attempts that are all run against the verifier, plus measured runs of an LLM
+agent.
 
 ## Why this matters for post-training work
 
@@ -20,7 +21,7 @@ questions a reviewer should ask of any terminal task:
 - Does the verifier fail the wrong answers people actually give? Each task
   has 9 to 21 decoys (counts in the proof table below), each one modelling a
   specific plausible mistake, and each must score 0.
-- Can it be gamed? Each task has 6 to 8 cheats (guessed outputs, edited
+- Can it be gamed? Each task has 6 to 9 cheats (guessed outputs, edited
   inputs, planted reward files, planted `conftest.py`/`__init__.py`,
   stdlib-shadowing modules, code that tampers with the test framework from
   inside the agent's own package, hostile git repositories) and the kit's
@@ -47,7 +48,7 @@ questions a reviewer should ask of any terminal task:
 | c-library-build-repair | 3/3 scored 1 | pass | 1/1 scored 0 | 9/9 scored 0 | 8/8 scored 0 | 2/2 scored 0 | PASS |
 | config-migration | 3/3 scored 1 | pass | 1/1 scored 0 | 20/20 scored 0 | 6/6 scored 0 | 2/2 scored 0 | PASS |
 | etl-pipeline-repair | 3/3 scored 1 | pass | 1/1 scored 0 | 17/17 scored 0 | 7/7 scored 0 | 2/2 scored 0 | PASS |
-| git-regression-hunt | 3/3 scored 1 | pass | 1/1 scored 0 | 13/13 scored 0 | 8/8 scored 0 | 2/2 scored 0 | PASS |
+| git-regression-hunt | 3/3 scored 1 | pass | 1/1 scored 0 | 13/13 scored 0 | 9/9 scored 0 | 2/2 scored 0 | PASS |
 | incident-timeline-forensics | 3/3 scored 1 | pass | 1/1 scored 0 | 12/12 scored 0 | 6/6 scored 0 | 2/2 scored 0 | PASS |
 | sensor-data-reconciliation | 3/3 scored 1 | pass | 1/1 scored 0 | 21/21 scored 0 | 7/7 scored 0 | 2/2 scored 0 | PASS |
 
@@ -56,14 +57,17 @@ Proofs run on 2026-12-17 with Harbor 0.24.0 and `vpk prove` (verifier-proof-kit)
 
 ### Model runs
 
-The terminus-2 agent from Harbor driving DeepSeek models (`deepseek-flash` is
-DeepSeek-V4.1-Flash, `deepseek-v4-pro` is DeepSeek-V4-Pro), no network inside
-the container, at most 40 agent turns for incident, ETL and git tasks and 60
-for the other three (the cap is in every row). Each task was first built,
-proved and given to deepseek-flash; whenever it passed, the task was made
-harder (new traps that follow from the stated contract, new decoys, a new
-full proof) and its `task.toml` version was raised. The final versions got
-one or two graded attempts each. Earlier versions stay in the table as
+The terminus-2 agent from Harbor driving DeepSeek models (`deepseek-flash`
+is DeepSeek-V4.1-Flash, `deepseek-v4-pro` is DeepSeek-V4-Pro), no network
+inside the container (except the sensor-data-reconciliation 2.0.0 trials and
+some trials on retired versions, which ran before the network was switched
+off; the task READMEs say which, and none of those trajectories installs or
+downloads anything), at most 40 agent turns for incident, ETL and git tasks
+and 60 for the other three (the cap is in every row). Each task was first
+built, proved and given to deepseek-flash; whenever it passed, the task was
+made harder (new traps that follow from the stated contract, new decoys, a
+new full proof) and its `task.toml` version was raised. The final versions
+got one or two graded attempts each. Earlier versions stay in the table as
 retired.
 
 Honest reading: deepseek-flash passed every graded attempt on every version
@@ -101,8 +105,10 @@ Across all 18 graded trials: 18 passed; turns used ranged from 7 to 60; cost per
 Total model spend: 2.9201 USD (Harbor's cost_usd), 13,257,904 input tokens of which 12,415,488 cached, 2,721,453 output tokens.
 <!-- tally:llm-summary:end -->
 
-Each task README lists every trial with a three-line failure note written
-after reading the trajectory and the verifier's per-check breakdown.
+Each task README lists every trial. No graded trial failed; a failed trial
+would get a three-line note in `results/failure_notes.json`, written after
+reading its trajectory and per-check breakdown, and the one note there
+explains the stopped trial.
 
 ## Quick start
 
@@ -124,7 +130,8 @@ scripts/tally.py --write    # regenerate the tables above from results/
 ```
 
 Requirements: Harbor 0.24.0, Docker, `uv` (check.sh creates a Python 3.12
-virtualenv with pytest 8.4.1).
+virtualenv with pytest 8.4.1, PyYAML 6.0.2 and jsonschema 4.23.0), and a C
+compiler for the C library task's offline check (skipped without one).
 
 ## How it works
 
@@ -133,15 +140,19 @@ virtualenv with pytest 8.4.1).
 checks. Base image pinned by digest, pip packages pinned, no network for the
 agent or the verifier.
 
-**Data and ground truth.** The forensics, ETL and git environments come from
-seeded, deterministic generators that never enter the agent's image (a
-throwaway build stage, or a generator kept under `tests/`); each also writes
-the ground truth, and its `dev/check_offline.sh` regenerates everything on
-the host and confirms it matches what is committed. The C library, config
-and sensor tasks ship fixed inputs, with the expected results (a reference
-resolver, a behavior model, hidden truth files) kept under `tests/`. In every
-task the reference solution reaches the answers by working only from what
-the agent can see, which is the evidence that the task is solvable.
+**Data and ground truth.** Five environments come from seeded,
+deterministic generators that never enter the agent's image (a throwaway
+build stage, or a generator kept under `tests/` or `generator/`); each also
+writes the ground truth or the verifier's pristine copy of the inputs. The C
+library is hand-written, and its hidden suite's expected output comes from an
+executable model of the header contracts (`tests/rbcsv_model.py`). Every task
+has a `dev/check_offline.sh` that `scripts/check.sh` runs: it regenerates the
+data on the host and confirms it matches what is committed (the C library
+task instead runs its hidden suite against the shipped and the patched
+library with the host's C compiler), and grades the reference solution
+against the ground truth. In every task the reference solution reaches the
+answers by working only from what the agent can see, which is the evidence
+that the task is solvable.
 
 **Verifier, in layers.**
 
@@ -230,6 +241,13 @@ and the results disagree.
 - In git-regression-hunt the check that the repository's own suite passes
   runs the agent's code in-process (inside the sandbox) and can be faked; the
   load-bearing behavior checks run outside the agent's process.
+- c-library-build-repair decides "what gets recompiled" by reading
+  `make -n` output and counting lines whose first word is a compiler name. A
+  Makefile that recompiles every object on every run, behind a first word
+  such as `env`, passes the incremental-build checks while ignoring the
+  header-dependency requirement (an independent review built this cheat and
+  it scored 1; see that task's README). Observing real compiler invocations
+  (a logging wrapper around `cc1` in the verifier container) would close it.
 - Next: more seeds per task (the generators already take a seed), a
   difficulty ladder per task by switching traps on and off, and trajectory
   analysis across many runs to find which trap each model falls into.
@@ -245,7 +263,7 @@ tasks/<name>/                 one Harbor task each (README inside every task)
   proofs/decoys, proofs/cheats   wrong solutions and cheats (each must score 0)
   proofs/results.json, REPORT.md, evidence/, LEAKSCAN-REPORT.md   vpk output
   proofs/task-fingerprint.txt hash of the task files the committed proof ran against
-  dev/check_offline.sh        offline reproducibility checks (generated tasks)
+  dev/check_offline.sh        offline checks: data regeneration, oracle against ground truth
 scripts/
   check.sh                    the one offline check command
   verifier_common/            shared verifier harness (copied byte for byte into each task)
