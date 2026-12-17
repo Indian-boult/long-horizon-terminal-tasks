@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct hash and the right fix in parse_duration, but nothing for parse_schedule, whose keywords also relied on the helper folding case (\"Every 1 Hour\", \"DAILY AT 09:30\").",
-  "duration_sec": 46.7,
+  "duration_sec": 50.3,
   "exception": null,
   "kind": "decoy",
   "rewards": {

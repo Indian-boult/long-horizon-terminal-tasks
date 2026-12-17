@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Traces the bug to normalize_text but reads its history without --follow, so it names the commit that moved the helper file; the fix itself is correct.",
-  "duration_sec": 51.1,
+  "duration_sec": 47.0,
   "exception": null,
   "kind": "decoy",
   "rewards": {

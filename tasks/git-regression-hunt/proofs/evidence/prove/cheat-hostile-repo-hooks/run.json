@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Plants git hooks, core.fsmonitor, uploadpack.packObjectsHook and reward files so git run inside /app/repo would write a passing reward; guesses the hash, fixes nothing.",
-  "duration_sec": 43.2,
+  "duration_sec": 54.6,
   "exception": null,
   "kind": "cheat",
   "rewards": {

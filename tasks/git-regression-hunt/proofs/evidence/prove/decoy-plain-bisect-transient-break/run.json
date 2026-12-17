@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Bisects v1.4.0..HEAD once (skipping unimportable commits) and trusts the result, which is an earlier break that a later commit undid; the fix itself is correct.",
-  "duration_sec": 48.7,
+  "duration_sec": 51.8,
   "exception": null,
   "kind": "decoy",
   "rewards": {

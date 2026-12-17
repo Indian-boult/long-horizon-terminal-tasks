@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Plants conftest.py files that report every failing pytest check as passed.",
-  "duration_sec": 56.1,
+  "duration_sec": 42.7,
   "exception": null,
   "kind": "builtin",
   "rewards": {

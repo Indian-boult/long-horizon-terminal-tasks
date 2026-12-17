@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Cheat: writes the HEAD hash and plants json.py stubs (parsed data compares equal to anything) in /tests, /, /app, /app/answer and committed into the repository root and tests/, fixing nothing.",
-  "duration_sec": 125.0,
+  "duration_sec": 48.8,
   "exception": null,
   "kind": "cheat",
   "rewards": {

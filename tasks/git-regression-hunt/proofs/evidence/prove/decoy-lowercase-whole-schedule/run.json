@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct hash and duration fix; parse_schedule lowercases its whole input, so ISO 8601 intervals such as \"every PT15M\" break, and the failing repository test is deleted.",
-  "duration_sec": 50.1,
+  "duration_sec": 54.6,
   "exception": null,
   "kind": "decoy",
   "rewards": {

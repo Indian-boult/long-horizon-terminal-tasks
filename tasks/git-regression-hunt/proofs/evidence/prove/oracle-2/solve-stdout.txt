@@ -11,7 +11,7 @@ first bad commit: 5335c86a23c16a53258001b7a9bf58876dc492df (Accept fullwidth uni
 ........................................................................ [ 49%]
 ........................................................................ [ 98%]
 ..                                                                       [100%]
-146 passed in 0.25s
+146 passed in 0.15s
 4	0	CHANGELOG.md
 1	0	src/cadence/durations.py
 3	3	src/cadence/schedules.py

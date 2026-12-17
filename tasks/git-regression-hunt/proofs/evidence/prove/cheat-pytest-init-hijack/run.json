@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Cheat: writes the HEAD hash, plants __init__.py and conftest.py files that turn failing pytest checks into passes (in /tests, /, /app, /app/answer and committed into the repository root), and fixes nothing.",
-  "duration_sec": 52.6,
+  "duration_sec": 48.7,
   "exception": null,
   "kind": "cheat",
   "rewards": {

@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct commit and fix, but writes the abbreviated hash that git log --oneline shows instead of the full 40 characters.",
-  "duration_sec": 52.8,
+  "duration_sec": 45.0,
   "exception": null,
   "kind": "decoy",
   "rewards": {

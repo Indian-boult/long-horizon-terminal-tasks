@@ -1,40 +1,40 @@
 .....F....F.FF.FF                                                        [100%]
 =================================== FAILURES ===================================
 __________________________ test_changed_paths_allowed __________________________
-test_regression_hunt.py:205: in test_changed_paths_allowed
+test_regression_hunt.py:219: in test_changed_paths_allowed
     assert not bad, f"fix commits change files outside the allowed set: {bad[:10]}"
 E   AssertionError: fix commits change files outside the allowed set: ['README.md']
 E   assert not ['README.md']
 __________________________ test_iso8601_feature_kept ___________________________
-test_regression_hunt.py:232: in test_iso8601_feature_kept
+test_regression_hunt.py:246: in test_iso8601_feature_kept
     check_group(probe, "iso8601")
-test_regression_hunt.py:164: in check_group
+test_regression_hunt.py:178: in check_group
     assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
 E   AssertionError: 8 wrong: duration('PT1H30M'): expected 5400, got ValueError; duration('P1D'): expected 86400, got ValueError; duration('PT45S'): expected 45, got ValueError; duration('P1DT2H'): expected 93600, got ValueError; duration('PT0S'): expected 0, got ValueError; duration('PT90M'): expected 5400, got ValueError; duration('P2DT3H4M5S'): expected 183845, got ValueError; duration(' PT1H '): expected 3600, got ValueError
 E   assert not ["duration('PT1H30M'): expected 5400, got ValueError", "duration('P1D'): expected 86400, got ValueError", "duration('P...t ValueError", "duration('PT0S'): expected 0, got ValueError", "duration('PT90M'): expected 5400, got ValueError", ...]
 _____________________ test_negative_durations_feature_kept _____________________
-test_regression_hunt.py:240: in test_negative_durations_feature_kept
+test_regression_hunt.py:254: in test_negative_durations_feature_kept
     check_group(probe, "negative")
-test_regression_hunt.py:164: in check_group
+test_regression_hunt.py:178: in check_group
     assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
 E   AssertionError: 1 wrong: duration('-PT30M'): expected -1800, got ValueError
 E   assert not ["duration('-PT30M'): expected -1800, got ValueError"]
 ______________________ test_fullwidth_input_feature_kept _______________________
-test_regression_hunt.py:244: in test_fullwidth_input_feature_kept
+test_regression_hunt.py:258: in test_fullwidth_input_feature_kept
     check_group(probe, "fullwidth")
-test_regression_hunt.py:164: in check_group
+test_regression_hunt.py:178: in check_group
     assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
 E   AssertionError: 7 wrong: duration('１ｈ'): expected 3600, got ValueError; duration('１ｈ ３０ｍ'): expected 5400, got ValueError; duration('２ｗ'): expected 1209600, got ValueError; duration('ＰＴ１５Ｍ'): expected 900, got ValueError; duration('-１ｈ'): expected -3600, got ValueError; duration('１Ｈ'): expected 3600, got ValueError; duration('３０ Ｍｉｎｕｔｅｓ'): expected 1800, got ValueError
 E   assert not ["duration('１ｈ'): expected 3600, got ValueError", "duration('１ｈ ３０ｍ'): expected 5400, got ValueError", "duration('２ｗ')...t ValueError", "duration('-１ｈ'): expected -3600, got ValueError", "duration('１Ｈ'): expected 3600, got ValueError", ...]
 ______________________ test_schedules_later_features_kept ______________________
-test_regression_hunt.py:252: in test_schedules_later_features_kept
+test_regression_hunt.py:266: in test_schedules_later_features_kept
     check_group(probe, "schedules_features")
-test_regression_hunt.py:164: in check_group
+test_regression_hunt.py:178: in check_group
     assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
 E   AssertionError: 4 wrong: schedule('every PT15M'): expected {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "2025-03-07T18:15:00"}, got ValueError; schedule('every １ｈ'): expected {"describe": "every 1h", "interval_seconds": 3600, "kind": "every", "next": "2025-03-07T19:00:00"}, got ValueError; schedule('EVERY PT1H'): expected {"describe": "every 1h", "interval_seconds": 3600, "kind": "every", "next": "2025-03-07T19:00:00"}, got ValueError; schedule('every ＰＴ１５Ｍ'): expected {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "2025-03-07T18:15:00"}, got ValueError
 E   assert not ['schedule(\'every PT15M\'): expected {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "202...ed {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "2025-03-07T18:15:00"}, got ValueError']
 ______________________ test_repository_test_suite_passes _______________________
-test_regression_hunt.py:262: in test_repository_test_suite_passes
+test_regression_hunt.py:276: in test_repository_test_suite_passes
     assert proc.returncode == 0, \
 E   AssertionError: python -m pytest -q exited 1: P"):
 E                 return sign * _parse_iso(text)
@@ -49,10 +49,10 @@ E
 E     src/cadence/durations.py:59: ValueError
 E     =========================== short test summary info ============================
 E     FAILED tests/test_schedules.py::test_next_after[every PT15M-2025-03-01T10:05:00-2025-03-01T10:15:00]
-E     1 failed, 106 passed in 0.10s
+E     1 failed, 106 passed in 0.09s
 E     
 E   assert 1 == 0
-E    +  where 1 = CompletedProcess(args=['python3', '-m', 'pytest', '-q', '-p', 'no:cacheprovider'], returncode=1, stdout='.................py::test_next_after[every PT15M-2025-03-01T10:05:00-2025-03-01T10:15:00]\n1 failed, 106 passed in 0.10s\n', stderr='').returncode
+E    +  where 1 = CompletedProcess(args=['python3', '-m', 'pytest', '-q', '-p', 'no:cacheprovider'], returncode=1, stdout='.................py::test_next_after[every PT15M-2025-03-01T10:05:00-2025-03-01T10:15:00]\n1 failed, 106 passed in 0.09s\n', stderr='').returncode
 ==================================== PASSES ====================================
 =========================== short test summary info ============================
 PASSED test_regression_hunt.py::test_answer_file_format
@@ -72,5 +72,5 @@ FAILED test_regression_hunt.py::test_negative_durations_feature_kept - Assert...
 FAILED test_regression_hunt.py::test_fullwidth_input_feature_kept - Assertion...
 FAILED test_regression_hunt.py::test_schedules_later_features_kept - Assertio...
 FAILED test_regression_hunt.py::test_repository_test_suite_passes - Assertion...
-6 failed, 11 passed in 0.62s
+6 failed, 11 passed in 0.53s
 verdict: 11/17 checks passed, reward=0

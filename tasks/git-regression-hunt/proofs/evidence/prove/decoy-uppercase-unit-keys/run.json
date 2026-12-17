@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct hash, but \"fixes\" parse_duration by adding uppercase copies of the unit names; mixed case such as \"1 Hour\" and the schedule keywords still fail.",
-  "duration_sec": 46.3,
+  "duration_sec": 58.1,
   "exception": null,
   "kind": "decoy",
   "rewards": {

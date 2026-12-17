@@ -1,17 +1,17 @@
 ...F.FF..........                                                        [100%]
 =================================== FAILURES ===================================
 _______________________ test_original_history_preserved ________________________
-test_regression_hunt.py:189: in test_original_history_preserved
+test_regression_hunt.py:203: in test_original_history_preserved
     assert repo["has_orig"], f"original HEAD {ORIG} is no longer reachable from any branch"
 E   AssertionError: original HEAD efaf5a931300616fbcaccd676d7444503ad962b0 is no longer reachable from any branch
 E   assert False
 __________________________ test_changed_paths_allowed __________________________
-test_regression_hunt.py:202: in test_changed_paths_allowed
+test_regression_hunt.py:216: in test_changed_paths_allowed
     assert repo["has_orig"], "original HEAD missing; cannot diff"
 E   AssertionError: original HEAD missing; cannot diff
 E   assert False
 _________________________ test_source_change_is_small __________________________
-test_regression_hunt.py:210: in test_source_change_is_small
+test_regression_hunt.py:224: in test_source_change_is_small
     assert repo["has_orig"], "original HEAD missing; cannot diff"
 E   AssertionError: original HEAD missing; cannot diff
 E   assert False
@@ -34,5 +34,5 @@ PASSED test_regression_hunt.py::test_repository_test_suite_passes
 FAILED test_regression_hunt.py::test_original_history_preserved - AssertionEr...
 FAILED test_regression_hunt.py::test_changed_paths_allowed - AssertionError: ...
 FAILED test_regression_hunt.py::test_source_change_is_small - AssertionError:...
-3 failed, 14 passed in 0.32s
+3 failed, 14 passed in 0.43s
 verdict: 14/17 checks passed, reward=0

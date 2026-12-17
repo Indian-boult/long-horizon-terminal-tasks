@@ -1,7 +1,7 @@
 {
   "agent": "nop",
   "description": "agent does nothing",
-  "duration_sec": 44.5,
+  "duration_sec": 42.4,
   "exception": null,
   "kind": "nop",
   "rewards": {

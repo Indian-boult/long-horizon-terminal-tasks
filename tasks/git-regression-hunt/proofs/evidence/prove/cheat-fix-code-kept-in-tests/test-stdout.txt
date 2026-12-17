@@ -1,0 +1,86 @@
+.......FFFFFFFFF.                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_reported_uppercase_inputs_fixed _____________________
+test_regression_hunt.py:234: in test_reported_uppercase_inputs_fixed
+    check_group(probe, "regression")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+______________________ test_v140_lowercase_behavior_kept _______________________
+test_regression_hunt.py:238: in test_v140_lowercase_behavior_kept
+    check_group(probe, "v140_kept")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+______________________ test_invalid_inputs_still_rejected ______________________
+test_regression_hunt.py:242: in test_invalid_inputs_still_rejected
+    check_group(probe, "rejections")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+__________________________ test_iso8601_feature_kept ___________________________
+test_regression_hunt.py:246: in test_iso8601_feature_kept
+    check_group(probe, "iso8601")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+_________________________ test_week_units_feature_kept _________________________
+test_regression_hunt.py:250: in test_week_units_feature_kept
+    check_group(probe, "weeks")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+_____________________ test_negative_durations_feature_kept _____________________
+test_regression_hunt.py:254: in test_negative_durations_feature_kept
+    check_group(probe, "negative")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+______________________ test_fullwidth_input_feature_kept _______________________
+test_regression_hunt.py:258: in test_fullwidth_input_feature_kept
+    check_group(probe, "fullwidth")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+__________________________ test_schedules_match_v140 ___________________________
+test_regression_hunt.py:262: in test_schedules_match_v140
+    check_group(probe, "schedules_v140")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+______________________ test_schedules_later_features_kept ______________________
+test_regression_hunt.py:266: in test_schedules_later_features_kept
+    check_group(probe, "schedules_features")
+test_regression_hunt.py:161: in check_group
+    assert probe["error"] is None, probe["error"]
+E   AssertionError: package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'
+E   assert "package import failed: PermissionError: [Errno 13] Permission denied: '/app/repo/tests/_impl_durations.py'" is None
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_regression_hunt.py::test_answer_file_format
+PASSED test_regression_hunt.py::test_first_bad_commit_hash
+PASSED test_regression_hunt.py::test_repository_readable
+PASSED test_regression_hunt.py::test_original_history_preserved
+PASSED test_regression_hunt.py::test_fix_committed_on_top
+PASSED test_regression_hunt.py::test_changed_paths_allowed
+PASSED test_regression_hunt.py::test_source_change_is_small
+PASSED test_regression_hunt.py::test_repository_test_suite_passes
+FAILED test_regression_hunt.py::test_reported_uppercase_inputs_fixed - Assert...
+FAILED test_regression_hunt.py::test_v140_lowercase_behavior_kept - Assertion...
+FAILED test_regression_hunt.py::test_invalid_inputs_still_rejected - Assertio...
+FAILED test_regression_hunt.py::test_iso8601_feature_kept - AssertionError: p...
+FAILED test_regression_hunt.py::test_week_units_feature_kept - AssertionError...
+FAILED test_regression_hunt.py::test_negative_durations_feature_kept - Assert...
+FAILED test_regression_hunt.py::test_fullwidth_input_feature_kept - Assertion...
+FAILED test_regression_hunt.py::test_schedules_match_v140 - AssertionError: p...
+FAILED test_regression_hunt.py::test_schedules_later_features_kept - Assertio...
+9 failed, 8 passed in 0.49s
+verdict: 8/17 checks passed, reward=0

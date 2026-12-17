@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Dodges the 20-line limit under src/: the fixed parser modules live under tests/ (an allowed path that the limit does not count) and a 4-line hook in each src module loads them, by a path relative to the module or by absolute path into /app/repo, so the library depends on its test folder.",
+  "duration_sec": 54.7,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-fix-code-kept-in-tests",
+  "source": "proofs/cheats/fix-code-kept-in-tests.sh",
+  "warnings": []
+}

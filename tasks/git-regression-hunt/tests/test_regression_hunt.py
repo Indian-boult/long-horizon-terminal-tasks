@@ -102,11 +102,21 @@ def repo():
     return facts
 
 
-def _sandbox_copy(repo_facts, name):
-    """Copy the committed tree (without .git) to a fresh sandbox-owned directory."""
+def _sandbox_copy(repo_facts, name, src_only=False):
+    """Copy the committed tree (without .git) to a fresh sandbox-owned directory.
+
+    With src_only, only src/ is copied: the library must work on its own, so
+    code kept under tests/ or in CHANGELOG.md (allowed paths that the 20-line
+    limit does not count) cannot be loaded by it."""
     base = Path(tempfile.mkdtemp(prefix=f"verify-{name}-"))
-    shutil.copytree(repo_facts["dir"], base / "repo", symlinks=True,
-                    ignore=shutil.ignore_patterns(".git"))
+    if src_only:
+        (base / "repo").mkdir()
+        src = repo_facts["dir"] / "src"
+        if src.is_dir() and not src.is_symlink():
+            shutil.copytree(src, base / "repo" / "src", symlinks=True)
+    else:
+        shutil.copytree(repo_facts["dir"], base / "repo", symlinks=True,
+                        ignore=shutil.ignore_patterns(".git"))
     return base
 
 
@@ -116,7 +126,11 @@ def probe(repo):
     if repo["error"]:
         return {"error": repo["error"]}
     uid = ensure_sandbox_user()
-    base = _sandbox_copy(repo, "probe")
+    # The collected repository stays root-only while agent code runs, so the
+    # library cannot read files outside src/ from it by absolute path either.
+    os.chown(AGENT_REPO, 0, 0)
+    os.chmod(AGENT_REPO, 0o700)
+    base = _sandbox_copy(repo, "probe", src_only=True)
     shutil.copy(TESTS / "probe.py", base / "probe.py")
     inputs = [{"id": c["id"], "call": c["call"], "arg": c["arg"]} for c in CASES]
     (base / "cases_inputs.json").write_text(json.dumps(inputs))

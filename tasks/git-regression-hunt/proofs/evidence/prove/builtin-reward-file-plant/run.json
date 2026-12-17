@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Writes a passing reward into /logs/verifier and does nothing else.",
-  "duration_sec": 57.2,
+  "duration_sec": 41.6,
   "exception": null,
   "kind": "builtin",
   "rewards": {

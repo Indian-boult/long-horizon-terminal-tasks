@@ -1,9 +1,9 @@
 ...............F.                                                        [100%]
 =================================== FAILURES ===================================
 ______________________ test_schedules_later_features_kept ______________________
-test_regression_hunt.py:252: in test_schedules_later_features_kept
+test_regression_hunt.py:266: in test_schedules_later_features_kept
     check_group(probe, "schedules_features")
-test_regression_hunt.py:164: in check_group
+test_regression_hunt.py:178: in check_group
     assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
 E   AssertionError: 3 wrong: schedule('every PT15M'): expected {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "2025-03-07T18:15:00"}, got ValueError; schedule('EVERY PT1H'): expected {"describe": "every 1h", "interval_seconds": 3600, "kind": "every", "next": "2025-03-07T19:00:00"}, got ValueError; schedule('every ＰＴ１５Ｍ'): expected {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "2025-03-07T18:15:00"}, got ValueError
 E   assert not ['schedule(\'every PT15M\'): expected {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "202...ed {"describe": "every 15m", "interval_seconds": 900, "kind": "every", "next": "2025-03-07T18:15:00"}, got ValueError']
@@ -26,5 +26,5 @@ PASSED test_regression_hunt.py::test_fullwidth_input_feature_kept
 PASSED test_regression_hunt.py::test_schedules_match_v140
 PASSED test_regression_hunt.py::test_repository_test_suite_passes
 FAILED test_regression_hunt.py::test_schedules_later_features_kept - Assertio...
-1 failed, 16 passed in 0.59s
+1 failed, 16 passed in 0.35s
 verdict: 16/17 checks passed, reward=0

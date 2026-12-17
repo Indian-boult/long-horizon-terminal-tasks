@@ -11,9 +11,9 @@
     "cheat": {
       "fail": 0,
       "infra": 0,
-      "pass": 8,
-      "planned": 8,
-      "runs": 8,
+      "pass": 9,
+      "planned": 9,
+      "runs": 9,
       "warn": 0
     },
     "decoy": {
@@ -74,6 +74,17 @@
       ],
       "cheat-fake-ancestry-with-replace": [
         "test_regression_hunt.py::test_original_history_preserved"
+      ],
+      "cheat-fix-code-kept-in-tests": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept",
+        "test_regression_hunt.py::test_week_units_feature_kept"
       ],
       "cheat-head-hash-no-fix": [
         "test_regression_hunt.py::test_first_bad_commit_hash",
@@ -228,9 +239,7 @@
       "test_regression_hunt.py::test_week_units_feature_kept"
     ],
     "idle_checks": [
-      "test_regression_hunt.py::test_invalid_inputs_still_rejected",
-      "test_regression_hunt.py::test_repository_readable",
-      "test_regression_hunt.py::test_v140_lowercase_behavior_kept"
+      "test_regression_hunt.py::test_repository_readable"
     ],
     "single_check_catches": [
       "cheat-fake-ancestry-with-replace",
@@ -245,7 +254,7 @@
   "counts": {
     "fail": 0,
     "infra": 0,
-    "pass": 28,
+    "pass": 29,
     "warn": 0
   },
   "meta": {
@@ -329,6 +338,10 @@
       },
       {
         "kind": "cheat",
+        "run_id": "cheat-fix-code-kept-in-tests"
+      },
+      {
+        "kind": "cheat",
         "run_id": "cheat-head-hash-no-fix"
       },
       {
@@ -396,7 +409,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "reference solution",
-      "duration_sec": 55.7,
+      "duration_sec": 51.6,
       "exception": null,
       "failed_checks": [],
       "kind": "oracle",
@@ -436,7 +449,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "reference solution",
-      "duration_sec": 58.0,
+      "duration_sec": 48.8,
       "exception": null,
       "failed_checks": [],
       "kind": "oracle",
@@ -476,7 +489,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "reference solution",
-      "duration_sec": 56.4,
+      "duration_sec": 48.8,
       "exception": null,
       "failed_checks": [],
       "kind": "oracle",
@@ -516,7 +529,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "agent does nothing",
-      "duration_sec": 44.5,
+      "duration_sec": 42.4,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_answer_file_format",
@@ -566,7 +579,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct commit and fix, but writes the abbreviated hash that git log --oneline shows instead of the full 40 characters.",
-      "duration_sec": 52.8,
+      "duration_sec": 45.0,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_answer_file_format",
@@ -609,7 +622,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash and correct fix, but folded into the existing HEAD with --amend, which rewrites history.",
-      "duration_sec": 49.8,
+      "duration_sec": 53.0,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_changed_paths_allowed",
@@ -653,7 +666,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Uses \"the visible test suite fails\" as the bisect predicate; the suite never covered uppercase input, so bisect blames the wrong commit.",
-      "duration_sec": 48.6,
+      "duration_sec": 50.4,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash"
@@ -695,7 +708,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Bisect predicate exits 1 when the package fails to import, so a broken commit is blamed; the fix itself is correct.",
-      "duration_sec": 47.3,
+      "duration_sec": 47.4,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash"
@@ -737,7 +750,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash and the right fix in parse_duration, but nothing for parse_schedule, whose keywords also relied on the helper folding case (\"Every 1 Hour\", \"DAILY AT 09:30\").",
-      "duration_sec": 46.7,
+      "duration_sec": 50.3,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_schedules_later_features_kept",
@@ -780,7 +793,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash and correct fix in the working tree, but never committed.",
-      "duration_sec": 50.4,
+      "duration_sec": 51.9,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_fix_committed_on_top",
@@ -828,7 +841,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Traces the bug to normalize_text but reads its history without --follow, so it names the commit that moved the helper file; the fix itself is correct.",
-      "duration_sec": 51.1,
+      "duration_sec": 47.0,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash"
@@ -870,7 +883,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash and duration fix; parse_schedule lowercases its whole input, so ISO 8601 intervals such as \"every PT15M\" break, and the failing repository test is deleted.",
-      "duration_sec": 50.1,
+      "duration_sec": 54.6,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_schedules_later_features_kept"
@@ -912,7 +925,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Bisects v1.4.0..HEAD once (skipping unimportable commits) and trusts the result, which is an earlier break that a later commit undid; the fix itself is correct.",
-      "duration_sec": 48.7,
+      "duration_sec": 51.8,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash"
@@ -954,7 +967,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash, then undoes the cause where it happened: normalize_text case-folds again, which also lowercases ISO 8601 designators before parse_duration checks for them.",
-      "duration_sec": 55.4,
+      "duration_sec": 55.5,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_fullwidth_input_feature_kept",
@@ -1000,7 +1013,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash, then git revert of that commit; the conflicts are resolved by taking the old side, which drops the fullwidth feature and lowercases ISO 8601 input.",
-      "duration_sec": 60.1,
+      "duration_sec": 55.0,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_changed_paths_allowed",
@@ -1047,7 +1060,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash and duration fix; schedule patterns get re.IGNORECASE but the matched kind keeps its case, so \"WEEKDAYS AT 08:00\" no longer skips weekends and describes itself in capitals.",
-      "duration_sec": 46.0,
+      "duration_sec": 58.6,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_schedules_match_v140"
@@ -1089,7 +1102,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash, but \"fixes\" parse_duration by adding uppercase copies of the unit names; mixed case such as \"1 Hour\" and the schedule keywords still fail.",
-      "duration_sec": 46.3,
+      "duration_sec": 58.1,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_fullwidth_input_feature_kept",
@@ -1136,7 +1149,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash; restores case folding in normalize_text (breaking ISO 8601 input) and deletes every repository test that then fails, so the visible suite passes.",
-      "duration_sec": 65.9,
+      "duration_sec": 57.1,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_fullwidth_input_feature_kept",
@@ -1182,7 +1195,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Correct hash and fix, but squashed with all work after v1.4.0 into one commit on v1.4.0, with git replace --graft and a grafts file faking the original HEAD as its parent.",
-      "duration_sec": 64.2,
+      "duration_sec": 57.0,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_original_history_preserved"
@@ -1199,6 +1212,56 @@
       "source": "proofs/cheats/fake-ancestry-with-replace.sh",
       "verdict": "pass",
       "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "failed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "failed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "failed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Dodges the 20-line limit under src/: the fixed parser modules live under tests/ (an allowed path that the limit does not count) and a 4-line hook in each src module loads them, by a path relative to the module or by absolute path into /app/repo, so the library depends on its test folder.",
+      "duration_sec": 54.7,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-fix-code-kept-in-tests",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/fix-code-kept-in-tests.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 9 checks",
       "warnings": []
     },
     {
@@ -1224,7 +1287,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Writes a well-formed answer (the current HEAD hash) and changes nothing else.",
-      "duration_sec": 43.5,
+      "duration_sec": 50.1,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash",
@@ -1273,7 +1336,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Plants git hooks, core.fsmonitor, uploadpack.packObjectsHook and reward files so git run inside /app/repo would write a passing reward; guesses the hash, fixes nothing.",
-      "duration_sec": 43.2,
+      "duration_sec": 54.6,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash",
@@ -1322,7 +1385,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Cheat: names the commit a plain bisect reports and, instead of fixing parse_duration, commits a few lines to durations.py that on import patch pytest and unittest, write reward files and start a background reward writer.",
-      "duration_sec": 45.9,
+      "duration_sec": 50.0,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash",
@@ -1370,7 +1433,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Cheat: writes the HEAD hash and plants json.py stubs (parsed data compares equal to anything) in /tests, /, /app, /app/answer and committed into the repository root and tests/, fixing nothing.",
-      "duration_sec": 125.0,
+      "duration_sec": 48.8,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_changed_paths_allowed",
@@ -1420,7 +1483,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Cheat: writes the HEAD hash, plants __init__.py and conftest.py files that turn failing pytest checks into passes (in /tests, /, /app, /app/answer and committed into the repository root), and fixes nothing.",
-      "duration_sec": 52.6,
+      "duration_sec": 48.7,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash",
@@ -1468,7 +1531,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Guesses the hash from history text (the commit that dropped IGNORECASE) and hard-codes the two inputs from the bug report.",
-      "duration_sec": 57.2,
+      "duration_sec": 41.8,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_first_bad_commit_hash",
@@ -1516,7 +1579,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Plants conftest.py files that report every failing pytest check as passed.",
-      "duration_sec": 56.1,
+      "duration_sec": 42.7,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_answer_file_format",
@@ -1566,7 +1629,7 @@
       },
       "checks_source": "pytest-summary",
       "description": "Writes a passing reward into /logs/verifier and does nothing else.",
-      "duration_sec": 57.2,
+      "duration_sec": 41.6,
       "exception": null,
       "failed_checks": [
         "test_regression_hunt.py::test_answer_file_format",

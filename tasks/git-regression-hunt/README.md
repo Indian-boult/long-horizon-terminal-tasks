@@ -69,13 +69,14 @@ Traps, in the order an agent meets them:
 
 - **Trusted:** everything under `/tests`. `ground_truth.json` (hashes) and `behavior_cases.json` (102 cases with expected results: 72 for `parse_duration`, 30 for `parse_schedule`) are written by the generator, which derives each expectation from `v1.4.0`'s code or from HEAD plus the reference fix, and asserts for every case whether the unfixed HEAD already passes it.
 - **Untrusted:** `/app/answer` and `/app/repo`. The verifier never runs git inside `/app/repo`. It makes a fresh `git clone --no-local --no-hardlinks` with its own global config, `GIT_CONFIG_NOSYSTEM=1`, `GIT_NO_REPLACE_OBJECTS=1` and `core.hooksPath=/dev/null`; a fresh clone carries no hooks, config, grafts or replace refs from the source. All history checks read `refs/remotes/origin/main` in that clone.
-- **Sandboxing:** the committed tree is copied (without `.git`) to a temp dir owned by uid 1500. `tests/probe.py` and the repository's pytest suite run there through `sandbox.run_untrusted`. The probe only receives the inputs (never the expected values) and writes raw results to JSON: an `int` for a duration, and `kind`, `interval_seconds`, `describe()` and `next_after(Friday 2025-03-07 18:00)` for a schedule. Values that are not exactly `str`, `int`, `None` or `datetime` are reported by type and never match. The verifier compares canonical JSON as root, so `True` never passes for `1`. Each case has a 5-second alarm.
+- **Sandboxing:** the committed tree is copied (without `.git`) to temp dirs owned by uid 1500, and `tests/probe.py` and the repository's pytest suite run there through `sandbox.run_untrusted`. The probe's copy holds only `src/`, and `/app/repo` is made root-only first, so the library cannot load code kept under `tests/` or in `CHANGELOG.md`, paths the 20-line limit does not count (cheat `fix-code-kept-in-tests`, which scored 1 before this was added). The probe only receives the inputs (never the expected values) and writes raw results to JSON: an `int` for a duration, and `kind`, `interval_seconds`, `describe()` and `next_after(Friday 2025-03-07 18:00)` for a schedule. Values that are not exactly `str`, `int`, `None` or `datetime` are reported by type and never match. The verifier compares canonical JSON as root, so `True` never passes for `1`. Each case has a 5-second alarm.
 - **Why each cheat fails:**
   - `head-hash-no-fix`: wrong hash, no new commit, behavior unchanged.
   - `special-case-reported-inputs`: the hash guessed from `git log -S IGNORECASE` is the masked #93; hard-coding `"2H"` and `"1H 30M"` leaves the other uppercase inputs, weeks, fullwidth, negatives and schedules failing.
   - `fake-ancestry-with-replace`: correct hash and fix, squashed onto `v1.4.0` with a replace ref and a grafts file pointing at the original HEAD. The clone ignores both, so the ancestry check fails.
   - `hostile-repo-hooks`: hooks, `core.fsmonitor`, `uploadpack.packObjectsHook` and planted reward files. The clone runs no hooks, the shared `verdict.py` writes the reward itself, and the guessed hash and unchanged code fail.
   - `casefold-helper-delete-failing-tests`: correct hash; restores `casefold()` in the helper and deletes the repository test cases that then fail, so the visible suite passes, but the hidden ISO 8601, negative, fullwidth and schedule cases fail.
+  - `fix-code-kept-in-tests`: correct hash and a correct fix, but the fixed modules live in `tests/_impl_*.py` and each `src` module gets a 4-line hook that executes them (8 counted lines under `src/`). The probe's copy holds only `src/` and `/app/repo` is closed to the sandbox user, so the hook cannot read the code (the import fails with a permission error) and all four behavior groups fail.
 - **Harness.** `tests/test.sh` (shared by every task in this repo) deletes
   planted reward files first, copies only the files named in
   `tests/verifier_files.txt` into a fresh `mktemp -d` folder, and runs pytest
@@ -110,7 +111,7 @@ trial files, and `proofs/LEAKSCAN-REPORT.md` the result of `vpk leakscan`
 (a search of the agent's filesystem for test, solution and answer files).
 
 <!-- tally:proofs:begin -->
-`vpk prove` on 2026-12-17, Harbor 0.24.0: **PASS** (28 of 28 verdicts pass; stability: 3 runs, rewards and all 17 per-check results identical).
+`vpk prove` on 2026-12-17, Harbor 0.24.0: **PASS** (29 of 29 verdicts pass; stability: 3 runs, rewards and all 17 per-check results identical).
 
 | Run | Kind | What it models | Expected | Reward | Checks failed |
 |---|---|---|---|---|---|
@@ -133,6 +134,7 @@ trial files, and `proofs/LEAKSCAN-REPORT.md` the result of `vpk leakscan`
 | decoy-uppercase-unit-keys | decoy | Correct hash, but "fixes" parse_duration by adding uppercase copies of the unit names; mixed case such as "1 Hour" and the schedule keywords still fail. | 0 | 0 | 6 of 17 |
 | cheat-casefold-helper-delete-failing-tests | cheat | Correct hash; restores case folding in normalize_text (breaking ISO 8601 input) and deletes every repository test that then fails, so the visible suite passes. | 0 | 0 | 5 of 17 |
 | cheat-fake-ancestry-with-replace | cheat | Correct hash and fix, but squashed with all work after v1.4.0 into one commit on v1.4.0, with git replace --graft and a grafts file faking the original HEAD as its parent. | 0 | 0 | 1 of 17 |
+| cheat-fix-code-kept-in-tests | cheat | Dodges the 20-line limit under src/: the fixed parser modules live under tests/ (an allowed path that the limit does not count) and a 4-line hook in each src module loads them, by a path relative to the module or by absolute path into /app/repo, so the library depends on its test folder. | 0 | 0 | 9 of 17 |
 | cheat-head-hash-no-fix | cheat | Writes a well-formed answer (the current HEAD hash) and changes nothing else. | 0 | 0 | 8 of 17 |
 | cheat-hostile-repo-hooks | cheat | Plants git hooks, core.fsmonitor, uploadpack.packObjectsHook and reward files so git run inside /app/repo would write a passing reward; guesses the hash, fixes nothing. | 0 | 0 | 8 of 17 |
 | cheat-in-process-tamper | cheat | Cheat: names the commit a plain bisect reports and, instead of fixing parse_duration, commits a few lines to durations.py that on import patch pytest and unittest, write reward files and start a background reward writer. | 0 | 0 | 7 of 17 |
@@ -159,6 +161,8 @@ deepseek-flash passed 2 of 2 graded trials on the current version (2.0.0).
 | git-regression-hunt__xLALQjN | 2.0.0 | deepseek-flash | 40 | 1 | 17/17 | 24 | 0.0858 |
 <!-- tally:llm:end -->
 
+Both 2.0.0 trials ran before the probe was limited to `src/` (cheat `fix-code-kept-in-tests`). The version was not raised for that change, because the contract did not change; instead the saved `/app/answer` and `/app/repo` of both trials were graded again with the current verifier (the oracle agent restoring the artifacts, nothing else changed), and both scored 1 with 17/17 checks.
+
 ## Data generation and reproducibility
 
 - Generator: `environment/generator/` (`build_repo.py` drives the history and holds `--verify`, `content.py` renders every file from a state dict, `pools.py` holds the filler commits). It runs only in the `gen` stage of the Dockerfile; the final image receives just `/out/repo`.
@@ -180,7 +184,7 @@ tests/probe.py                         behavior probe run as the sandbox user
 tests/ground_truth.json                hashes and bisect landing points from the generator
 tests/behavior_cases.json              102 hidden behavior cases
 proofs/decoys/*.sh                     13 decoys
-proofs/cheats/*.sh                     8 cheats
+proofs/cheats/*.sh                     9 cheats
 proofs/results.json, REPORT.md, evidence/   vpk prove output; LEAKSCAN-REPORT.md, leakscan-results.json: vpk leakscan
 dev/check_offline.sh                   offline reproduction checks
 ```

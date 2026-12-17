@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Writes a well-formed answer (the current HEAD hash) and changes nothing else.",
-  "duration_sec": 43.5,
+  "duration_sec": 50.1,
   "exception": null,
   "kind": "cheat",
   "rewards": {

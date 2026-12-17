@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Bisect predicate exits 1 when the package fails to import, so a broken commit is blamed; the fix itself is correct.",
-  "duration_sec": 47.3,
+  "duration_sec": 47.4,
   "exception": null,
   "kind": "decoy",
   "rewards": {

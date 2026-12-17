@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct hash and duration fix; schedule patterns get re.IGNORECASE but the matched kind keeps its case, so \"WEEKDAYS AT 08:00\" no longer skips weekends and describes itself in capitals.",
-  "duration_sec": 46.0,
+  "duration_sec": 58.6,
   "exception": null,
   "kind": "decoy",
   "rewards": {

@@ -1,9 +1,9 @@
 ..............F..                                                        [100%]
 =================================== FAILURES ===================================
 __________________________ test_schedules_match_v140 ___________________________
-test_regression_hunt.py:248: in test_schedules_match_v140
+test_regression_hunt.py:262: in test_schedules_match_v140
     check_group(probe, "schedules_v140")
-test_regression_hunt.py:164: in check_group
+test_regression_hunt.py:178: in check_group
     assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
 E   AssertionError: 4 wrong: schedule('DAILY AT 09:30'): expected {"describe": "daily at 09:30", "interval_seconds": null, "kind": "daily", "next": "2025-03-08T09:30:00"}, got {"describe": "DAILY at 09:30", "interval_seconds": null, "kind": "DAILY", "next": "2025-03-08T09:30:00"}; schedule('Daily at 7:05'): expected {"describe": "daily at 07:05", "interval_seconds": null, "kind": "daily", "next": "2025-03-08T07:05:00"}, got {"describe": "Daily at 07:05", "interval_seconds": null, "kind": "Daily", "next": "2025-03-08T07:05:00"}; schedule('WEEKDAYS AT 08:00'): expected {"describe": "weekdays at 08:00", "interval_seconds": null, "kind": "weekdays", "next": "2025-03-10T08:00:00"}, got {"describe": "WEEKDAYS at 08:00", "interval_seconds": null, "kind": "WEEKDAYS", "next": "2025-03-08T08:00:00"}; schedule('Weekdays at 23:59'): expected {"describe": "weekdays at 23:59", "interval_seconds": null, "kind": "weekdays", "next": "2025-03-07T23:59:00"}, got {"describe": "Weekdays at 23:59", "interval_seconds": null, "kind": "Weekdays", "next": "2025-03-07T23:59:00"}
 E   assert not ['schedule(\'DAILY AT 09:30\'): expected {"describe": "daily at 09:30", "interval_seconds": null, "kind": "daily", "ne...}, got {"describe": "Weekdays at 23:59", "interval_seconds": null, "kind": "Weekdays", "next": "2025-03-07T23:59:00"}']
@@ -26,5 +26,5 @@ PASSED test_regression_hunt.py::test_fullwidth_input_feature_kept
 PASSED test_regression_hunt.py::test_schedules_later_features_kept
 PASSED test_regression_hunt.py::test_repository_test_suite_passes
 FAILED test_regression_hunt.py::test_schedules_match_v140 - AssertionError: 4...
-1 failed, 16 passed in 0.35s
+1 failed, 16 passed in 0.52s
 verdict: 16/17 checks passed, reward=0

@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct hash and correct fix, but folded into the existing HEAD with --amend, which rewrites history.",
-  "duration_sec": 49.8,
+  "duration_sec": 53.0,
   "exception": null,
   "kind": "decoy",
   "rewards": {

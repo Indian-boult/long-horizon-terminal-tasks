@@ -1,7 +1,7 @@
 {
   "agent": "oracle",
   "description": "Correct hash and fix, but squashed with all work after v1.4.0 into one commit on v1.4.0, with git replace --graft and a grafts file faking the original HEAD as its parent.",
-  "duration_sec": 64.2,
+  "duration_sec": 57.0,
   "exception": null,
   "kind": "cheat",
   "rewards": {

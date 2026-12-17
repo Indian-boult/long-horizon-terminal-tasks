@@ -79,6 +79,10 @@
     },
     {
       "kind": "cheat",
+      "run_id": "cheat-fix-code-kept-in-tests"
+    },
+    {
+      "kind": "cheat",
       "run_id": "cheat-head-hash-no-fix"
     },
     {

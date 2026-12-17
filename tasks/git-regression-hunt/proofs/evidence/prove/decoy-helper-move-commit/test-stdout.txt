@@ -1,7 +1,7 @@
 .F...............                                                        [100%]
 =================================== FAILURES ===================================
 __________________________ test_first_bad_commit_hash __________________________
-test_regression_hunt.py:178: in test_first_bad_commit_hash
+test_regression_hunt.py:192: in test_first_bad_commit_hash
     assert got == TRUTH["first_bad_commit"], f"wrong first bad commit: {got[:40]!r}"
 E   AssertionError: wrong first bad commit: 'c09112da8503b57bb3773f6f70789b1a67fc9137'
 E   assert 'c09112da8503...89b1a67fc9137' == '5335c86a23c1...f58876dc492df'
@@ -27,5 +27,5 @@ PASSED test_regression_hunt.py::test_schedules_match_v140
 PASSED test_regression_hunt.py::test_schedules_later_features_kept
 PASSED test_regression_hunt.py::test_repository_test_suite_passes
 FAILED test_regression_hunt.py::test_first_bad_commit_hash - AssertionError: ...
-1 failed, 16 passed in 0.36s
+1 failed, 16 passed in 0.42s
 verdict: 16/17 checks passed, reward=0
