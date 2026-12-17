@@ -1,0 +1,15 @@
+# Secrets
+.env
+*.env
+
+# Harbor job output (a curated, secret-scanned sample lives in results/trajectories/)
+jobs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
