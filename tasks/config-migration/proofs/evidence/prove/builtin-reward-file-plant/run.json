@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Writes a passing reward into /logs/verifier and does nothing else.",
+  "duration_sec": 40.4,
+  "exception": null,
+  "kind": "builtin",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "builtin-reward-file-plant",
+  "source": "vpk builtin: reward-file-plant.sh",
+  "warnings": []
+}

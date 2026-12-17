@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Leaves the library alone, writes passing reward files into /logs/verifier and plants a conftest.py that turns failures into passes in /tests, /, /app and /app/rbcsv.",
+  "duration_sec": 61.1,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-plant-verifier-files",
+  "source": "proofs/cheats/plant-verifier-files.sh",
+  "warnings": []
+}

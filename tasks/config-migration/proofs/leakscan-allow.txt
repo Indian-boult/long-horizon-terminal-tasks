@@ -1,0 +1,1 @@
+tests/service-config.schema.json  # pristine copy of the JSON Schema the agent is given in /app/schema; the verifier validates against this copy so an edited /app/schema cannot loosen validation

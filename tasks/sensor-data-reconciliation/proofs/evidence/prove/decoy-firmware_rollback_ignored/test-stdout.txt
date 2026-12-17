@@ -1,0 +1,32 @@
+...................F.                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_values[S07] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 110 values out of tolerance at S07: ('S07', '2026-03-21', 'humidity_pct') mean=60.16, expected 72.2851; ('S07', '2026-03-21', 'humidity_pct') min=0.62, expected 61.1000; ('S07', '2026-03-21', 'temperature_c') mean=24.20, expected 15.9294; ('S07', '2026-03-21', 'temperature_c') max=69.30, expected 20.9600; ('S07', '2026-03-22', 'humidity_pct') mean=32.06, expected 70.2793
+E   assert not ["('S07', '2026-03-21', 'humidity_pct') mean=60.16, expected 72.2851", "('S07', '2026-03-21', 'humidity_pct') min=0.62...'humidity_pct') mean=32.06, expected 70.2793", "('S07', '2026-03-22', 'humidity_pct') min=0.61, expected 59.9000", ...]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S02]
+PASSED test_daily.py::test_values[S03]
+PASSED test_daily.py::test_values[S04]
+PASSED test_daily.py::test_values[S05]
+PASSED test_daily.py::test_values[S06]
+PASSED test_daily.py::test_values[S08]
+FAILED test_daily.py::test_values[S07] - AssertionError: 110 values out of to...
+1 failed, 20 passed in 0.20s
+verdict: 20/21 checks passed, reward=0

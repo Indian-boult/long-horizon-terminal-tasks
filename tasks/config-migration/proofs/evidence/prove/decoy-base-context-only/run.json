@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Migrates the base context only and leaves every environment empty, ignoring [section@env] override sections.",
+  "duration_sec": 54.5,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-base-context-only",
+  "source": "proofs/decoys/base-context-only.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

@@ -1,0 +1,193 @@
+...........................................F..FF...FFFFF..FFFFFFFFF..F.F [ 87%]
+FFF.F.FFF.                                                               [100%]
+=================================== FAILURES ===================================
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.max_body_bytes: expected 2500000, found 2621440 | development: $.http.max_body_bytes: expected 2500000, found 2621440 | staging: $.http.max_body_bytes: expected 2500000, found 2621440 | production: $.http.max_body_bytes: expected 2500000, found 2621440
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | development: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | production: $.logging.rotate_size_bytes: expected 8200000, found 8598323
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | development: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | production: $.logging.rotate_size_bytes: expected 8200000, found 8598323
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.max_body_bytes: expected 2500000, found 2621440 | development: $.http.max_body_bytes: expected 2500000, found 2621440 | staging: $.http.max_body_bytes: expected 2500000, found 2621440 | production: $.http.max_body_bytes: expected 2500000, found 2621440
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.max_body_bytes: expected 2500000, found 2621440 | development: $.http.max_body_bytes: expected 2500000, found 2621440 | staging: $.http.max_body_bytes: expected 2500000, found 2621440 | production: $.http.max_body_bytes: expected 2500000, found 2621440
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | development: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | production: $.logging.rotate_size_bytes: expected 8200000, found 8598323
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | development: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | staging: $.logging.rotate_size_bytes: expected 50000000, found 52428800 | production: $.logging.rotate_size_bytes: expected 50000000, found 52428800
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache.max_size_bytes: expected 64000000, found 67108864 | development: $.cache.max_size_bytes: expected 64000000, found 67108864 | staging: $.cache.max_size_bytes: expected 64000000, found 67108864 | production: $.cache.max_size_bytes: expected 64000000, found 67108864
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | development: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8598323 | production: $.logging.rotate_size_bytes: expected 8200000, found 8598323
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+PASSED test_migration.py::test_resolved_semantics[archive-export]
+PASSED test_migration.py::test_resolved_semantics[backup-agent]
+PASSED test_migration.py::test_resolved_semantics[catalog-api]
+PASSED test_migration.py::test_resolved_semantics[config-watcher]
+PASSED test_migration.py::test_resolved_semantics[cron-hub]
+PASSED test_migration.py::test_resolved_semantics[edge-cache]
+PASSED test_migration.py::test_resolved_semantics[ingest-gateway]
+PASSED test_migration.py::test_resolved_semantics[inventory-sync]
+PASSED test_migration.py::test_resolved_semantics[rate-guard]
+PASSED test_migration.py::test_resolved_semantics[report-builder]
+PASSED test_migration.py::test_resolved_semantics[search-indexer]
+PASSED test_migration.py::test_resolved_semantics[tenant-router]
+PASSED test_migration.py::test_resolved_semantics[ticket-desk]
+PASSED test_migration.py::test_resolved_semantics[webhook-relay]
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: base: ...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+26 failed, 56 passed in 1.21s
+verdict: 56/82 checks passed, reward=0

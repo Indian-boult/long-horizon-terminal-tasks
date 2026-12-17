@@ -1,0 +1,47 @@
+......FF......FF.....                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_counts[S02] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 40 rows with wrong n at S02: ('S02', '2026-03-19', 'humidity_pct'): n=177, expected 178; ('S02', '2026-03-19', 'temperature_c'): n=173, expected 174; ('S02', '2026-03-20', 'humidity_pct'): n=189, expected 265; ('S02', '2026-03-20', 'temperature_c'): n=190, expected 268; ('S02', '2026-03-21', 'humidity_pct'): n=191, expected 285
+E   assert not ["('S02', '2026-03-19', 'humidity_pct'): n=177, expected 178", "('S02', '2026-03-19', 'temperature_c'): n=173, expecte...2026-03-21', 'humidity_pct'): n=191, expected 285", "('S02', '2026-03-21', 'temperature_c'): n=189, expected 285", ...]
+_______________________________ test_counts[S03] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 50 rows with wrong n at S03: ('S03', '2026-03-17', 'humidity_pct'): n=148, expected 98; ('S03', '2026-03-17', 'temperature_c'): n=146, expected 96; ('S03', '2026-03-18', 'humidity_pct'): n=157, expected 95; ('S03', '2026-03-18', 'temperature_c'): n=157, expected 95; ('S03', '2026-03-19', 'humidity_pct'): n=122, expected 96
+E   assert not ["('S03', '2026-03-17', 'humidity_pct'): n=148, expected 98", "('S03', '2026-03-17', 'temperature_c'): n=146, expected... '2026-03-19', 'humidity_pct'): n=122, expected 96", "('S03', '2026-03-19', 'temperature_c'): n=121, expected 95", ...]
+_______________________________ test_values[S02] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 69 values out of tolerance at S02: ('S02', '2026-03-19', 'humidity_pct') mean=44.35, expected 44.2969; ('S02', '2026-03-19', 'temperature_c') mean=6.37, expected 6.3920; ('S02', '2026-03-20', 'humidity_pct') mean=45.05, expected 43.8911; ('S02', '2026-03-20', 'temperature_c') mean=6.17, expected 6.6442; ('S02', '2026-03-21', 'humidity_pct') mean=45.32, expected 45.1884
+E   assert not ["('S02', '2026-03-19', 'humidity_pct') mean=44.35, expected 44.2969", "('S02', '2026-03-19', 'temperature_c') mean=6....humidity_pct') mean=45.32, expected 45.1884", "('S02', '2026-03-21', 'temperature_c') mean=6.25, expected 6.2258", ...]
+_______________________________ test_values[S03] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 99 values out of tolerance at S03: ('S03', '2026-03-17', 'humidity_pct') mean=51.10, expected 59.6814; ('S03', '2026-03-17', 'humidity_pct') min=32.65, expected 47.1800; ('S03', '2026-03-17', 'temperature_c') mean=26.60, expected 28.3453; ('S03', '2026-03-18', 'humidity_pct') mean=50.23, expected 60.9125; ('S03', '2026-03-18', 'humidity_pct') min=31.80, expected 49.5000
+E   assert not ["('S03', '2026-03-17', 'humidity_pct') mean=51.10, expected 59.6814", "('S03', '2026-03-17', 'humidity_pct') min=32.6...umidity_pct') min=31.80, expected 49.5000", "('S03', '2026-03-18', 'temperature_c') mean=26.11, expected 27.8236", ...]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S04]
+PASSED test_daily.py::test_values[S05]
+PASSED test_daily.py::test_values[S06]
+PASSED test_daily.py::test_values[S07]
+PASSED test_daily.py::test_values[S08]
+FAILED test_daily.py::test_counts[S02] - AssertionError: 40 rows with wrong n...
+FAILED test_daily.py::test_counts[S03] - AssertionError: 50 rows with wrong n...
+FAILED test_daily.py::test_values[S02] - AssertionError: 69 values out of tol...
+FAILED test_daily.py::test_values[S03] - AssertionError: 99 values out of tol...
+4 failed, 17 passed in 0.37s
+verdict: 17/21 checks passed, reward=0

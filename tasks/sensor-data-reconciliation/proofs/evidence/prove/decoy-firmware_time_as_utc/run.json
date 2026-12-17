@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Reads the wall-clock time on FIRMWARE lines as UTC instead of the site's local time.",
+  "duration_sec": 40.4,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-firmware_time_as_utc",
+  "source": "proofs/decoys/firmware_time_as_utc.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

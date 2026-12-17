@@ -1,0 +1,32 @@
+schema_version = "1.4"
+# Only these paths travel from the agent's container to the fresh verifier container.
+artifacts = [{ source = "/app/migrated" }, { source = "/app/legacy" }]
+
+[task]
+name = "indian-boult/config-migration"
+version = "2.0.0"
+description = "Migrate 40 legacy INI service configs (nested and optional includes, environment overrides with inheritance and %unset, interpolation with defaults, chained deprecated keys, exact decimal units) to schema-validated YAML with identical resolved values in every environment."
+authors = [{ name = "Indian-boult" }]
+keywords = ["config", "migration", "ini", "yaml", "json-schema", "long-horizon"]
+
+[metadata]
+author_name = "Indian-boult"
+difficulty = "hard"
+category = "software_engineering"
+tags = ["config-migration", "parsing", "yaml", "spec-reading"]
+expert_time_estimate_min = 120.0
+junior_time_estimate_min = 420.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

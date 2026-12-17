@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Follows %environment inheritance one level only, so development inherits staging but not the production overrides that staging inherits.",
+  "duration_sec": 51.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-inheritance-one-level",
+  "source": "proofs/decoys/inheritance-one-level.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

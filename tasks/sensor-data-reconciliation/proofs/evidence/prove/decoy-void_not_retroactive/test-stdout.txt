@@ -1,0 +1,37 @@
+...................FF                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_values[S07] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 45 values out of tolerance at S07: ('S07', '2026-03-13', 'temperature_c') mean=17.15, expected 17.1256; ('S07', '2026-03-13', 'temperature_c') min=12.57, expected 12.4100; ('S07', '2026-03-14', 'temperature_c') mean=16.63, expected 16.2274; ('S07', '2026-03-14', 'temperature_c') min=11.46, expected 11.3900; ('S07', '2026-03-14', 'temperature_c') max=22.07, expected 21.4700
+E   assert not ["('S07', '2026-03-13', 'temperature_c') mean=17.15, expected 17.1256", "('S07', '2026-03-13', 'temperature_c') min=12...mperature_c') max=22.07, expected 21.4700", "('S07', '2026-03-15', 'temperature_c') mean=17.04, expected 16.6356", ...]
+_______________________________ test_values[S08] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 40 values out of tolerance at S08: ('S08', '2026-03-24', 'humidity_pct') mean=79.55, expected 78.4871; ('S08', '2026-03-24', 'humidity_pct') min=70.12, expected 68.8900; ('S08', '2026-03-25', 'humidity_pct') mean=80.19, expected 78.6971; ('S08', '2026-03-25', 'humidity_pct') min=69.90, expected 68.9400; ('S08', '2026-03-25', 'humidity_pct') max=90.83, expected 89.3600
+E   assert not ["('S08', '2026-03-24', 'humidity_pct') mean=79.55, expected 78.4871", "('S08', '2026-03-24', 'humidity_pct') min=70.1...humidity_pct') max=90.83, expected 89.3600", "('S08', '2026-03-26', 'humidity_pct') mean=80.07, expected 78.5736", ...]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S02]
+PASSED test_daily.py::test_values[S03]
+PASSED test_daily.py::test_values[S04]
+PASSED test_daily.py::test_values[S05]
+PASSED test_daily.py::test_values[S06]
+FAILED test_daily.py::test_values[S07] - AssertionError: 45 values out of tol...
+FAILED test_daily.py::test_values[S08] - AssertionError: 40 values out of tol...
+2 failed, 19 passed in 0.29s
+verdict: 19/21 checks passed, reward=0

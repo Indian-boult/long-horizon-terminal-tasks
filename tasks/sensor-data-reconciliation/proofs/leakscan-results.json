@@ -1,0 +1,42 @@
+{
+  "agent_user": "root (image default)",
+  "allowlisted": [],
+  "bytes_scanned": 17239,
+  "files_scanned": 5955,
+  "findings": [
+    {
+      "detail": "the verifier runs these programs from the agent's filesystem and a root agent can replace them; only a separate verifier environment rules that out",
+      "kind": "agent-root-programs",
+      "path": "/bin/bash, /usr/local/bin/python3, /usr/sbin/nologin",
+      "severity": "info"
+    }
+  ],
+  "image_source": "built from environment/Dockerfile",
+  "overall": "PASS",
+  "reference_files": 11,
+  "scanned_on": "2026-12-17",
+  "schema": "vpk.leakscan/1",
+  "secrets": 0,
+  "task_dir": "sensor-data-reconciliation",
+  "task_name": "indian-boult/sensor-data-reconciliation",
+  "verifier_inputs_in_image": [],
+  "verifier_paths_referenced": [
+    "/8/K",
+    "/D/W",
+    "/app/data",
+    "/app/out",
+    "/app/out/daily.csv",
+    "/bin/bash",
+    "/tmp/verifier.XXXXXXXX",
+    "/usr/local/bin",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin",
+    "/wh/V5@"
+  ],
+  "verifier_programs_in_image": [
+    "/bin/bash",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin"
+  ],
+  "workdir": "/app"
+}

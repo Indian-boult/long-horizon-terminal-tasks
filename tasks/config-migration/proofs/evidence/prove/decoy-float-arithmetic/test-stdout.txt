@@ -1,0 +1,125 @@
+..................................................FF.FF...F.....F....... [ 87%]
+F......FF.                                                               [100%]
+=================================== FAILURES ===================================
+_____________________ test_resolved_semantics[edge-cache] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.idle_timeout_ms: expected 246000, found 245999 | development: $.http.idle_timeout_ms: expected 246000, found 245999 | staging: $.http.idle_timeout_ms: expected 246000, found 245999 | production: $.http.idle_timeout_ms: expected 246000, found 245999
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | development: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | production: $.logging.rotate_size_bytes: expected 8200000, found 8199999
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.idle_timeout_ms: expected 246000, found 245999 | development: $.http.idle_timeout_ms: expected 246000, found 245999 | staging: $.http.idle_timeout_ms: expected 246000, found 245999 | production: $.http.idle_timeout_ms: expected 246000, found 245999
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.idle_timeout_ms: expected 246000, found 245999 | development: $.http.idle_timeout_ms: expected 246000, found 245999 | staging: $.http.idle_timeout_ms: expected 246000, found 245999 | production: $.http.idle_timeout_ms: expected 246000, found 245999
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | development: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | production: $.logging.rotate_size_bytes: expected 8200000, found 8199999
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.idle_timeout_ms: expected 246000, found 245999 | development: $.http.idle_timeout_ms: expected 246000, found 245999 | staging: $.http.idle_timeout_ms: expected 246000, found 245999 | production: $.http.idle_timeout_ms: expected 246000, found 245999
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | development: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | production: $.logging.rotate_size_bytes: expected 8200000, found 8199999
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | development: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | production: $.logging.rotate_size_bytes: expected 8200000, found 8199999
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | development: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | staging: $.logging.rotate_size_bytes: expected 8200000, found 8199999 | production: $.logging.rotate_size_bytes: expected 8200000, found 8199999
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+PASSED test_migration.py::test_resolved_semantics[archive-export]
+PASSED test_migration.py::test_resolved_semantics[audit-trail]
+PASSED test_migration.py::test_resolved_semantics[backup-agent]
+PASSED test_migration.py::test_resolved_semantics[catalog-api]
+PASSED test_migration.py::test_resolved_semantics[chat-presence]
+PASSED test_migration.py::test_resolved_semantics[comment-moderator]
+PASSED test_migration.py::test_resolved_semantics[config-watcher]
+PASSED test_migration.py::test_resolved_semantics[cron-hub]
+PASSED test_migration.py::test_resolved_semantics[feed-ranker]
+PASSED test_migration.py::test_resolved_semantics[image-edge]
+PASSED test_migration.py::test_resolved_semantics[ingest-gateway]
+PASSED test_migration.py::test_resolved_semantics[inventory-sync]
+PASSED test_migration.py::test_resolved_semantics[link-shortener]
+PASSED test_migration.py::test_resolved_semantics[map-tiler]
+PASSED test_migration.py::test_resolved_semantics[media-transcoder]
+PASSED test_migration.py::test_resolved_semantics[metrics-rollup]
+PASSED test_migration.py::test_resolved_semantics[notify-worker]
+PASSED test_migration.py::test_resolved_semantics[profile-store]
+PASSED test_migration.py::test_resolved_semantics[queue-janitor]
+PASSED test_migration.py::test_resolved_semantics[rate-guard]
+PASSED test_migration.py::test_resolved_semantics[report-builder]
+PASSED test_migration.py::test_resolved_semantics[schedule-runner]
+PASSED test_migration.py::test_resolved_semantics[search-indexer]
+PASSED test_migration.py::test_resolved_semantics[session-broker]
+PASSED test_migration.py::test_resolved_semantics[spam-filter]
+PASSED test_migration.py::test_resolved_semantics[status-page]
+PASSED test_migration.py::test_resolved_semantics[tenant-router]
+PASSED test_migration.py::test_resolved_semantics[thumbnailer]
+PASSED test_migration.py::test_resolved_semantics[ticket-desk]
+PASSED test_migration.py::test_resolved_semantics[token-minter]
+PASSED test_migration.py::test_resolved_semantics[webhook-relay]
+FAILED test_migration.py::test_resolved_semantics[edge-cache] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+9 failed, 73 passed in 0.26s
+verdict: 73/82 checks passed, reward=0

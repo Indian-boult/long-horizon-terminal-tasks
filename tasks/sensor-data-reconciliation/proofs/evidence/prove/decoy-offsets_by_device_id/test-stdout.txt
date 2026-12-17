@@ -1,0 +1,37 @@
+..............F..F...                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_values[S02] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 4 values out of tolerance at S02: ('S02', '2026-03-19', 'temperature_c') mean=6.40, expected 6.3920; ('S02', '2026-03-20', 'temperature_c') mean=6.82, expected 6.6442; ('S02', '2026-03-20', 'temperature_c') max=14.61, expected 14.1389; ('S02', '2026-03-21', 'temperature_c') mean=6.26, expected 6.2258
+E   assert not ["('S02', '2026-03-19', 'temperature_c') mean=6.40, expected 6.3920", "('S02', '2026-03-20', 'temperature_c') mean=6.8...0', 'temperature_c') max=14.61, expected 14.1389", "('S02', '2026-03-21', 'temperature_c') mean=6.26, expected 6.2258"]
+_______________________________ test_values[S05] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 44 values out of tolerance at S05: ('S05', '2026-03-18', 'temperature_c') mean=10.47, expected 10.6102; ('S05', '2026-03-19', 'temperature_c') mean=9.75, expected 9.9673; ('S05', '2026-03-19', 'temperature_c') min=6.44, expected 7.0444; ('S05', '2026-03-20', 'temperature_c') mean=8.93, expected 9.1285; ('S05', '2026-03-20', 'temperature_c') min=5.44, expected 6.0000
+E   assert not ["('S05', '2026-03-18', 'temperature_c') mean=10.47, expected 10.6102", "('S05', '2026-03-19', 'temperature_c') mean=9... 'temperature_c') min=5.44, expected 6.0000", "('S05', '2026-03-21', 'temperature_c') mean=9.72, expected 9.9205", ...]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S03]
+PASSED test_daily.py::test_values[S04]
+PASSED test_daily.py::test_values[S06]
+PASSED test_daily.py::test_values[S07]
+PASSED test_daily.py::test_values[S08]
+FAILED test_daily.py::test_values[S02] - AssertionError: 4 values out of tole...
+FAILED test_daily.py::test_values[S05] - AssertionError: 44 values out of tol...
+2 failed, 19 passed in 0.20s
+verdict: 19/21 checks passed, reward=0

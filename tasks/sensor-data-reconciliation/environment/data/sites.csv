@@ -1,0 +1,9 @@
+site_id,name,timezone
+S01,Harbor North,Europe/Berlin
+S02,Ridge Station,America/Denver
+S03,Delta Farm,Asia/Kolkata
+S04,South Vineyard,Australia/Adelaide
+S05,Coastal Lab,UTC
+S06,Bay Depot,America/St_Johns
+S07,Fjord Point,Pacific/Auckland
+S08,Lake Camp,Europe/London

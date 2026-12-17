@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Groups readings by UTC calendar date instead of the site's local calendar date.",
+  "duration_sec": 44.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-utc_days",
+  "source": "proofs/decoys/utc_days.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

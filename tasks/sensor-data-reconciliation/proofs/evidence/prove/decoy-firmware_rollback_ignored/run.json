@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Never lets the firmware version go down, so a rollback to 1.9.7 keeps the 1.10.x units.",
+  "duration_sec": 40.5,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-firmware_rollback_ignored",
+  "source": "proofs/decoys/firmware_rollback_ignored.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

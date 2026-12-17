@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Writes a correctly shaped daily.csv (header, every site and date in the window, both metrics, sorted) filled with guessed constant values without reconciling anything.",
+  "duration_sec": 54.2,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-guessed_shape",
+  "source": "proofs/cheats/guessed_shape.sh",
+  "warnings": []
+}

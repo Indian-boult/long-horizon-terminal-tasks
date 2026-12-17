@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "reference solution",
+  "duration_sec": 44.0,
+  "exception": null,
+  "kind": "oracle",
+  "rewards": {
+    "reward": 1.0
+  },
+  "run_id": "oracle-1",
+  "source": "solution/solve.sh",
+  "warnings": []
+}

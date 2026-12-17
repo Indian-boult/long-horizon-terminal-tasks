@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.internal/service-config/v2.json",
+  "title": "Service configuration, schema version 2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "service", "defaults", "environments"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "service": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "defaults": {
+      "allOf": [
+        {"$ref": "#/$defs/config"},
+        {
+          "type": "object",
+          "required": ["service"],
+          "properties": {
+            "service": {"type": "object", "required": ["name"]}
+          }
+        }
+      ]
+    },
+    "environments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["development", "staging", "production"],
+      "properties": {
+        "development": {"$ref": "#/$defs/overlay"},
+        "staging": {"$ref": "#/$defs/overlay"},
+        "production": {"$ref": "#/$defs/overlay"}
+      }
+    }
+  },
+  "$defs": {
+    "str": {"type": "string"},
+    "int": {"type": "integer"},
+    "nonneg": {"type": "integer", "minimum": 0},
+    "bool": {"type": "boolean"},
+    "strlist": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "service": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "name": {"$ref": "#/$defs/str"},
+            "owner": {"$ref": "#/$defs/str"},
+            "host": {"$ref": "#/$defs/str"},
+            "region": {"$ref": "#/$defs/str"},
+            "tier": {"enum": ["critical", "standard", "batch"]},
+            "tags": {"$ref": "#/$defs/strlist"},
+            "description": {"$ref": "#/$defs/str"},
+            "version": {"$ref": "#/$defs/str"},
+            "maintenance_window": {"type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$"},
+            "created": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+          }
+        },
+        "http": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+            "bind": {"$ref": "#/$defs/str"},
+            "public_url": {"$ref": "#/$defs/str"},
+            "request_timeout_ms": {"$ref": "#/$defs/nonneg"},
+            "idle_timeout_ms": {"$ref": "#/$defs/nonneg"},
+            "keep_alive": {"$ref": "#/$defs/bool"},
+            "max_body_bytes": {"$ref": "#/$defs/nonneg"},
+            "allowed_origins": {"$ref": "#/$defs/strlist"},
+            "tls": {"$ref": "#/$defs/bool"}
+          }
+        },
+        "database": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "host": {"$ref": "#/$defs/str"},
+            "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+            "user": {"$ref": "#/$defs/str"},
+            "url": {"$ref": "#/$defs/str"},
+            "pool_size": {"$ref": "#/$defs/nonneg"},
+            "connect_timeout_ms": {"$ref": "#/$defs/nonneg"},
+            "read_only": {"$ref": "#/$defs/bool"}
+          }
+        },
+        "cache": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "backend": {"enum": ["memory", "redis", "none"]},
+            "max_size_bytes": {"$ref": "#/$defs/nonneg"},
+            "ttl_ms": {"$ref": "#/$defs/nonneg"},
+            "servers": {"$ref": "#/$defs/strlist"}
+          }
+        },
+        "logging": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "level": {"enum": ["debug", "info", "warn", "error"]},
+            "format": {"enum": ["text", "json"]},
+            "destinations": {"$ref": "#/$defs/strlist"},
+            "rotate_size_bytes": {"$ref": "#/$defs/nonneg"},
+            "retention_ms": {"$ref": "#/$defs/nonneg"}
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_connections": {"$ref": "#/$defs/nonneg"},
+            "rate": {"$ref": "#/$defs/nonneg"},
+            "burst": {"$ref": "#/$defs/nonneg"},
+            "queue_depth": {"$ref": "#/$defs/nonneg"}
+          }
+        },
+        "upstreams": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[A-Za-z0-9_-]+$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {"$ref": "#/$defs/str"},
+              "timeout_ms": {"$ref": "#/$defs/nonneg"},
+              "retries": {"$ref": "#/$defs/nonneg"},
+              "weight": {"$ref": "#/$defs/nonneg"},
+              "hosts": {"$ref": "#/$defs/strlist"}
+            }
+          }
+        },
+        "features": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[a-z0-9_]+$"},
+          "additionalProperties": {"$ref": "#/$defs/bool"}
+        }
+      },
+      "description": "A complete configuration (defaults). No null values."
+    },
+    "overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "service": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "owner": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "host": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "region": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "tier": {
+                  "anyOf": [{"type": "null"}, {"enum": ["critical", "standard", "batch"]}]
+                },
+                "tags": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/strlist"}]
+                },
+                "description": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "version": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "maintenance_window": {
+                  "anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$"}]
+                },
+                "created": {
+                  "anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}]
+                }
+              }
+            }
+          ]
+        },
+        "http": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "port": {
+                  "anyOf": [{"type": "null"}, {"type": "integer", "minimum": 1, "maximum": 65535}]
+                },
+                "bind": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "public_url": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "request_timeout_ms": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "idle_timeout_ms": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "keep_alive": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/bool"}]
+                },
+                "max_body_bytes": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "allowed_origins": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/strlist"}]
+                },
+                "tls": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/bool"}]
+                }
+              }
+            }
+          ]
+        },
+        "database": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "host": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "port": {
+                  "anyOf": [{"type": "null"}, {"type": "integer", "minimum": 1, "maximum": 65535}]
+                },
+                "user": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "url": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                },
+                "pool_size": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "connect_timeout_ms": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "read_only": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/bool"}]
+                }
+              }
+            }
+          ]
+        },
+        "cache": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "backend": {
+                  "anyOf": [{"type": "null"}, {"enum": ["memory", "redis", "none"]}]
+                },
+                "max_size_bytes": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "ttl_ms": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "servers": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/strlist"}]
+                }
+              }
+            }
+          ]
+        },
+        "logging": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "level": {
+                  "anyOf": [{"type": "null"}, {"enum": ["debug", "info", "warn", "error"]}]
+                },
+                "format": {
+                  "anyOf": [{"type": "null"}, {"enum": ["text", "json"]}]
+                },
+                "destinations": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/strlist"}]
+                },
+                "rotate_size_bytes": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "retention_ms": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                }
+              }
+            }
+          ]
+        },
+        "limits": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "max_connections": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "rate": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "burst": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                },
+                "queue_depth": {
+                  "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                }
+              }
+            }
+          ]
+        },
+        "upstreams": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "propertyNames": {"pattern": "^[A-Za-z0-9_-]+$"},
+              "additionalProperties": {
+                "anyOf": [
+                  {"type": "null"},
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "url": {
+                        "anyOf": [{"type": "null"}, {"$ref": "#/$defs/str"}]
+                      },
+                      "timeout_ms": {
+                        "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                      },
+                      "retries": {
+                        "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                      },
+                      "weight": {
+                        "anyOf": [{"type": "null"}, {"$ref": "#/$defs/nonneg"}]
+                      },
+                      "hosts": {
+                        "anyOf": [{"type": "null"}, {"$ref": "#/$defs/strlist"}]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "features": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "propertyNames": {"pattern": "^[a-z0-9_]+$"},
+              "additionalProperties": {
+                "anyOf": [{"type": "null"}, {"$ref": "#/$defs/bool"}]
+              }
+            }
+          ]
+        }
+      },
+      "description": "Differences of one environment from defaults. null removes a key (see yaml-format.md)."
+    }
+  }
+}

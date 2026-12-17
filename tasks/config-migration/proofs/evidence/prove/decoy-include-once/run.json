@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Treats %include like an include guard and skips files that were already included, so re-including base.ini does not reset values.",
+  "duration_sec": 46.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-include-once",
+  "source": "proofs/decoys/include-once.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

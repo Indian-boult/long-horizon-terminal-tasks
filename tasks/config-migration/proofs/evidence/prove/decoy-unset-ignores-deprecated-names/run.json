@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Applies deprecated-name rules to assignments but not to %unset, so %unset keepalive or %unset pool removes nothing.",
+  "duration_sec": 54.4,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-unset-ignores-deprecated-names",
+  "source": "proofs/decoys/unset-ignores-deprecated-names.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

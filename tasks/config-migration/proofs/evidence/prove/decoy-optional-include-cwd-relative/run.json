@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Checks whether a %include? file exists using the path as written (relative to the working directory) instead of relative to the including file, so present optional files are skipped.",
+  "duration_sec": 53.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-optional-include-cwd-relative",
+  "source": "proofs/decoys/optional-include-cwd-relative.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

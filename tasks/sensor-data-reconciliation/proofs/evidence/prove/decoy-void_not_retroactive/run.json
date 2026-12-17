@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Treats VOID as taking effect at its own timestamp, so a voided calibration still applies before the VOID line.",
+  "duration_sec": 45.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-void_not_retroactive",
+  "source": "proofs/decoys/void_not_retroactive.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

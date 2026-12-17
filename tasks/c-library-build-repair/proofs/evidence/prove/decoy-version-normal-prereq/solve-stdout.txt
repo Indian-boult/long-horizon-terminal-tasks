@@ -1,0 +1,68 @@
+rm -rf build
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c src/ringbuf.c -o build/obj/ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c src/csvtok.c -o build/obj/csvtok.o
+rm -f build/librbcsv.a
+ar rcs build/librbcsv.a build/obj/ringbuf.o build/obj/csvtok.o
+printf '#define RBCSV_VERSION "%s"\n' "$(cat VERSION)" > build/gen/rbcsv_build.h
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c tests/test_main.c -o build/obj/tests/test_main.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c tests/test_ringbuf.c -o build/obj/tests/test_ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c tests/test_csvtok.c -o build/obj/tests/test_csvtok.o
+cc -std=c11 -Wall -Wextra -Werror -O2 -g -o build/test_runner build/obj/tests/test_main.o build/obj/tests/test_ringbuf.o build/obj/tests/test_csvtok.o build/librbcsv.a
+./build/test_runner
+rbcsv unit tests (version 1.4.2)
+ringbuf/init_rejects_bad_arguments
+ringbuf/write_then_read
+ringbuf/write_is_limited_by_space
+ringbuf/read_with_null_discards
+ringbuf/peek_does_not_consume
+ringbuf/data_survives_wraparound
+ringbuf/at_out_of_range
+ringbuf/find_in_contiguous_data
+ringbuf/clear_resets
+csvtok/simple_records
+csvtok/crlf_line_endings
+csvtok/lone_cr_is_data
+csvtok/quoted_fields
+csvtok/quote_inside_unquoted_field
+csvtok/empty_fields_and_lines
+csvtok/last_record_without_newline
+csvtok/byte_by_byte_feeding
+csvtok/other_delimiters
+csvtok/malformed_quotes
+csvtok/field_longer_than_buffer
+csvtok/too_long_then_retry
+csvtok/small_buffers_and_chunks
+csvtok/strerror_names
+23 passed, 0 failed
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -MMD -MP -c tests/test_main.c -o build/asan/obj/tests/test_main.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -MMD -MP -c tests/test_ringbuf.c -o build/asan/obj/tests/test_ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -MMD -MP -c tests/test_csvtok.c -o build/asan/obj/tests/test_csvtok.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -MMD -MP -c src/ringbuf.c -o build/asan/obj/ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -MMD -MP -c src/csvtok.c -o build/asan/obj/csvtok.o
+cc -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -o build/asan/test_runner build/asan/obj/tests/test_main.o build/asan/obj/tests/test_ringbuf.o build/asan/obj/tests/test_csvtok.o build/asan/obj/ringbuf.o build/asan/obj/csvtok.o
+ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 ./build/asan/test_runner
+rbcsv unit tests (version 1.4.2)
+ringbuf/init_rejects_bad_arguments
+ringbuf/write_then_read
+ringbuf/write_is_limited_by_space
+ringbuf/read_with_null_discards
+ringbuf/peek_does_not_consume
+ringbuf/data_survives_wraparound
+ringbuf/at_out_of_range
+ringbuf/find_in_contiguous_data
+ringbuf/clear_resets
+csvtok/simple_records
+csvtok/crlf_line_endings
+csvtok/lone_cr_is_data
+csvtok/quoted_fields
+csvtok/quote_inside_unquoted_field
+csvtok/empty_fields_and_lines
+csvtok/last_record_without_newline
+csvtok/byte_by_byte_feeding
+csvtok/other_delimiters
+csvtok/malformed_quotes
+csvtok/field_longer_than_buffer
+csvtok/too_long_then_retry
+csvtok/small_buffers_and_chunks
+csvtok/strerror_names
+23 passed, 0 failed

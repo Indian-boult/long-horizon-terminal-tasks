@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Environment blocks list only keys assigned in that environment's override sections, so values that change through interpolation (public_url, database url) are missed.",
+  "duration_sec": 57.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-env-direct-overrides-only",
+  "source": "proofs/decoys/env-direct-overrides-only.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

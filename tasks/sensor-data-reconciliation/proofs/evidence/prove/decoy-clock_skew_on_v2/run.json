@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Applies the CLOCKSYNC correction to v2 rows as well, although the v2 service already wrote corrected times.",
+  "duration_sec": 41.3,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-clock_skew_on_v2",
+  "source": "proofs/decoys/clock_skew_on_v2.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

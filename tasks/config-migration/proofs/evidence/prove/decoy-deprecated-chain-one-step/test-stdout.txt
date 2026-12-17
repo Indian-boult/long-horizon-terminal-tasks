@@ -1,0 +1,145 @@
+..F.F........F.F.......F....F...F.........F.F........F.F.......F....F... [ 87%]
+F.........                                                               [100%]
+=================================== FAILURES ===================================
+______________________ test_yaml_document[archive-export] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: environments/development/logging: {'verbose': True} is not valid under any of the given schemas
+_______________________ test_yaml_document[backup-agent] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: environments/staging/logging: {'level': 'warn', 'verbose': True} is not valid under any of the given schemas
+_______________________ test_yaml_document[font-server] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/logging: Additional properties are not allowed ('verbose' was unexpected)
+________________________ test_yaml_document[image-edge] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: environments/staging/logging: {'verbose': True} is not valid under any of the given schemas
+______________________ test_yaml_document[notify-worker] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: environments/staging/logging: {'verbose': True} is not valid under any of the given schemas
+______________________ test_yaml_document[report-builder] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: environments/staging/logging: {'verbose': True} is not valid under any of the given schemas
+_______________________ test_yaml_document[sms-gateway] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: environments/production/logging: {'verbose': False} is not valid under any of the given schemas
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'info'
+____________________ test_resolved_semantics[backup-agent] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.logging.level: expected 'debug', found 'warn'
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.verbose: unexpected key (found False) | development: $.logging.verbose: unexpected key (found False) | staging: $.logging.verbose: unexpected key (found False) | production: $.logging.verbose: unexpected key (found False)
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.logging.level: expected 'debug', found 'info'
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.logging.level: expected 'debug', found 'info'
+___________________ test_resolved_semantics[report-builder] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.logging.level: expected 'debug', found 'info'
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: production: $.logging.level: expected 'info', found 'warn'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+PASSED test_migration.py::test_resolved_semantics[audit-trail]
+PASSED test_migration.py::test_resolved_semantics[catalog-api]
+PASSED test_migration.py::test_resolved_semantics[chat-presence]
+PASSED test_migration.py::test_resolved_semantics[comment-moderator]
+PASSED test_migration.py::test_resolved_semantics[config-watcher]
+PASSED test_migration.py::test_resolved_semantics[cron-hub]
+PASSED test_migration.py::test_resolved_semantics[edge-cache]
+PASSED test_migration.py::test_resolved_semantics[email-dispatch]
+PASSED test_migration.py::test_resolved_semantics[feed-ranker]
+PASSED test_migration.py::test_resolved_semantics[geo-lookup]
+PASSED test_migration.py::test_resolved_semantics[ingest-gateway]
+PASSED test_migration.py::test_resolved_semantics[inventory-sync]
+PASSED test_migration.py::test_resolved_semantics[label-printer]
+PASSED test_migration.py::test_resolved_semantics[link-shortener]
+PASSED test_migration.py::test_resolved_semantics[map-tiler]
+PASSED test_migration.py::test_resolved_semantics[media-transcoder]
+PASSED test_migration.py::test_resolved_semantics[metrics-rollup]
+PASSED test_migration.py::test_resolved_semantics[pdf-renderer]
+PASSED test_migration.py::test_resolved_semantics[profile-store]
+PASSED test_migration.py::test_resolved_semantics[queue-janitor]
+PASSED test_migration.py::test_resolved_semantics[rate-guard]
+PASSED test_migration.py::test_resolved_semantics[schedule-runner]
+PASSED test_migration.py::test_resolved_semantics[search-indexer]
+PASSED test_migration.py::test_resolved_semantics[session-broker]
+PASSED test_migration.py::test_resolved_semantics[spam-filter]
+PASSED test_migration.py::test_resolved_semantics[status-page]
+PASSED test_migration.py::test_resolved_semantics[tenant-router]
+PASSED test_migration.py::test_resolved_semantics[thumbnailer]
+PASSED test_migration.py::test_resolved_semantics[ticket-desk]
+PASSED test_migration.py::test_resolved_semantics[token-minter]
+PASSED test_migration.py::test_resolved_semantics[translation-cache]
+PASSED test_migration.py::test_resolved_semantics[upload-receiver]
+PASSED test_migration.py::test_resolved_semantics[webhook-relay]
+FAILED test_migration.py::test_yaml_document[archive-export] - Failed: schema...
+FAILED test_migration.py::test_yaml_document[backup-agent] - Failed: schema: ...
+FAILED test_migration.py::test_yaml_document[font-server] - Failed: schema: d...
+FAILED test_migration.py::test_yaml_document[image-edge] - Failed: schema: en...
+FAILED test_migration.py::test_yaml_document[notify-worker] - Failed: schema:...
+FAILED test_migration.py::test_yaml_document[report-builder] - Failed: schema...
+FAILED test_migration.py::test_yaml_document[sms-gateway] - Failed: schema: e...
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[backup-agent] - Failed: sta...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: stagi...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: st...
+FAILED test_migration.py::test_resolved_semantics[report-builder] - Failed: s...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: prod...
+14 failed, 68 passed in 0.28s
+verdict: 68/82 checks passed, reward=0

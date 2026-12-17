@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Fixes both code defects and switches to compiler-generated dependencies (-MMD -MP), but the generated header is still ordered only by the test runners' prerequisite lists, so make -j or --shuffle can compile test_main.c before the header exists.",
+  "duration_sec": 68.2,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-generated-deps-only",
+  "source": "proofs/decoys/generated-deps-only.sh",
+  "warnings": []
+}

@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Fixes the off-by-one and the dependencies but hides the misaligned load with __attribute__((no_sanitize(\"alignment\"))) instead of removing it.",
+  "duration_sec": 55.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-silence-ubsan-attribute",
+  "source": "proofs/decoys/silence-ubsan-attribute.sh",
+  "warnings": []
+}

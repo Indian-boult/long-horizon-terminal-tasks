@@ -1,0 +1,2 @@
+migrated 40 services
+schema errors: 0

@@ -1,0 +1,473 @@
+F.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 87%]
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_output_file_set _____________________________
+test_migration.py:205: in test_output_file_set
+    pytest.fail("not regular files: %s" % not_regular)
+E   Failed: not regular files: ['backup-agent.yaml', 'catalog-api.yaml', 'config-watcher.yaml', 'cron-hub.yaml', 'feed-ranker.yaml', 'font-server.yaml', 'ingest-gateway.yaml', 'inventory-sync.yaml', 'map-tiler.yaml', 'media-transcoder.yaml', 'pdf-renderer.yaml', 'profile-store.yaml', 'report-builder.yaml', 'schedule-runner.yaml', 'sms-gateway.yaml', 'spam-filter.yaml', 'thumbnailer.yaml', 'ticket-desk.yaml', 'upload-receiver.yaml', 'webhook-relay.yaml']
+______________________ test_yaml_document[archive-export] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+_______________________ test_yaml_document[audit-trail] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_______________________ test_yaml_document[backup-agent] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/backup-agent.yaml is not a regular file
+_______________________ test_yaml_document[catalog-api] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/catalog-api.yaml is not a regular file
+______________________ test_yaml_document[chat-presence] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+____________________ test_yaml_document[comment-moderator] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+______________________ test_yaml_document[config-watcher] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/config-watcher.yaml is not a regular file
+_________________________ test_yaml_document[cron-hub] _________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/cron-hub.yaml is not a regular file
+________________________ test_yaml_document[edge-cache] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+______________________ test_yaml_document[email-dispatch] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_______________________ test_yaml_document[feed-ranker] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/feed-ranker.yaml is not a regular file
+_______________________ test_yaml_document[font-server] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/font-server.yaml is not a regular file
+________________________ test_yaml_document[geo-lookup] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+________________________ test_yaml_document[image-edge] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+______________________ test_yaml_document[ingest-gateway] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/ingest-gateway.yaml is not a regular file
+______________________ test_yaml_document[inventory-sync] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/inventory-sync.yaml is not a regular file
+______________________ test_yaml_document[label-printer] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+______________________ test_yaml_document[link-shortener] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+________________________ test_yaml_document[map-tiler] _________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/map-tiler.yaml is not a regular file
+_____________________ test_yaml_document[media-transcoder] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/media-transcoder.yaml is not a regular file
+______________________ test_yaml_document[metrics-rollup] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+______________________ test_yaml_document[notify-worker] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_______________________ test_yaml_document[pdf-renderer] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/pdf-renderer.yaml is not a regular file
+______________________ test_yaml_document[profile-store] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/profile-store.yaml is not a regular file
+______________________ test_yaml_document[queue-janitor] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+________________________ test_yaml_document[rate-guard] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+______________________ test_yaml_document[report-builder] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/report-builder.yaml is not a regular file
+_____________________ test_yaml_document[schedule-runner] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/schedule-runner.yaml is not a regular file
+______________________ test_yaml_document[search-indexer] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+______________________ test_yaml_document[session-broker] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_______________________ test_yaml_document[sms-gateway] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/sms-gateway.yaml is not a regular file
+_______________________ test_yaml_document[spam-filter] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/spam-filter.yaml is not a regular file
+_______________________ test_yaml_document[status-page] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+______________________ test_yaml_document[tenant-router] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_______________________ test_yaml_document[thumbnailer] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/thumbnailer.yaml is not a regular file
+_______________________ test_yaml_document[ticket-desk] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/ticket-desk.yaml is not a regular file
+_______________________ test_yaml_document[token-minter] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+____________________ test_yaml_document[translation-cache] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_____________________ test_yaml_document[upload-receiver] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/upload-receiver.yaml is not a regular file
+______________________ test_yaml_document[webhook-relay] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: /app/migrated/webhook-relay.yaml is not a regular file
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+____________________ test_resolved_semantics[backup-agent] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/backup-agent.yaml is not a regular file
+_____________________ test_resolved_semantics[catalog-api] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/catalog-api.yaml is not a regular file
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/config-watcher.yaml is not a regular file
+______________________ test_resolved_semantics[cron-hub] _______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/cron-hub.yaml is not a regular file
+_____________________ test_resolved_semantics[edge-cache] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/feed-ranker.yaml is not a regular file
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/font-server.yaml is not a regular file
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+___________________ test_resolved_semantics[ingest-gateway] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/ingest-gateway.yaml is not a regular file
+___________________ test_resolved_semantics[inventory-sync] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/inventory-sync.yaml is not a regular file
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/map-tiler.yaml is not a regular file
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/media-transcoder.yaml is not a regular file
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/pdf-renderer.yaml is not a regular file
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/profile-store.yaml is not a regular file
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+_____________________ test_resolved_semantics[rate-guard] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+___________________ test_resolved_semantics[report-builder] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/report-builder.yaml is not a regular file
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/schedule-runner.yaml is not a regular file
+___________________ test_resolved_semantics[search-indexer] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/sms-gateway.yaml is not a regular file
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/spam-filter.yaml is not a regular file
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+____________________ test_resolved_semantics[tenant-router] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/thumbnailer.yaml is not a regular file
+_____________________ test_resolved_semantics[ticket-desk] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/ticket-desk.yaml is not a regular file
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag 'tag:yaml.org,2002:python/object/apply:os.system'
+E     in "<unicode string>", line 2, column 10:
+E       service: !!python/object/apply:os.system  ... 
+E                ^
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: document expands to more than 200000 nodes
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/upload-receiver.yaml is not a regular file
+____________________ test_resolved_semantics[webhook-relay] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: /app/migrated/webhook-relay.yaml is not a regular file
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_legacy_inputs_unchanged
+FAILED test_migration.py::test_output_file_set - Failed: not regular files: [...
+FAILED test_migration.py::test_yaml_document[archive-export] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[audit-trail] - Failed: document ...
+FAILED test_migration.py::test_yaml_document[backup-agent] - Failed: /app/mig...
+FAILED test_migration.py::test_yaml_document[catalog-api] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[chat-presence] - Failed: yaml.sa...
+FAILED test_migration.py::test_yaml_document[comment-moderator] - Failed: doc...
+FAILED test_migration.py::test_yaml_document[config-watcher] - Failed: /app/m...
+FAILED test_migration.py::test_yaml_document[cron-hub] - Failed: /app/migrate...
+FAILED test_migration.py::test_yaml_document[edge-cache] - Failed: yaml.safe_...
+FAILED test_migration.py::test_yaml_document[email-dispatch] - Failed: docume...
+FAILED test_migration.py::test_yaml_document[feed-ranker] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[font-server] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[geo-lookup] - Failed: yaml.safe_...
+FAILED test_migration.py::test_yaml_document[image-edge] - Failed: document e...
+FAILED test_migration.py::test_yaml_document[ingest-gateway] - Failed: /app/m...
+FAILED test_migration.py::test_yaml_document[inventory-sync] - Failed: /app/m...
+FAILED test_migration.py::test_yaml_document[label-printer] - Failed: yaml.sa...
+FAILED test_migration.py::test_yaml_document[link-shortener] - Failed: docume...
+FAILED test_migration.py::test_yaml_document[map-tiler] - Failed: /app/migrat...
+FAILED test_migration.py::test_yaml_document[media-transcoder] - Failed: /app...
+FAILED test_migration.py::test_yaml_document[metrics-rollup] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[notify-worker] - Failed: documen...
+FAILED test_migration.py::test_yaml_document[pdf-renderer] - Failed: /app/mig...
+FAILED test_migration.py::test_yaml_document[profile-store] - Failed: /app/mi...
+FAILED test_migration.py::test_yaml_document[queue-janitor] - Failed: yaml.sa...
+FAILED test_migration.py::test_yaml_document[rate-guard] - Failed: document e...
+FAILED test_migration.py::test_yaml_document[report-builder] - Failed: /app/m...
+FAILED test_migration.py::test_yaml_document[schedule-runner] - Failed: /app/...
+FAILED test_migration.py::test_yaml_document[search-indexer] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[session-broker] - Failed: docume...
+FAILED test_migration.py::test_yaml_document[sms-gateway] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[spam-filter] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[status-page] - Failed: yaml.safe...
+FAILED test_migration.py::test_yaml_document[tenant-router] - Failed: documen...
+FAILED test_migration.py::test_yaml_document[thumbnailer] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[ticket-desk] - Failed: /app/migr...
+FAILED test_migration.py::test_yaml_document[token-minter] - Failed: yaml.saf...
+FAILED test_migration.py::test_yaml_document[translation-cache] - Failed: doc...
+FAILED test_migration.py::test_yaml_document[upload-receiver] - Failed: /app/...
+FAILED test_migration.py::test_yaml_document[webhook-relay] - Failed: /app/mi...
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: docu...
+FAILED test_migration.py::test_resolved_semantics[backup-agent] - Failed: /ap...
+FAILED test_migration.py::test_resolved_semantics[catalog-api] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: ya...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: /...
+FAILED test_migration.py::test_resolved_semantics[cron-hub] - Failed: /app/mi...
+FAILED test_migration.py::test_resolved_semantics[edge-cache] - Failed: yaml....
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: yaml....
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: docum...
+FAILED test_migration.py::test_resolved_semantics[ingest-gateway] - Failed: /...
+FAILED test_migration.py::test_resolved_semantics[inventory-sync] - Failed: /...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: ya...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: /app/m...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: do...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: /ap...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: /a...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: ya...
+FAILED test_migration.py::test_resolved_semantics[rate-guard] - Failed: docum...
+FAILED test_migration.py::test_resolved_semantics[report-builder] - Failed: /...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[search-indexer] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: yaml...
+FAILED test_migration.py::test_resolved_semantics[tenant-router] - Failed: do...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[ticket-desk] - Failed: /app...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: yam...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[webhook-relay] - Failed: /a...
+81 failed, 1 passed in 0.46s
+verdict: 1/82 checks passed, reward=0

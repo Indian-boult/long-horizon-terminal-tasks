@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Adds the CLOCKSYNC skew to v1 times instead of subtracting it.",
+  "duration_sec": 41.2,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-clock_skew_sign_flipped",
+  "source": "proofs/decoys/clock_skew_sign_flipped.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

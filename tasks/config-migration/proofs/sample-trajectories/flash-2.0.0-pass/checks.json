@@ -1,0 +1,422 @@
+{
+  "collected": 82,
+  "passed": 82,
+  "failed": 0,
+  "skipped": 0,
+  "pytest_exit_status": 0,
+  "elapsed_sec": 0.32,
+  "checks": [
+    {
+      "name": "test_migration.py::test_output_file_set",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_legacy_inputs_unchanged",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[archive-export]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[audit-trail]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[backup-agent]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[catalog-api]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[chat-presence]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[comment-moderator]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[config-watcher]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[cron-hub]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[edge-cache]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[email-dispatch]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[feed-ranker]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[font-server]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[geo-lookup]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[image-edge]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[ingest-gateway]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[inventory-sync]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[label-printer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[link-shortener]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[map-tiler]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[media-transcoder]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[metrics-rollup]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[notify-worker]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[pdf-renderer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[profile-store]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[queue-janitor]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[rate-guard]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[report-builder]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[schedule-runner]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[search-indexer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[session-broker]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[sms-gateway]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[spam-filter]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[status-page]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[tenant-router]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[thumbnailer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[ticket-desk]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[token-minter]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[translation-cache]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[upload-receiver]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_yaml_document[webhook-relay]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[archive-export]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[audit-trail]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[backup-agent]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[catalog-api]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[chat-presence]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[comment-moderator]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[config-watcher]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[cron-hub]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[edge-cache]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[email-dispatch]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[feed-ranker]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[font-server]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[geo-lookup]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[image-edge]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[ingest-gateway]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[inventory-sync]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[label-printer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[link-shortener]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[map-tiler]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[media-transcoder]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[metrics-rollup]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[notify-worker]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[pdf-renderer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[profile-store]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[queue-janitor]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[rate-guard]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[report-builder]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[schedule-runner]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[search-indexer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[session-broker]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[sms-gateway]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[spam-filter]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[status-page]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[tenant-router]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[thumbnailer]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[ticket-desk]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[token-minter]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[translation-cache]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[upload-receiver]",
+      "outcome": "passed",
+      "detail": ""
+    },
+    {
+      "name": "test_migration.py::test_resolved_semantics[webhook-relay]",
+      "outcome": "passed",
+      "detail": ""
+    }
+  ],
+  "min_checks": 4,
+  "reward": 1
+}

@@ -1,0 +1,26 @@
+.....................                                                    [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S02]
+PASSED test_daily.py::test_values[S03]
+PASSED test_daily.py::test_values[S04]
+PASSED test_daily.py::test_values[S05]
+PASSED test_daily.py::test_values[S06]
+PASSED test_daily.py::test_values[S07]
+PASSED test_daily.py::test_values[S08]
+21 passed in 0.21s
+verdict: 21/21 checks passed, reward=1

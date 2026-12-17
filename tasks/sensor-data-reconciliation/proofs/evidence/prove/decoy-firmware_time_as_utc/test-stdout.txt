@@ -1,0 +1,57 @@
+.............FF.F.FFF                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_values[S01] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 4 values out of tolerance at S01: ('S01', '2026-03-10', 'humidity_pct') mean=229.70, expected 74.1305; ('S01', '2026-03-10', 'humidity_pct') max=7520.00, expected 83.9300; ('S01', '2026-03-10', 'temperature_c') mean=5.33, expected 5.7678; ('S01', '2026-03-10', 'temperature_c') min=-14.63, expected 1.4611
+E   assert not ["('S01', '2026-03-10', 'humidity_pct') mean=229.70, expected 74.1305", "('S01', '2026-03-10', 'humidity_pct') max=752...0', 'temperature_c') mean=5.33, expected 5.7678", "('S01', '2026-03-10', 'temperature_c') min=-14.63, expected 1.4611"]
+_______________________________ test_values[S02] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 4 values out of tolerance at S02: ('S02', '2026-03-24', 'humidity_pct') mean=40.76, expected 45.5425; ('S02', '2026-03-24', 'humidity_pct') min=-1.53, expected 27.7900; ('S02', '2026-03-24', 'temperature_c') mean=9.28, expected 6.4316; ('S02', '2026-03-24', 'temperature_c') max=44.65, expected 14.2300
+E   assert not ["('S02', '2026-03-24', 'humidity_pct') mean=40.76, expected 45.5425", "('S02', '2026-03-24', 'humidity_pct') min=-1.5...4', 'temperature_c') mean=9.28, expected 6.4316", "('S02', '2026-03-24', 'temperature_c') max=44.65, expected 14.2300"]
+_______________________________ test_values[S04] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 4 values out of tolerance at S04: ('S04', '2026-03-15', 'temperature_c') mean=13.46, expected 19.6416; ('S04', '2026-03-15', 'temperature_c') min=-8.78, expected 13.0000; ('S04', '2026-04-07', 'humidity_pct') mean=850.29, expected 51.7429; ('S04', '2026-04-07', 'humidity_pct') max=4791.50, expected 67.5800
+E   assert not ["('S04', '2026-03-15', 'temperature_c') mean=13.46, expected 19.6416", "('S04', '2026-03-15', 'temperature_c') min=-8... 'humidity_pct') mean=850.29, expected 51.7429", "('S04', '2026-04-07', 'humidity_pct') max=4791.50, expected 67.5800"]
+_______________________________ test_values[S06] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 4 values out of tolerance at S06: ('S06', '2026-03-12', 'humidity_pct') mean=70.05, expected 77.1308; ('S06', '2026-03-12', 'humidity_pct') min=0.68, expected 68.0100; ('S06', '2026-03-12', 'temperature_c') mean=3.38, expected -0.4323; ('S06', '2026-03-12', 'temperature_c') max=38.40, expected 3.5556
+E   assert not ["('S06', '2026-03-12', 'humidity_pct') mean=70.05, expected 77.1308", "('S06', '2026-03-12', 'humidity_pct') min=0.68...2', 'temperature_c') mean=3.38, expected -0.4323", "('S06', '2026-03-12', 'temperature_c') max=38.40, expected 3.5556"]
+_______________________________ test_values[S07] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 22 values out of tolerance at S07: ('S07', '2026-03-09', 'humidity_pct') mean=1821.34, expected 72.9768; ('S07', '2026-03-09', 'humidity_pct') max=7990.00, expected 84.3400; ('S07', '2026-03-09', 'temperature_c') mean=10.12, expected 16.8213; ('S07', '2026-03-09', 'temperature_c') min=-10.17, expected 11.8889; ('S07', '2026-03-10', 'humidity_pct') mean=198.65, expected 72.0389
+E   assert not ["('S07', '2026-03-09', 'humidity_pct') mean=1821.34, expected 72.9768", "('S07', '2026-03-09', 'humidity_pct') max=79...idity_pct') mean=198.65, expected 72.0389", "('S07', '2026-03-10', 'humidity_pct') max=8140.00, expected 83.5000", ...]
+_______________________________ test_values[S08] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 2 values out of tolerance at S08: ('S08', '2026-03-30', 'temperature_c') mean=10.28, expected 10.7761; ('S08', '2026-03-30', 'temperature_c') min=-10.19, expected 5.8056
+E   assert not ["('S08', '2026-03-30', 'temperature_c') mean=10.28, expected 10.7761", "('S08', '2026-03-30', 'temperature_c') min=-10.19, expected 5.8056"]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S03]
+PASSED test_daily.py::test_values[S05]
+FAILED test_daily.py::test_values[S01] - AssertionError: 4 values out of tole...
+FAILED test_daily.py::test_values[S02] - AssertionError: 4 values out of tole...
+FAILED test_daily.py::test_values[S04] - AssertionError: 4 values out of tole...
+FAILED test_daily.py::test_values[S06] - AssertionError: 4 values out of tole...
+FAILED test_daily.py::test_values[S07] - AssertionError: 22 values out of tol...
+FAILED test_daily.py::test_values[S08] - AssertionError: 2 values out of tole...
+6 failed, 15 passed in 0.22s
+verdict: 15/21 checks passed, reward=0

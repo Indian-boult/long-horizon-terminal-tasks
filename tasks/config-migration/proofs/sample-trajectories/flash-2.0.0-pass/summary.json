@@ -1,0 +1,12 @@
+{
+  "trial": "config-migration__HvD9eJs",
+  "job": "config-migration__2.0.0__flash__a",
+  "agent": "terminus-2",
+  "model": "deepseek/deepseek-flash",
+  "reward": 1.0,
+  "episodes": 60,
+  "cost_usd": 0.28485309,
+  "started_at": "2026-12-17T09:53:51.644001Z",
+  "finished_at": "2026-12-17T10:30:39.790764Z",
+  "verifier_environment_mode": "separate"
+}

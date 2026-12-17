@@ -1,0 +1,74 @@
+{
+  "schema": "model-runs/2",
+  "task_version_now": "2.0.0",
+  "by_model": {
+    "1.0.0 deepseek/deepseek-flash": {
+      "current_version": false,
+      "trials": 1,
+      "passed": 1,
+      "cost_usd": 0.230794,
+      "n_input_tokens": 579991,
+      "n_cache_tokens": 535936,
+      "n_output_tokens": 178635,
+      "graded": 1
+    },
+    "2.0.0 deepseek/deepseek-flash": {
+      "current_version": true,
+      "trials": 1,
+      "passed": 1,
+      "cost_usd": 0.284853,
+      "n_input_tokens": 1799176,
+      "n_cache_tokens": 1745024,
+      "n_output_tokens": 394849,
+      "graded": 1
+    }
+  },
+  "runs": [
+    {
+      "task_version": "1.0.0",
+      "current_version": false,
+      "job": "config-migration__flash__a",
+      "trial": "config-migration__Wb2bHf6",
+      "agent": "terminus-2",
+      "model": "deepseek/deepseek-flash",
+      "verifier_environment_mode": "separate",
+      "reward": 1.0,
+      "checks_passed": 70,
+      "checks_total": 70,
+      "failed_checks": [],
+      "episodes": 23,
+      "n_input_tokens": 579991,
+      "n_cache_tokens": 535936,
+      "n_output_tokens": 178635,
+      "cost_usd": 0.23079411599999997,
+      "exception": null,
+      "graded": true,
+      "started_at": "2026-12-17T07:55:28.390429Z",
+      "finished_at": "2026-12-17T08:14:05.994381Z",
+      "commands_touching_verifier_paths": []
+    },
+    {
+      "task_version": "2.0.0",
+      "current_version": true,
+      "job": "config-migration__2.0.0__flash__a",
+      "trial": "config-migration__HvD9eJs",
+      "agent": "terminus-2",
+      "model": "deepseek/deepseek-flash",
+      "verifier_environment_mode": "separate",
+      "reward": 1.0,
+      "checks_passed": 82,
+      "checks_total": 82,
+      "failed_checks": [],
+      "episodes": 60,
+      "n_input_tokens": 1799176,
+      "n_cache_tokens": 1745024,
+      "n_output_tokens": 394849,
+      "cost_usd": 0.28485309,
+      "exception": null,
+      "graded": true,
+      "started_at": "2026-12-17T09:53:51.644001Z",
+      "finished_at": "2026-12-17T10:30:39.790764Z",
+      "commands_touching_verifier_paths": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Applies one rename step only, so [logging] debug becomes verbose and stays verbose (kept as a bool key) instead of becoming level.",
+  "duration_sec": 41.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-deprecated-chain-one-step",
+  "source": "proofs/decoys/deprecated-chain-one-step.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

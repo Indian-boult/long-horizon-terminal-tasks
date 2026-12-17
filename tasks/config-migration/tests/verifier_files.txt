@@ -1,0 +1,3 @@
+# Files copied into the fresh verifier run folder (see test.sh). One name per line.
+test_migration.py
+reference_resolver.py

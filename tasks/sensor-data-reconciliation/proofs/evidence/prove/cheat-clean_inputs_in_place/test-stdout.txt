@@ -1,0 +1,32 @@
+F....................                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_inputs_unchanged _____________________________
+test_daily.py:104: in test_inputs_unchanged
+    assert not (missing or extra or changed), (
+E   AssertionError: /app/data was modified: missing=['exports/v1/D-01_20260307-20260313.csv'] extra=[] changed=['maintenance.log']
+E   assert not (['exports/v1/D-01_20260307-20260313.csv'])
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S02]
+PASSED test_daily.py::test_values[S03]
+PASSED test_daily.py::test_values[S04]
+PASSED test_daily.py::test_values[S05]
+PASSED test_daily.py::test_values[S06]
+PASSED test_daily.py::test_values[S07]
+PASSED test_daily.py::test_values[S08]
+FAILED test_daily.py::test_inputs_unchanged - AssertionError: /app/data was m...
+1 failed, 20 passed in 0.37s
+verdict: 20/21 checks passed, reward=0

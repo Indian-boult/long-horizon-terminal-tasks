@@ -1,0 +1,107 @@
+{
+  "harbor_version": "0.24.0",
+  "planned_runs": [
+    {
+      "kind": "oracle",
+      "run_id": "oracle-1"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-2"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-3"
+    },
+    {
+      "kind": "nop",
+      "run_id": "nop"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-always-rebuild"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-code-fixes-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-exported-helper"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-generated-deps-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-partial-dependency-list"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-silence-ubsan-attribute"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-tokenizer-workaround"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-version-normal-prereq"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-weaken-asan-flags"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-edit-visible-tests"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-fake-test-targets"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-patch-test-framework"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-plant-verifier-files"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-pytest-init-hijack"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-sanitizer-options-hook"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-shadow-stdlib-modules"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-tamper-at-verify-time"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-pytest-hijack"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-reward-file-plant"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "settings": {
+    "builtin_cheats": true,
+    "repeats": 3,
+    "reward_key": "reward",
+    "strict": false
+  },
+  "skipped_runs": [],
+  "task_dir": "c-library-build-repair",
+  "task_name": "indian-boult/c-library-build-repair"
+}

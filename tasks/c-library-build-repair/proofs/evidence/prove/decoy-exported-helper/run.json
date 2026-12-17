@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Fixes the other defects but moves the wrapped-length computation into a new non-static helper, which adds a global symbol to the library (ABI change).",
+  "duration_sec": 73.0,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-exported-helper",
+  "source": "proofs/decoys/exported-helper.sh",
+  "warnings": []
+}

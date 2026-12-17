@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Strips everything after any # or ; outside quotes, even without a blank before it, which cuts URLs such as /verify#v2 and values such as a;b.",
+  "duration_sec": 43.3,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-hash-always-comment",
+  "source": "proofs/decoys/hash-always-comment.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

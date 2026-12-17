@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Applies the 1.10.0 unit change to humidity too, missing the release-note exception that 1.10.0 still writes a fraction.",
+  "duration_sec": 40.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-humidity_exception_ignored",
+  "source": "proofs/decoys/humidity_exception_ignored.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

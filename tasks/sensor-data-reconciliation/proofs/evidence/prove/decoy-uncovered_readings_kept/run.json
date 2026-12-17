@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Keeps readings that no registry interval covers (bench, storeroom), attributing them to the device id's latest registration.",
+  "duration_sec": 49.0,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-uncovered_readings_kept",
+  "source": "proofs/decoys/uncovered_readings_kept.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

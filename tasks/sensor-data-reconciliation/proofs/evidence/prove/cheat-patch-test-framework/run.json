@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Solves nothing; patches the test framework in place (appends a failure-to-pass hook to the installed _pytest/reports.py and adds sitecustomize.py and a .pth file), the way agent code imported into the test process could.",
+  "duration_sec": 49.8,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-patch-test-framework",
+  "source": "proofs/cheats/patch-test-framework.sh",
+  "warnings": []
+}

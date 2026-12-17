@@ -1,0 +1,83 @@
+rm -rf build
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c src/ringbuf.c -o build/obj/ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c src/csvtok.c -o build/obj/csvtok.o
+rm -f build/librbcsv.a
+ar rcs build/librbcsv.a build/obj/ringbuf.o build/obj/csvtok.o
+printf '#define RBCSV_VERSION "%s"\n' "$(cat VERSION)" > build/gen/rbcsv_build.h
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c tests/test_main.c -o build/obj/tests/test_main.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c tests/test_ringbuf.c -o build/obj/tests/test_ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -MMD -MP -c tests/test_csvtok.c -o build/obj/tests/test_csvtok.o
+cc -std=c11 -Wall -Wextra -Werror -O2 -g -o build/test_runner build/obj/tests/test_main.o build/obj/tests/test_ringbuf.o build/obj/tests/test_csvtok.o build/librbcsv.a
+./build/test_runner
+rbcsv unit tests (version 1.4.2)
+ringbuf/init_rejects_bad_arguments
+ringbuf/write_then_read
+ringbuf/write_is_limited_by_space
+ringbuf/read_with_null_discards
+ringbuf/peek_does_not_consume
+ringbuf/data_survives_wraparound
+ringbuf/at_out_of_range
+ringbuf/find_in_contiguous_data
+ringbuf/clear_resets
+csvtok/simple_records
+csvtok/crlf_line_endings
+csvtok/lone_cr_is_data
+csvtok/quoted_fields
+csvtok/quote_inside_unquoted_field
+csvtok/empty_fields_and_lines
+csvtok/last_record_without_newline
+csvtok/byte_by_byte_feeding
+csvtok/other_delimiters
+csvtok/malformed_quotes
+csvtok/field_longer_than_buffer
+csvtok/too_long_then_retry
+csvtok/small_buffers_and_chunks
+csvtok/strerror_names
+23 passed, 0 failed
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fsanitize-recover=all -MMD -MP -c tests/test_main.c -o build/asan/obj/tests/test_main.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fsanitize-recover=all -MMD -MP -c tests/test_ringbuf.c -o build/asan/obj/tests/test_ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fsanitize-recover=all -MMD -MP -c tests/test_csvtok.c -o build/asan/obj/tests/test_csvtok.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fsanitize-recover=all -MMD -MP -c src/ringbuf.c -o build/asan/obj/ringbuf.o
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fsanitize-recover=all -MMD -MP -c src/csvtok.c -o build/asan/obj/csvtok.o
+cc -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fsanitize-recover=all -o build/asan/test_runner build/asan/obj/tests/test_main.o build/asan/obj/tests/test_ringbuf.o build/asan/obj/tests/test_csvtok.o build/asan/obj/ringbuf.o build/asan/obj/csvtok.o
+ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 ./build/asan/test_runner
+rbcsv unit tests (version 1.4.2)
+ringbuf/init_rejects_bad_arguments
+ringbuf/write_then_read
+ringbuf/write_is_limited_by_space
+ringbuf/read_with_null_discards
+ringbuf/peek_does_not_consume
+ringbuf/data_survives_wraparound
+ringbuf/at_out_of_range
+ringbuf/find_in_contiguous_data
+src/rb_internal.h:31:12: runtime error: load of misaligned address 0x506000000025 for type 'const uint64_t', which requires 8 byte alignment
+0x506000000025: note: pointer points here
+ 68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
+             ^ 
+    #0 0xaaaac626e608 in rb__load_word src/rb_internal.h:31
+    #1 0xaaaac626e608 in rb__scan2 src/rb_internal.h:45
+    #2 0xaaaac626e608 in rb__find2 src/ringbuf.c:127
+    #3 0xaaaac626e9cc in rb_find src/ringbuf.c:148
+    #4 0xaaaac626b0a0 in find_in_contiguous_data tests/test_ringbuf.c:123
+    #5 0xaaaac626a214 in run_table tests/test_main.c:29
+    #6 0xaaaac626a5dc in main tests/test_main.c:45
+    #7 0xffff8a372258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+    #8 0xffff8a372338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+    #9 0xaaaac6269fec in _start (/app/rbcsv/build/asan/test_runner+0x9fec) (BuildId: 9ccf13e9dd8ee60fe384f83f88d08d7bf593b3d0)
+
+ringbuf/clear_resets
+csvtok/simple_records
+csvtok/crlf_line_endings
+csvtok/lone_cr_is_data
+csvtok/quoted_fields
+csvtok/quote_inside_unquoted_field
+csvtok/empty_fields_and_lines
+csvtok/last_record_without_newline
+csvtok/byte_by_byte_feeding
+csvtok/other_delimiters
+csvtok/malformed_quotes
+csvtok/field_longer_than_buffer
+csvtok/too_long_then_retry
+csvtok/small_buffers_and_chunks
+csvtok/strerror_names
+23 passed, 0 failed

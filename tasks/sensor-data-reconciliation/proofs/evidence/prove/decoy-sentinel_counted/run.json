@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Treats empty and NA as missing but keeps -999 sentinel values as real readings.",
+  "duration_sec": 49.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-sentinel_counted",
+  "source": "proofs/decoys/sentinel_counted.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

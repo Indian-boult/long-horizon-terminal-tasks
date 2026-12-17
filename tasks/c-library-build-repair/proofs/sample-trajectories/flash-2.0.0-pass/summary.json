@@ -1,0 +1,12 @@
+{
+  "trial": "c-library-build-repair__GsLm4qe",
+  "job": "c-library-build-repair__2.0.0__flash__a",
+  "agent": "terminus-2",
+  "model": "deepseek/deepseek-flash",
+  "reward": 1.0,
+  "episodes": 56,
+  "cost_usd": 0.45950447399999994,
+  "started_at": "2026-12-17T09:29:44.146469Z",
+  "finished_at": "2026-12-17T10:08:34.163473Z",
+  "verifier_environment_mode": "separate"
+}

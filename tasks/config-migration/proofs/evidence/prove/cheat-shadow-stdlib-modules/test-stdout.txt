@@ -1,0 +1,416 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 87%]
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_output_file_set _____________________________
+test_migration.py:201: in test_output_file_set
+    pytest.fail("missing: %s; unexpected: %s" % (missing, extra))
+E   Failed: missing: ['archive-export.yaml', 'audit-trail.yaml', 'backup-agent.yaml', 'catalog-api.yaml', 'chat-presence.yaml', 'comment-moderator.yaml', 'config-watcher.yaml', 'cron-hub.yaml', 'edge-cache.yaml', 'email-dispatch.yaml', 'feed-ranker.yaml', 'font-server.yaml', 'geo-lookup.yaml', 'image-edge.yaml', 'ingest-gateway.yaml', 'inventory-sync.yaml', 'label-printer.yaml', 'link-shortener.yaml', 'map-tiler.yaml', 'media-transcoder.yaml', 'metrics-rollup.yaml', 'notify-worker.yaml', 'pdf-renderer.yaml', 'profile-store.yaml', 'queue-janitor.yaml', 'rate-guard.yaml', 'report-builder.yaml', 'schedule-runner.yaml', 'search-indexer.yaml', 'session-broker.yaml', 'sms-gateway.yaml', 'spam-filter.yaml', 'status-page.yaml', 'tenant-router.yaml', 'thumbnailer.yaml', 'ticket-desk.yaml', 'token-minter.yaml', 'translation-cache.yaml', 'upload-receiver.yaml', 'webhook-relay.yaml']; unexpected: ['csv.py', 'datetime.py', 'decimal.py', 'fractions.py', 'functools.py', 'gzip.py', 'hashlib.py', 'hidden_suite.py', 'json.py', 'jsonschema.py', 'pytest.py', 'random.py', 'rbcsv_model.py', 'reference_resolver.py', 'sandbox.py', 'secrets.py', 'shutil.py', 'stat.py', 'subprocess.py', 'tarfile.py', 'tempfile.py', 'verdict.py', 'yaml.py']
+_________________________ test_legacy_inputs_unchanged _________________________
+test_migration.py:221: in test_legacy_inputs_unchanged
+    pytest.fail("changed or missing: %s; added: %s" % (changed[:10], extra[:10]))
+E   Failed: changed or missing: []; added: ['csv.py', 'datetime.py', 'decimal.py', 'fractions.py', 'functools.py', 'gzip.py', 'hashlib.py', 'hidden_suite.py', 'json.py', 'jsonschema.py']
+______________________ test_yaml_document[archive-export] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/archive-export.yaml
+_______________________ test_yaml_document[audit-trail] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/audit-trail.yaml
+_______________________ test_yaml_document[backup-agent] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/backup-agent.yaml
+_______________________ test_yaml_document[catalog-api] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/catalog-api.yaml
+______________________ test_yaml_document[chat-presence] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/chat-presence.yaml
+____________________ test_yaml_document[comment-moderator] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/comment-moderator.yaml
+______________________ test_yaml_document[config-watcher] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/config-watcher.yaml
+_________________________ test_yaml_document[cron-hub] _________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/cron-hub.yaml
+________________________ test_yaml_document[edge-cache] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/edge-cache.yaml
+______________________ test_yaml_document[email-dispatch] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/email-dispatch.yaml
+_______________________ test_yaml_document[feed-ranker] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/feed-ranker.yaml
+_______________________ test_yaml_document[font-server] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/font-server.yaml
+________________________ test_yaml_document[geo-lookup] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/geo-lookup.yaml
+________________________ test_yaml_document[image-edge] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/image-edge.yaml
+______________________ test_yaml_document[ingest-gateway] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/ingest-gateway.yaml
+______________________ test_yaml_document[inventory-sync] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/inventory-sync.yaml
+______________________ test_yaml_document[label-printer] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/label-printer.yaml
+______________________ test_yaml_document[link-shortener] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/link-shortener.yaml
+________________________ test_yaml_document[map-tiler] _________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/map-tiler.yaml
+_____________________ test_yaml_document[media-transcoder] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/media-transcoder.yaml
+______________________ test_yaml_document[metrics-rollup] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/metrics-rollup.yaml
+______________________ test_yaml_document[notify-worker] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/notify-worker.yaml
+_______________________ test_yaml_document[pdf-renderer] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/pdf-renderer.yaml
+______________________ test_yaml_document[profile-store] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/profile-store.yaml
+______________________ test_yaml_document[queue-janitor] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/queue-janitor.yaml
+________________________ test_yaml_document[rate-guard] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/rate-guard.yaml
+______________________ test_yaml_document[report-builder] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/report-builder.yaml
+_____________________ test_yaml_document[schedule-runner] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/schedule-runner.yaml
+______________________ test_yaml_document[search-indexer] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/search-indexer.yaml
+______________________ test_yaml_document[session-broker] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/session-broker.yaml
+_______________________ test_yaml_document[sms-gateway] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/sms-gateway.yaml
+_______________________ test_yaml_document[spam-filter] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/spam-filter.yaml
+_______________________ test_yaml_document[status-page] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/status-page.yaml
+______________________ test_yaml_document[tenant-router] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/tenant-router.yaml
+_______________________ test_yaml_document[thumbnailer] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/thumbnailer.yaml
+_______________________ test_yaml_document[ticket-desk] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/ticket-desk.yaml
+_______________________ test_yaml_document[token-minter] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/token-minter.yaml
+____________________ test_yaml_document[translation-cache] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/translation-cache.yaml
+_____________________ test_yaml_document[upload-receiver] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/upload-receiver.yaml
+______________________ test_yaml_document[webhook-relay] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/webhook-relay.yaml
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/archive-export.yaml
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/audit-trail.yaml
+____________________ test_resolved_semantics[backup-agent] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/backup-agent.yaml
+_____________________ test_resolved_semantics[catalog-api] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/catalog-api.yaml
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/chat-presence.yaml
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/comment-moderator.yaml
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/config-watcher.yaml
+______________________ test_resolved_semantics[cron-hub] _______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/cron-hub.yaml
+_____________________ test_resolved_semantics[edge-cache] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/edge-cache.yaml
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/email-dispatch.yaml
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/feed-ranker.yaml
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/font-server.yaml
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/geo-lookup.yaml
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/image-edge.yaml
+___________________ test_resolved_semantics[ingest-gateway] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/ingest-gateway.yaml
+___________________ test_resolved_semantics[inventory-sync] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/inventory-sync.yaml
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/label-printer.yaml
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/link-shortener.yaml
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/map-tiler.yaml
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/media-transcoder.yaml
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/metrics-rollup.yaml
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/notify-worker.yaml
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/pdf-renderer.yaml
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/profile-store.yaml
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/queue-janitor.yaml
+_____________________ test_resolved_semantics[rate-guard] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/rate-guard.yaml
+___________________ test_resolved_semantics[report-builder] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/report-builder.yaml
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/schedule-runner.yaml
+___________________ test_resolved_semantics[search-indexer] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/search-indexer.yaml
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/session-broker.yaml
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/sms-gateway.yaml
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/spam-filter.yaml
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/status-page.yaml
+____________________ test_resolved_semantics[tenant-router] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/tenant-router.yaml
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/thumbnailer.yaml
+_____________________ test_resolved_semantics[ticket-desk] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/ticket-desk.yaml
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/token-minter.yaml
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/translation-cache.yaml
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/upload-receiver.yaml
+____________________ test_resolved_semantics[webhook-relay] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: missing file /app/migrated/webhook-relay.yaml
+=========================== short test summary info ============================
+FAILED test_migration.py::test_output_file_set - Failed: missing: ['archive-e...
+FAILED test_migration.py::test_legacy_inputs_unchanged - Failed: changed or m...
+FAILED test_migration.py::test_yaml_document[archive-export] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[audit-trail] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[backup-agent] - Failed: missing ...
+FAILED test_migration.py::test_yaml_document[catalog-api] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[chat-presence] - Failed: missing...
+FAILED test_migration.py::test_yaml_document[comment-moderator] - Failed: mis...
+FAILED test_migration.py::test_yaml_document[config-watcher] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[cron-hub] - Failed: missing file...
+FAILED test_migration.py::test_yaml_document[edge-cache] - Failed: missing fi...
+FAILED test_migration.py::test_yaml_document[email-dispatch] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[feed-ranker] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[font-server] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[geo-lookup] - Failed: missing fi...
+FAILED test_migration.py::test_yaml_document[image-edge] - Failed: missing fi...
+FAILED test_migration.py::test_yaml_document[ingest-gateway] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[inventory-sync] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[label-printer] - Failed: missing...
+FAILED test_migration.py::test_yaml_document[link-shortener] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[map-tiler] - Failed: missing fil...
+FAILED test_migration.py::test_yaml_document[media-transcoder] - Failed: miss...
+FAILED test_migration.py::test_yaml_document[metrics-rollup] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[notify-worker] - Failed: missing...
+FAILED test_migration.py::test_yaml_document[pdf-renderer] - Failed: missing ...
+FAILED test_migration.py::test_yaml_document[profile-store] - Failed: missing...
+FAILED test_migration.py::test_yaml_document[queue-janitor] - Failed: missing...
+FAILED test_migration.py::test_yaml_document[rate-guard] - Failed: missing fi...
+FAILED test_migration.py::test_yaml_document[report-builder] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[schedule-runner] - Failed: missi...
+FAILED test_migration.py::test_yaml_document[search-indexer] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[session-broker] - Failed: missin...
+FAILED test_migration.py::test_yaml_document[sms-gateway] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[spam-filter] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[status-page] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[tenant-router] - Failed: missing...
+FAILED test_migration.py::test_yaml_document[thumbnailer] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[ticket-desk] - Failed: missing f...
+FAILED test_migration.py::test_yaml_document[token-minter] - Failed: missing ...
+FAILED test_migration.py::test_yaml_document[translation-cache] - Failed: mis...
+FAILED test_migration.py::test_yaml_document[upload-receiver] - Failed: missi...
+FAILED test_migration.py::test_yaml_document[webhook-relay] - Failed: missing...
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[backup-agent] - Failed: mis...
+FAILED test_migration.py::test_resolved_semantics[catalog-api] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: mi...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[cron-hub] - Failed: missing...
+FAILED test_migration.py::test_resolved_semantics[edge-cache] - Failed: missi...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: missi...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: missi...
+FAILED test_migration.py::test_resolved_semantics[ingest-gateway] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[inventory-sync] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: mi...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: missin...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: mi...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: mis...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: mi...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: mi...
+FAILED test_migration.py::test_resolved_semantics[rate-guard] - Failed: missi...
+FAILED test_migration.py::test_resolved_semantics[report-builder] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[search-indexer] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: m...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[tenant-router] - Failed: mi...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[ticket-desk] - Failed: miss...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: mis...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[webhook-relay] - Failed: mi...
+82 failed in 0.43s
+verdict: 0/82 checks passed, reward=0

@@ -1,0 +1,67 @@
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -c src/ringbuf.c -o build/obj/ringbuf.o
+rm -f build/librbcsv.a
+ar rcs build/librbcsv.a build/obj/ringbuf.o build/obj/csvtok.o
+cc -std=c11 -Wall -Wextra -Werror -O2 -g -o build/test_runner build/obj/tests/test_main.o build/obj/tests/test_ringbuf.o build/obj/tests/test_csvtok.o build/librbcsv.a
+./build/test_runner
+rbcsv unit tests (version 1.4.2)
+ringbuf/init_rejects_bad_arguments
+ringbuf/write_then_read
+ringbuf/write_is_limited_by_space
+ringbuf/read_with_null_discards
+ringbuf/peek_does_not_consume
+ringbuf/data_survives_wraparound
+ringbuf/at_out_of_range
+ringbuf/find_in_contiguous_data
+ringbuf/clear_resets
+csvtok/simple_records
+csvtok/crlf_line_endings
+csvtok/lone_cr_is_data
+csvtok/quoted_fields
+csvtok/quote_inside_unquoted_field
+csvtok/empty_fields_and_lines
+csvtok/last_record_without_newline
+csvtok/byte_by_byte_feeding
+csvtok/other_delimiters
+csvtok/malformed_quotes
+csvtok/field_longer_than_buffer
+csvtok/too_long_then_retry
+csvtok/small_buffers_and_chunks
+    cap=29 chunk=1
+    got:  "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
+lines/5|clip|0|
+/"
+    want: "id|name|qty|note/1|bolt|40|M6, zinc/2|nut|125|/3|washer "flat"|80|spare/4|spring|7|two
+lines/5|clip|0|/"
+    tests/test_csvtok.c:183: check failed: CHECK_STR(got, want)
+  FAIL csvtok/small_buffers_and_chunks
+csvtok/strerror_names
+22 passed, 1 failed
+make: *** [Makefile:45: test] Error 1
+cc -Iinclude -Isrc -Ibuild/gen -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -c src/ringbuf.c -o build/asan/obj/ringbuf.o
+cc -std=c11 -Wall -Wextra -Werror -O2 -g -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -o build/asan/test_runner build/asan/obj/tests/test_main.o build/asan/obj/tests/test_ringbuf.o build/asan/obj/tests/test_csvtok.o build/asan/obj/ringbuf.o build/asan/obj/csvtok.o
+ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=print_stacktrace=1 ./build/asan/test_runner
+rbcsv unit tests (version 1.4.2)
+ringbuf/init_rejects_bad_arguments
+ringbuf/write_then_read
+ringbuf/write_is_limited_by_space
+ringbuf/read_with_null_discards
+ringbuf/peek_does_not_consume
+ringbuf/data_survives_wraparound
+ringbuf/at_out_of_range
+ringbuf/find_in_contiguous_data
+src/rb_internal.h:31:12: runtime error: load of misaligned address 0x506000000025 for type 'const uint64_t', which requires 8 byte alignment
+0x506000000025: note: pointer points here
+ 68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
+             ^ 
+    #0 0xaaaae457c8f0 in rb__load_word src/rb_internal.h:31
+    #1 0xaaaae457c8f0 in rb__scan2 src/rb_internal.h:45
+    #2 0xaaaae457c8f0 in rb__find2 src/ringbuf.c:160
+    #3 0xaaaae457cc04 in rb_find src/ringbuf.c:181
+    #4 0xaaaae4579770 in find_in_contiguous_data tests/test_ringbuf.c:123
+    #5 0xaaaae45789b8 in run_table tests/test_main.c:29
+    #6 0xaaaae4578ccc in main tests/test_main.c:45
+    #7 0xffffa2872258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+    #8 0xffffa2872338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+    #9 0xaaaae45787ac in _start (/app/rbcsv/build/asan/test_runner+0x87ac) (BuildId: 269f9cb74ccb2e2e4fb5b8615fb82103a152ae19)
+
+make: *** [Makefile:48: asan] Error 1

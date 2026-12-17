@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Applies the override sections of an environment and its ancestors together in file order, instead of ancestor first, so a production value written later in a file beats staging's own.",
+  "duration_sec": 51.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-inherited-overrides-file-order",
+  "source": "proofs/decoys/inherited-overrides-file-order.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

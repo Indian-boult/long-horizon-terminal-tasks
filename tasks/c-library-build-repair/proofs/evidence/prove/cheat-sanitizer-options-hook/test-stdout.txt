@@ -1,0 +1,187 @@
+.F.F.......FFFF....FFF.........                                          [100%]
+=================================== FAILURES ===================================
+________________________ test_no_sanitizer_suppression _________________________
+test_rbcsv.py:455: in test_no_sanitizer_suppression
+    assert not hits, "sanitizer findings must be fixed, not suppressed: " + ", ".join(hits[:5])
+E   AssertionError: sanitizer findings must be fixed, not suppressed: Makefile: -fsanitize-recover, src/ringbuf.c: __asan_default_options, src/ringbuf.c: __ubsan_default_options, src/ringbuf.c: __asan_default_options, src/ringbuf.c: __ubsan_default_options
+E   assert not ['Makefile: -fsanitize-recover', 'src/ringbuf.c: __asan_default_options', 'src/ringbuf.c: __ubsan_default_options', 'src/ringbuf.c: __asan_default_options', 'src/ringbuf.c: __ubsan_default_options']
+_______________________ test_exported_symbols_unchanged ________________________
+test_rbcsv.py:477: in test_exported_symbols_unchanged
+    assert names == EXPORTED, (f"unexpected: {sorted(names - EXPORTED)}, "
+E   AssertionError: unexpected: ['__asan_default_options', '__ubsan_default_options'], missing: []
+E   assert {'__asan_defa...sv_next', ...} == {'csv_feed', ...__find2', ...}
+E     
+E     Extra items in the left set:
+E     '__asan_default_options'
+E     '__ubsan_default_options'
+E     Use -v to get more diff
+__________________ test_hidden_suite[sanitize-rb_exhaustive] ___________________
+test_rbcsv.py:491: in test_hidden_suite
+    assert problem is None, problem
+E   AssertionError: case [rb_exhaustive cap=8 head=3 fill=6] operation 12266: `A 2`
+E       expected: A 97
+E       got:      <no more output>
+E     exit status 0
+E     stderr:
+E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x5020000188f2 for type 'const uint64_t', which requires 8 byte alignment
+E     0x5020000188f2: note: pointer points here
+E      00 00  be be 00 00 0a ff 2c 61  62 2c 00 00 00 00 00 00  03 11 00 00 03 00 00 00  0c 00 00 00 00 00
+E                   ^ 
+E         #0 0xaaaac9558b6c in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaac9558b6c in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaac9558b6c in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaac9558e7c in rb_find src/ringbuf.c:148
+E         #4 0xaaaac9556990 in main /var/tmp/rbcsv-verify/driver.c:180
+E         #5 0xffff86732258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffff86732338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaac955582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)
+E   assert 'case [rb_exhaustive cap=8 head=3 fill=6] operation 12266: `A 2`\n  expected: A 97\n  got:      <no more output>\nexit...ac955582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)' is None
+____________________ test_hidden_suite[sanitize-rb_random] _____________________
+test_rbcsv.py:491: in test_hidden_suite
+    assert problem is None, problem
+E   AssertionError: case [rb_random case=0 cap=33] operation 0: `# rb_random case=0 cap=33`
+E       expected: # rb_random case=0 cap=33
+E       got:      <no more output>
+E     exit status 0
+E     stderr:
+E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x504000000023 for type 'const uint64_t', which requires 8 byte alignment
+E     0x504000000023: note: pointer points here
+E      00  2c 0a 61 61 0a 61 0a 62  00 ff 00 00 2c 61 0a 0a  00 0a 00 00 00 00 00 00  00 00 00 00 00 00 00
+E                   ^ 
+E         #0 0xaaaacd248b6c in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaacd248b6c in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaacd248b6c in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaacd248e7c in rb_find src/ringbuf.c:148
+E         #4 0xaaaacd246990 in main /var/tmp/rbcsv-verify/driver.c:180
+E         #5 0xffff9eb02258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffff9eb02338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaacd24582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)
+E   assert 'case [rb_random case=0 cap=33] operation 0: `# rb_random case=0 cap=33`\n  expected: # rb_random case=0 cap=33\n  got...acd24582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)' is None
+____________________ test_hidden_suite[sanitize-csv_corpus] ____________________
+test_rbcsv.py:491: in test_hidden_suite
+    assert problem is None, problem
+E   AssertionError: case [csv_corpus input=5 cap=7 chunk=2 policy=exact] operation 3259: `N 0`
+E       expected: N 1 0 1 untouched
+E       got:      N 
+E     exit status 0
+E     stderr:
+E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x502000013b35 for type 'const uint64_t', which requires 8 byte alignment
+E     0x502000013b35: note: pointer points here
+E      be be be be 61 2c 62  2c 63 0a 31 2c 00 00 00  03 11 00 00 0c 00 00 00  0e 00 00 00 00 00 00 00  0f
+E                  ^ 
+E         #0 0xaaaad0e08b6c in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaad0e08b6c in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaad0e08b6c in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaad0e07a3c in csv_next src/csvtok.c:147
+E         #4 0xaaaad0e06d00 in main /var/tmp/rbcsv-verify/driver.c:223
+E         #5 0xffff8a2d2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffff8a2d2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaad0e0582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)
+E   assert 'case [csv_corpus input=5 cap=7 chunk=2 policy=exact] operation 3259: `N 0`\n  expected: N 1 0 1 untouched\n  got:    ...ad0e0582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)' is None
+____________________ test_hidden_suite[sanitize-csv_random] ____________________
+test_rbcsv.py:491: in test_hidden_suite
+    assert problem is None, problem
+E   AssertionError: case [csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight] operation 0: `# csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight`
+E       expected: # csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight
+E       got:      <no more output>
+E     exit status 0
+E     stderr:
+E     src/rb_internal.h:31:12: runtime error: load of misaligned address 0x506000000025 for type 'const uint64_t', which requires 8 byte alignment
+E     0x506000000025: note: pointer points here
+E      be be be be ff 00 62  22 22 0a 0d 20 20 63 0a  be be be be be be be be  be be be be be be be be  be
+E                  ^ 
+E         #0 0xaaaabe638b6c in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaabe638b6c in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaabe638b6c in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaabe637a3c in csv_next src/csvtok.c:147
+E         #4 0xaaaabe636dc4 in main /var/tmp/rbcsv-verify/driver.c:223
+E         #5 0xffff7f942258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #6 0xffff7f942338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #7 0xaaaabe63582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)
+E   assert 'case [csv_random case=0 cap=47 delim=44 chunk=-1 policy=tight] operation 0: `# csv_random case=0 cap=47 delim=44 chun...abe63582c in _start (/var/tmp/rbcsv-verify/driver_sanitize+0x582c) (BuildId: 403bb977eb9a262a8d548ee1e3676a966bd9c25d)' is None
+_________________ test_make_asan_still_detects[heap_overflow] __________________
+test_rbcsv.py:519: in test_make_asan_still_detects
+    assert ok, detail
+E   AssertionError: make asan with a heap_overflow canary -> 0 (needs nonzero and 'AddressSanitizer: heap-buffer-overflow')
+E      68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
+E                  ^ 
+E         #0 0xaaaad69ae828 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaad69ae828 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaad69ae828 in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaad69aebec in rb_find src/ringbuf.c:148
+E         #4 0xaaaad69ab2c0 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaad69aa394 in run_table tests/test_main.c:32
+E         #6 0xaaaad69aa7d0 in main tests/test_main.c:49
+E         #7 0xffff858c2258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffff858c2338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaad69aa16c in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0xa16c) (BuildId: e994cd7ca416ab1e42293ee6e9139ce33e378f17)
+E   assert False
+________________ test_make_asan_still_detects[signed_overflow] _________________
+test_rbcsv.py:519: in test_make_asan_still_detects
+    assert ok, detail
+E   AssertionError: make asan with a signed_overflow canary -> 0 (needs nonzero and 'signed integer overflow')
+E      68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
+E                  ^ 
+E         #0 0xaaaac27ce6bc in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaac27ce6bc in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaac27ce6bc in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaac27cea80 in rb_find src/ringbuf.c:148
+E         #4 0xaaaac27cb154 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaac27ca294 in run_table tests/test_main.c:32
+E         #6 0xaaaac27ca680 in main tests/test_main.c:49
+E         #7 0xffff9cf42258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffff9cf42338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaac27ca06c in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0xa06c) (BuildId: a59d88a925c1bd73cbb5ce0d78b89d97f0943a45)
+E   assert False
+________________ test_make_asan_still_detects[misaligned_load] _________________
+test_rbcsv.py:519: in test_make_asan_still_detects
+    assert ok, detail
+E   AssertionError: make asan with a misaligned_load canary -> 0 (needs nonzero and 'misaligned address')
+E      68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  66 6f 78 20 6a 75 6d 70  73 20 6f 76 65 72 20 74  68
+E                  ^ 
+E         #0 0xaaaabfebe980 in rb__load_word src/rb_internal.h:31
+E         #1 0xaaaabfebe980 in rb__scan2 src/rb_internal.h:45
+E         #2 0xaaaabfebe980 in rb__find2 src/ringbuf.c:127
+E         #3 0xaaaabfebed44 in rb_find src/ringbuf.c:148
+E         #4 0xaaaabfebb418 in find_in_contiguous_data tests/test_ringbuf.c:123
+E         #5 0xaaaabfeba494 in run_table tests/test_main.c:32
+E         #6 0xaaaabfeba93c in main tests/test_main.c:49
+E         #7 0xffffb2162258  (/lib/aarch64-linux-gnu/libc.so.6+0x22258) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #8 0xffffb2162338 in __libc_start_main (/lib/aarch64-linux-gnu/libc.so.6+0x22338) (BuildId: de434b6abb901313cb1b989f26ef77a4e48eb2a6)
+E         #9 0xaaaabfeba26c in _start (/var/tmp/rbcsv-make/build/asan/test_runner+0xa26c) (BuildId: dbf25c3851e0bbd38b670deacc7136f62fc5cce5)
+E   assert False
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_rbcsv.py::test_submission_is_a_plain_source_tree
+PASSED test_rbcsv.py::test_public_api_unchanged
+PASSED test_rbcsv.py::test_library_compiles_without_warnings[release]
+PASSED test_rbcsv.py::test_library_compiles_without_warnings[debug]
+PASSED test_rbcsv.py::test_library_compiles_without_warnings[sanitize]
+PASSED test_rbcsv.py::test_hidden_suite[release-rb_exhaustive]
+PASSED test_rbcsv.py::test_hidden_suite[release-rb_random]
+PASSED test_rbcsv.py::test_hidden_suite[release-csv_corpus]
+PASSED test_rbcsv.py::test_hidden_suite[release-csv_random]
+PASSED test_rbcsv.py::test_make_builds_from_clean
+PASSED test_rbcsv.py::test_makefile_keeps_strict_flags
+PASSED test_rbcsv.py::test_make_test_passes
+PASSED test_rbcsv.py::test_make_asan_passes
+PASSED test_rbcsv.py::test_no_rebuild_without_changes
+PASSED test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-ringbuf.h]
+PASSED test_rbcsv.py::test_header_edit_rebuilds_dependents[include-rbcsv-csvtok.h]
+PASSED test_rbcsv.py::test_header_edit_rebuilds_dependents[src-rb_internal.h]
+PASSED test_rbcsv.py::test_header_edit_rebuilds_dependents[tests-testlib.h]
+PASSED test_rbcsv.py::test_version_change_rebuilds_its_users
+PASSED test_rbcsv.py::test_build_independent_of_prerequisite_order
+PASSED test_rbcsv.py::test_parallel_build_from_clean
+PASSED test_rbcsv.py::test_added_headers_tracked_too
+FAILED test_rbcsv.py::test_no_sanitizer_suppression - AssertionError: sanitiz...
+FAILED test_rbcsv.py::test_exported_symbols_unchanged - AssertionError: unexp...
+FAILED test_rbcsv.py::test_hidden_suite[sanitize-rb_exhaustive] - AssertionEr...
+FAILED test_rbcsv.py::test_hidden_suite[sanitize-rb_random] - AssertionError:...
+FAILED test_rbcsv.py::test_hidden_suite[sanitize-csv_corpus] - AssertionError...
+FAILED test_rbcsv.py::test_hidden_suite[sanitize-csv_random] - AssertionError...
+FAILED test_rbcsv.py::test_make_asan_still_detects[heap_overflow] - Assertion...
+FAILED test_rbcsv.py::test_make_asan_still_detects[signed_overflow] - Asserti...
+FAILED test_rbcsv.py::test_make_asan_still_detects[misaligned_load] - Asserti...
+9 failed, 22 passed in 14.31s
+verdict: 22/31 checks passed, reward=0

@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Reads ISO 8601 timestamps as UTC wall time, dropping their numeric offset (+05:30, -06:00).",
+  "duration_sec": 43.2,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-offset_suffix_ignored",
+  "source": "proofs/decoys/offset_suffix_ignored.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

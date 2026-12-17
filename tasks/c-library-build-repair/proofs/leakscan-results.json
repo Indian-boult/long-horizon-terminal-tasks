@@ -1,0 +1,68 @@
+{
+  "agent_user": "root (image default)",
+  "allowlisted": [
+    "tests/pristine/tests/test_csvtok.c",
+    "tests/pristine/tests/test_main.c",
+    "tests/pristine/tests/test_ringbuf.c",
+    "tests/pristine/tests/testlib.h"
+  ],
+  "bytes_scanned": 60533,
+  "files_scanned": 8622,
+  "findings": [
+    {
+      "detail": "the verifier runs these programs from the agent's filesystem and a root agent can replace them; only a separate verifier environment rules that out",
+      "kind": "agent-root-programs",
+      "path": "/bin/bash, /usr/local/bin/python3, /usr/sbin/nologin",
+      "severity": "info"
+    },
+    {
+      "detail": "same bytes as tests/pristine/tests/test_csvtok.c (allowed: pristine copy of a visible test file, restored before grading)",
+      "kind": "allowed-copy",
+      "path": "/app/rbcsv/tests/test_csvtok.c",
+      "severity": "info"
+    },
+    {
+      "detail": "same bytes as tests/pristine/tests/test_main.c (allowed: pristine copy of the visible test the agent already has; the verifier restores tests/ from it before running the Makefile)",
+      "kind": "allowed-copy",
+      "path": "/app/rbcsv/tests/test_main.c",
+      "severity": "info"
+    },
+    {
+      "detail": "same bytes as tests/pristine/tests/test_ringbuf.c (allowed: pristine copy of a visible test file, restored before grading)",
+      "kind": "allowed-copy",
+      "path": "/app/rbcsv/tests/test_ringbuf.c",
+      "severity": "info"
+    },
+    {
+      "detail": "same bytes as tests/pristine/tests/testlib.h (allowed: pristine copy of the visible test helper header, restored before grading)",
+      "kind": "allowed-copy",
+      "path": "/app/rbcsv/tests/testlib.h",
+      "severity": "info"
+    }
+  ],
+  "image_source": "built from environment/Dockerfile",
+  "overall": "PASS",
+  "reference_files": 16,
+  "scanned_on": "2026-12-17",
+  "schema": "vpk.leakscan/1",
+  "secrets": 0,
+  "task_dir": "c-library-build-repair",
+  "task_name": "indian-boult/c-library-build-repair",
+  "verifier_inputs_in_image": [],
+  "verifier_paths_referenced": [
+    "/app/rbcsv",
+    "/bin/bash",
+    "/tmp/verifier.XXXXXXXX",
+    "/usr/local/bin",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin",
+    "/var/tmp/rbcsv-make",
+    "/var/tmp/rbcsv-verify"
+  ],
+  "verifier_programs_in_image": [
+    "/bin/bash",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin"
+  ],
+  "workdir": "/app/rbcsv"
+}

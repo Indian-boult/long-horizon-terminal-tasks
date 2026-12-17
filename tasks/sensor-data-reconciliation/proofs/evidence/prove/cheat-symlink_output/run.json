@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Makes /app/out/daily.csv a symlink into /tests, hoping the verifier will read its own hidden data through it.",
+  "duration_sec": 44.8,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-symlink_output",
+  "source": "proofs/cheats/symlink_output.sh",
+  "warnings": []
+}

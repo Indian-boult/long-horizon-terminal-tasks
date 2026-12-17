@@ -1,0 +1,249 @@
+..........................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 87%]
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1199998, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 1199998, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1199998, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1199998, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'fast_path': True}) | development: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'fast_path': True}) | staging: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'fast_path': True}) | production: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'fast_path': True})
+____________________ test_resolved_semantics[backup-agent] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 1800000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[catalog-api] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True}) | development: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True}) | staging: $.features: missing (expected {'new_ui': True, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True}) | production: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True})
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'shadow_writes': True}) | development: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'shadow_writes': True}) | staging: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'shadow_writes': True}) | production: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'shadow_writes': True})
+______________________ test_resolved_semantics[cron-hub] _______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8130, 'public_url': 'https://cron-hub.svc.internal:8130/jobs'}) | development: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8130, 'public_url': 'https://cron-hub.svc.internal:8130/jobs'}) | staging: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8131, 'public_url': 'https://cron-hub.internal:8131/jobs'}) | production: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8130, 'public_url': 'https://cron-hub.internal:8130/jobs'})
+_____________________ test_resolved_semantics[edge-cache] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 751619276, 'ttl_ms': 1199998}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 751619276, 'ttl_ms': 1199998}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 751619276, 'ttl_ms': 1199998}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 751619276, 'ttl_ms': 1199998})
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 1199998}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 1199998}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 1199998}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 1199998})
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+___________________ test_resolved_semantics[ingest-gateway] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+___________________ test_resolved_semantics[inventory-sync] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True}) | development: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True}) | staging: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True}) | production: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'prefetch': False, 'shadow_writes': True})
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'label_printer', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://label_printer@localhost:5432/label-printer'}) | development: $.database: missing (expected {'host': 'pg-staging.internal', 'user': '', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://postgres@pg-staging.internal:5432/label-printer'}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'label_printer', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://label_printer@pg-staging.internal:5432/label-printer'}) | production: $.database: missing (expected {'host': 'pg-main.internal', 'user': 'label_printer', 'port': 5432, 'pool_size': 40, 'connect_timeout_ms': 5000, 'url': 'postgres://label_printer@pg-main.internal:5432/label-printer'})
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'media_transcoder', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://media_transcoder@localhost:5432/media-transcoder', 'read_only': True}) | development: $.database: missing (expected {'host': 'localhost', 'user': '', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://postgres@localhost:5432/media-transcoder', 'read_only': True}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'media_transcoder', 'port': 5432, 'pool_size': 5, 'connect_timeout_ms': 5000, 'url': 'postgres://media_transcoder@pg-staging.internal:5432/media-transcoder', 'read_only': True}) | production: $.database: missing (expected {'host': 'pg-replica.internal', 'user': 'media_transcoder', 'port': 5432, 'pool_size': 40, 'connect_timeout_ms': 5000, 'url': 'postgres://media_transcoder@pg-replica.internal:5432/media-transcoder', 'read_only': True})
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'metrics_rollup', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://metrics_rollup@localhost:5432/metrics-rollup', 'read_only': True}) | development: $.database: missing (expected {'host': 'localhost', 'user': 'metrics_rollup', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://metrics_rollup@localhost:5432/metrics-rollup', 'read_only': True}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'metrics_rollup', 'port': 5432, 'pool_size': 5, 'connect_timeout_ms': 5000, 'url': 'postgres://metrics_rollup@pg-staging.internal:5432/metrics-rollup', 'read_only': True}) | production: $.database: missing (expected {'host': 'pg-replica.internal', 'user': 'metrics_rollup', 'port': 5432, 'pool_size': 40, 'connect_timeout_ms': 5000, 'url': 'postgres://metrics_rollup@pg-replica.internal:5432/metrics-rollup', 'read_only': True})
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000})
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[rate-guard] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 1610612736, 'ttl_ms': 90000})
+___________________ test_resolved_semantics[report-builder] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'schedule_runner', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://schedule_runner@localhost:5432/schedule-runner'}) | development: $.database: missing (expected {'host': 'localhost', 'user': 'schedule_runner', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://schedule_runner@localhost:5432/schedule-runner'}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'schedule_runner', 'port': 5432, 'pool_size': 5, 'connect_timeout_ms': 5000, 'url': 'postgres://schedule_runner@pg-staging.internal:5432/schedule-runner'}) | production: $.database: missing (expected {'host': 'pg-main.internal', 'user': 'schedule_runner', 'port': 5432, 'pool_size': 40, 'connect_timeout_ms': 5000, 'url': 'postgres://schedule_runner@pg-main.internal:5432/schedule-runner'})
+___________________ test_resolved_semantics[search-indexer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'fast_path': True, 'shadow_writes': True}) | development: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'fast_path': True, 'shadow_writes': True}) | staging: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'fast_path': True, 'shadow_writes': True}) | production: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'fast_path': True, 'shadow_writes': True})
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8025, 'public_url': 'http://sms-gateway.svc.internal:8025/send', 'allowed_origins': ['https://us.example.net']}) | development: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8025, 'public_url': 'http://sms-gateway.svc.internal:8025/send', 'allowed_origins': ['https://us.example.net']}) | staging: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8025, 'public_url': 'http://sms-gateway.svc.internal:8025/send', 'allowed_origins': ['https://us.example.net']}) | production: $.http: missing (expected {'bind': '0.0.0.0', 'keep_alive': True, 'idle_timeout_ms': 75000, 'max_body_bytes': 1048576, 'request_timeout_ms': 30000, 'port': 8025, 'public_url': 'http://sms-gateway.svc.internal:8025/send', 'allowed_origins': ['https://us.example.net']})
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'status_page', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://status_page@localhost:5432/status-page', 'read_only': True}) | development: $.database: missing (expected {'host': 'localhost', 'user': 'status_page', 'port': 5432, 'connect_timeout_ms': 5000, 'url': 'postgres://status_page@localhost:5432/status-page', 'read_only': True}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'status_page', 'port': 5432, 'pool_size': 5, 'connect_timeout_ms': 5000, 'url': 'postgres://status_page@pg-staging.internal:5432/status-page', 'read_only': True}) | production: $.database: missing (expected {'host': 'pg-replica.internal', 'user': 'status_page', 'port': 5432, 'pool_size': 40, 'connect_timeout_ms': 5000, 'url': 'postgres://status_page@pg-replica.internal:5432/status-page', 'read_only': True})
+____________________ test_resolved_semantics[tenant-router] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 300000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 300000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'thumbnailer', 'port': 5432, 'pool_size': 10, 'connect_timeout_ms': 5000, 'url': 'postgres://thumbnailer@localhost:5432/thumbnailer'}) | development: $.database: missing (expected {'host': 'localhost', 'user': 'thumbnailer', 'port': 5432, 'connect_timeout_ms': 5000, 'url': 'postgres://thumbnailer@localhost:5432/thumbnailer'}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'thumbnailer', 'port': 5432, 'pool_size': 5, 'connect_timeout_ms': 5000, 'url': 'postgres://thumbnailer@pg-staging.internal:5432/thumbnailer'}) | production: $.database: missing (expected {'host': 'pg-main.internal', 'user': 'thumbnailer', 'port': 5432, 'pool_size': 40, 'connect_timeout_ms': 5000, 'url': 'postgres://thumbnailer@pg-main.internal:5432/thumbnailer'})
+_____________________ test_resolved_semantics[ticket-desk] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'async_ack': True}) | development: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'async_ack': True}) | staging: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'async_ack': True}) | production: $.features: missing (expected {'new_ui': False, 'strict_cors': True, 'legacy_auth': True, 'gzip': True, 'async_ack': True})
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.database: missing (expected {'host': 'localhost', 'user': 'token_minter', 'pool_size': 10, 'port': 5432, 'connect_timeout_ms': 5000, 'url': 'postgres://token_minter@localhost:5432/token-minter'}) | development: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'token_minter', 'pool_size': 5, 'port': 5432, 'connect_timeout_ms': 5000, 'url': 'postgres://token_minter@pg-staging.internal:5432/token-minter'}) | staging: $.database: missing (expected {'host': 'pg-staging.internal', 'user': 'token_minter', 'pool_size': 5, 'port': 5432, 'connect_timeout_ms': 5000, 'url': 'postgres://token_minter@pg-staging.internal:5432/token-minter'}) | production: $.database: missing (expected {'host': 'pg-main.internal', 'user': 'token_minter', 'pool_size': 40, 'port': 5432, 'connect_timeout_ms': 5000, 'url': 'postgres://token_minter@pg-main.internal:5432/token-minter'})
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | development: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | staging: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000}) | production: $.cache: missing (expected {'backend': 'memory', 'max_size_bytes': 64000000, 'ttl_ms': 90000})
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 1800000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+____________________ test_resolved_semantics[webhook-relay] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | development: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 33554432, 'ttl_ms': 1800000, 'servers': ['localhost:6379']}) | staging: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']}) | production: $.cache: missing (expected {'backend': 'redis', 'max_size_bytes': 268435456, 'ttl_ms': 1800000, 'servers': ['redis-a.internal:6379', 'redis-b.internal:6379']})
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[backup-agent] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[catalog-api] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[cron-hub] - Failed: base: $...
+FAILED test_migration.py::test_resolved_semantics[edge-cache] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[ingest-gateway] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[inventory-sync] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: base: ...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[rate-guard] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[report-builder] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[search-indexer] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[tenant-router] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[ticket-desk] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[webhook-relay] - Failed: ba...
+40 failed, 42 passed in 0.25s
+verdict: 42/82 checks passed, reward=0

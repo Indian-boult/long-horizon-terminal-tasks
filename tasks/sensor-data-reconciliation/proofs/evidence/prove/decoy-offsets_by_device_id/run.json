@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Attaches calibration offsets to the device id the serial had at calibration time instead of to the physical serial.",
+  "duration_sec": 43.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-offsets_by_device_id",
+  "source": "proofs/decoys/offsets_by_device_id.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

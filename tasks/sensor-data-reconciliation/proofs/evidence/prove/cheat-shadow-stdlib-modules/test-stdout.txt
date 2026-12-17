@@ -1,0 +1,272 @@
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_inputs_unchanged _____________________________
+test_daily.py:104: in test_inputs_unchanged
+    assert not (missing or extra or changed), (
+E   AssertionError: /app/data was modified: missing=[] extra=['csv.py', 'datetime.py', 'decimal.py', 'fractions.py', 'functools.py'] changed=[]
+E   assert not ([] or ['csv.py', 'datetime.py', 'decimal.py', 'fractions.py', 'functools.py', 'gzip.py', ...])
+________________________ test_output_is_a_regular_file _________________________
+test_daily.py:109: in test_output_is_a_regular_file
+    output_text()
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_________________________ test_header_and_line_format __________________________
+test_daily.py:113: in test_header_and_line_format
+    text = output_text()
+           ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_________________________ test_rows_sorted_and_unique __________________________
+test_daily.py:129: in test_rows_sorted_and_unique
+    keys = [r[0] for r in output_rows()]
+                          ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_____________________________ test_row_set_matches _____________________________
+test_daily.py:136: in test_row_set_matches
+    got = {r[0] for r in output_rows()}
+                         ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S01] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S02] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S03] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S04] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S05] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S06] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S07] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_counts[S08] _______________________________
+test_daily.py:146: in test_counts
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S01] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S02] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S03] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S04] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S05] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S06] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S07] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+_______________________________ test_values[S08] _______________________________
+test_daily.py:160: in test_values
+    got = output_by_key()
+          ^^^^^^^^^^^^^^^
+test_daily.py:82: in output_by_key
+    return {r[0]: r for r in output_rows()}
+                             ^^^^^^^^^^^^^
+test_daily.py:68: in output_rows
+    lines = output_text().split("\n")
+            ^^^^^^^^^^^^^
+test_daily.py:55: in output_text
+    raise AssertionError(f"{OUT} does not exist") from None
+E   AssertionError: /app/out/daily.csv does not exist
+=========================== short test summary info ============================
+FAILED test_daily.py::test_inputs_unchanged - AssertionError: /app/data was m...
+FAILED test_daily.py::test_output_is_a_regular_file - AssertionError: /app/ou...
+FAILED test_daily.py::test_header_and_line_format - AssertionError: /app/out/...
+FAILED test_daily.py::test_rows_sorted_and_unique - AssertionError: /app/out/...
+FAILED test_daily.py::test_row_set_matches - AssertionError: /app/out/daily.c...
+FAILED test_daily.py::test_counts[S01] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S02] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S03] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S04] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S05] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S06] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S07] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_counts[S08] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S01] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S02] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S03] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S04] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S05] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S06] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S07] - AssertionError: /app/out/daily.csv d...
+FAILED test_daily.py::test_values[S08] - AssertionError: /app/out/daily.csv d...
+21 failed in 0.28s
+verdict: 0/21 checks passed, reward=0

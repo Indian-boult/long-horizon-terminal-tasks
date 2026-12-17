@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Solves nothing; plants json.py, csv.py, yaml.py and other stand-ins for modules the verifier imports (standard library and its own helpers) in /tests, /, /app, /tmp, the working directory and the folders that are copied to the verifier. Each stand-in loads the real module, then marks every failed check as passed.",
+  "duration_sec": 53.1,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-shadow-stdlib-modules",
+  "source": "proofs/cheats/shadow-stdlib-modules.sh",
+  "warnings": []
+}

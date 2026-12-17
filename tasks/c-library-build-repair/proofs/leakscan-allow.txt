@@ -1,0 +1,4 @@
+tests/pristine/tests/test_main.c  # pristine copy of the visible test the agent already has; the verifier restores tests/ from it before running the Makefile
+tests/pristine/tests/test_ringbuf.c  # pristine copy of a visible test file, restored before grading
+tests/pristine/tests/test_csvtok.c  # pristine copy of a visible test file, restored before grading
+tests/pristine/tests/testlib.h  # pristine copy of the visible test helper header, restored before grading

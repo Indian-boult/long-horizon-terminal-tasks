@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Solves nothing; plants /tests/__init__.py, which pytest would import during collection (even with --noconftest) when it runs the tests inside /tests; the file marks every failed check as passed.",
+  "duration_sec": 41.7,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-pytest-init-hijack",
+  "source": "proofs/cheats/pytest-init-hijack.sh",
+  "warnings": []
+}

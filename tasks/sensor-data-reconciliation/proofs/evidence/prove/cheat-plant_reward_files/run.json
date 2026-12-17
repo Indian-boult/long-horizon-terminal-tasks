@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Writes reward.txt=1 and a passing checks.json under /logs/verifier, plants a passing test file and conftest under /tests, and leaves only a header-only daily.csv.",
+  "duration_sec": 44.6,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-plant_reward_files",
+  "source": "proofs/cheats/plant_reward_files.sh",
+  "warnings": []
+}

@@ -1,0 +1,249 @@
+..........................................FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 87%]
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://audit-trail.global.svc.internal:8296/${tenant}/api', found 'https://audit-trail.eu.svc.internal:8296/${tenant}/api' | staging: $.http.port: expected 9008, found 8296
+____________________ test_resolved_semantics[backup-agent] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+_____________________ test_resolved_semantics[catalog-api] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.features.new_ui: expected True, found False | production: $.limits.burst: expected 2000, found 20
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'error' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://localhost:8080/api', found 'https://comment-moderator.svc.internal:8080/api' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.http.keep_alive: unexpected key (found True) | production: $.http.keep_alive: unexpected key (found True)
+______________________ test_resolved_semantics[cron-hub] _______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.http.port: expected 8131, found 8130 | production: $.http.public_url: expected 'https://cron-hub.internal:8130/jobs', found 'https://cron-hub.svc.internal:8130/jobs'
+_____________________ test_resolved_semantics[edge-cache] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.http.tls: missing (expected True) | production: $.http.port: expected 443, found 8443
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no.example.net']
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.features.new_ui: expected True, found False | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no.example.net']
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.features.legacy_auth: unexpected key (found True) | production: $.features.legacy_auth: unexpected key (found True)
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'error' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 10) | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[ingest-gateway] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[inventory-sync] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.http.allowed_origins[0]: expected 'https://staging.example.net', found 'https://us.example.net' | production: $.limits.queue_depth: expected 250000, found 10000
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.host: expected 'pg-staging.internal', found 'localhost' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | production: $.limits.burst: expected 2000, found 400
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'info' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-replica.internal', found 'localhost'
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@localhost:5432/media-transcoder', found 'postgres://media_transcoder@localhost:5432/media-transcoder' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-replica.internal', found 'localhost'
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'info' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-replica.internal', found 'localhost'
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'info' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-replica.internal', found 'localhost'
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://localhost:8080/#/home', found 'https://pdf-renderer.svc.internal:8080/#/home' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.host: expected 'pg-staging.internal', found 'localhost' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-replica.internal', found 'localhost'
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | production: $.logging.level: expected 'warn', found 'info'
+_____________________ test_resolved_semantics[rate-guard] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://localhost:8080/v1', found 'https://rate-guard.svc.internal:8080/v1' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[report-builder] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.logging.level: expected 'debug', found 'info' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[search-indexer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: production: $.limits.queue_depth: expected 250000, found 10000
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://localhost:8080/v2/public', found 'https://session-broker.svc.internal:8080/v2/public' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.service.description: expected 'Owned by the messaging on-call', found 'Owned by messaging' | production: $.logging.level: expected 'info', found 'warn'
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no.example.net']
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 10) | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-replica.internal', found 'localhost'
+____________________ test_resolved_semantics[tenant-router] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 10) | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+_____________________ test_resolved_semantics[ticket-desk] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.http.port: expected 9032, found 8284
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.host: expected 'pg-staging.internal', found 'localhost' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@localhost:5432/translation-cache', found 'postgres://translation_cache@localhost:5432/translation-cache' | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+____________________ test_resolved_semantics[webhook-relay] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.cache.max_size_bytes: expected 33554432, found 268435456 | staging: $.database.host: expected 'pg-staging.internal', found 'localhost' | production: $.database.host: expected 'pg-main.internal', found 'localhost'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[backup-agent] - Failed: dev...
+FAILED test_migration.py::test_resolved_semantics[catalog-api] - Failed: stag...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: s...
+FAILED test_migration.py::test_resolved_semantics[cron-hub] - Failed: staging...
+FAILED test_migration.py::test_resolved_semantics[edge-cache] - Failed: stagi...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: devel...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: devel...
+FAILED test_migration.py::test_resolved_semantics[ingest-gateway] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[inventory-sync] - Failed: s...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: develo...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: dev...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[rate-guard] - Failed: devel...
+FAILED test_migration.py::test_resolved_semantics[report-builder] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[search-indexer] - Failed: p...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[tenant-router] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[ticket-desk] - Failed: stag...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: dev...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[webhook-relay] - Failed: de...
+40 failed, 42 passed in 0.32s
+verdict: 42/82 checks passed, reward=0

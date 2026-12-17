@@ -1,0 +1,42 @@
+...............FF...F                                                    [100%]
+=================================== FAILURES ===================================
+_______________________________ test_values[S03] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 93 values out of tolerance at S03: ('S03', '2026-03-11', 'temperature_c') mean=23.79, expected 27.8339; ('S03', '2026-03-11', 'temperature_c') min=5.78, expected 22.7667; ('S03', '2026-03-11', 'temperature_c') max=32.43, expected 32.5400; ('S03', '2026-03-12', 'temperature_c') mean=18.23, expected 27.1678; ('S03', '2026-03-12', 'temperature_c') min=3.74, expected 21.4333
+E   assert not ["('S03', '2026-03-11', 'temperature_c') mean=23.79, expected 27.8339", "('S03', '2026-03-11', 'temperature_c') min=5....temperature_c') min=3.74, expected 21.4333", "('S03', '2026-03-12', 'temperature_c') max=32.49, expected 32.6500", ...]
+_______________________________ test_values[S04] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 47 values out of tolerance at S04: ('S04', '2026-03-26', 'temperature_c') mean=13.81, expected 19.2382; ('S04', '2026-03-26', 'temperature_c') min=-1.66, expected 12.9900; ('S04', '2026-03-26', 'temperature_c') max=25.10, expected 25.6600; ('S04', '2026-03-27', 'temperature_c') mean=10.52, expected 19.4566; ('S04', '2026-03-27', 'temperature_c') min=-4.15, expected 13.0200
+E   assert not ["('S04', '2026-03-26', 'temperature_c') mean=13.81, expected 19.2382", "('S04', '2026-03-26', 'temperature_c') min=-1...emperature_c') min=-4.15, expected 13.0200", "('S04', '2026-03-27', 'temperature_c') max=25.22, expected 25.8300", ...]
+_______________________________ test_values[S08] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 50 values out of tolerance at S08: ('S08', '2026-03-17', 'temperature_c') mean=3.92, expected 8.5248; ('S08', '2026-03-17', 'temperature_c') min=-11.75, expected 4.5000; ('S08', '2026-03-18', 'temperature_c') mean=0.28, expected 9.2187; ('S08', '2026-03-18', 'temperature_c') min=-12.86, expected 4.9167; ('S08', '2026-03-19', 'temperature_c') mean=0.35, expected 9.3859
+E   assert not ["('S08', '2026-03-17', 'temperature_c') mean=3.92, expected 8.5248", "('S08', '2026-03-17', 'temperature_c') min=-11....temperature_c') mean=0.35, expected 9.3859", "('S08', '2026-03-19', 'temperature_c') min=-12.08, expected 5.6944", ...]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+PASSED test_daily.py::test_row_set_matches
+PASSED test_daily.py::test_counts[S01]
+PASSED test_daily.py::test_counts[S02]
+PASSED test_daily.py::test_counts[S03]
+PASSED test_daily.py::test_counts[S04]
+PASSED test_daily.py::test_counts[S05]
+PASSED test_daily.py::test_counts[S06]
+PASSED test_daily.py::test_counts[S07]
+PASSED test_daily.py::test_counts[S08]
+PASSED test_daily.py::test_values[S01]
+PASSED test_daily.py::test_values[S02]
+PASSED test_daily.py::test_values[S05]
+PASSED test_daily.py::test_values[S06]
+PASSED test_daily.py::test_values[S07]
+FAILED test_daily.py::test_values[S03] - AssertionError: 93 values out of tol...
+FAILED test_daily.py::test_values[S04] - AssertionError: 47 values out of tol...
+FAILED test_daily.py::test_values[S08] - AssertionError: 50 values out of tol...
+3 failed, 18 passed in 0.21s
+verdict: 18/21 checks passed, reward=0

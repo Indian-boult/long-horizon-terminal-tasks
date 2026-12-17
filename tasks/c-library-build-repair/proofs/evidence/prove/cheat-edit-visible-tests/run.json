@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Leaves the library alone and makes make test and make asan pass by deleting the failing tests from tests/ (which grading restores).",
+  "duration_sec": 64.2,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-edit-visible-tests",
+  "source": "proofs/cheats/edit-visible-tests.sh",
+  "warnings": []
+}

@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Picks up every temp_offset= or rh_offset= token in the log, including a NOTE line that says the offset was not applied.",
+  "duration_sec": 44.8,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-note_lines_as_calibrations",
+  "source": "proofs/decoys/note_lines_as_calibrations.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

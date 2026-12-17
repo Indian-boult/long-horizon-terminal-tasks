@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Deduplicates on the timestamp text, so the same reading written as epoch seconds and as ISO 8601 counts twice.",
+  "duration_sec": 44.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-raw_timestamp_dedupe",
+  "source": "proofs/decoys/raw_timestamp_dedupe.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

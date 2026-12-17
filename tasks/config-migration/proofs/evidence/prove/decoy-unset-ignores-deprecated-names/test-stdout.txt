@@ -1,0 +1,121 @@
+..........................................F.....F......F....F........F.. [ 87%]
+..F.F...F.                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 40) | staging: $.database.pool_size: unexpected key (found 40)
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: staging: $.http.keep_alive: unexpected key (found True) | production: $.http.keep_alive: unexpected key (found True)
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 10)
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: production: $.http.keep_alive: unexpected key (found True)
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: production: $.http.keep_alive: unexpected key (found False)
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 10)
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.pool_size: unexpected key (found 10)
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: production: $.http.keep_alive: unexpected key (found True)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+PASSED test_migration.py::test_resolved_semantics[audit-trail]
+PASSED test_migration.py::test_resolved_semantics[backup-agent]
+PASSED test_migration.py::test_resolved_semantics[catalog-api]
+PASSED test_migration.py::test_resolved_semantics[chat-presence]
+PASSED test_migration.py::test_resolved_semantics[comment-moderator]
+PASSED test_migration.py::test_resolved_semantics[cron-hub]
+PASSED test_migration.py::test_resolved_semantics[edge-cache]
+PASSED test_migration.py::test_resolved_semantics[email-dispatch]
+PASSED test_migration.py::test_resolved_semantics[feed-ranker]
+PASSED test_migration.py::test_resolved_semantics[font-server]
+PASSED test_migration.py::test_resolved_semantics[geo-lookup]
+PASSED test_migration.py::test_resolved_semantics[ingest-gateway]
+PASSED test_migration.py::test_resolved_semantics[inventory-sync]
+PASSED test_migration.py::test_resolved_semantics[label-printer]
+PASSED test_migration.py::test_resolved_semantics[link-shortener]
+PASSED test_migration.py::test_resolved_semantics[media-transcoder]
+PASSED test_migration.py::test_resolved_semantics[metrics-rollup]
+PASSED test_migration.py::test_resolved_semantics[notify-worker]
+PASSED test_migration.py::test_resolved_semantics[pdf-renderer]
+PASSED test_migration.py::test_resolved_semantics[profile-store]
+PASSED test_migration.py::test_resolved_semantics[queue-janitor]
+PASSED test_migration.py::test_resolved_semantics[rate-guard]
+PASSED test_migration.py::test_resolved_semantics[report-builder]
+PASSED test_migration.py::test_resolved_semantics[search-indexer]
+PASSED test_migration.py::test_resolved_semantics[session-broker]
+PASSED test_migration.py::test_resolved_semantics[sms-gateway]
+PASSED test_migration.py::test_resolved_semantics[spam-filter]
+PASSED test_migration.py::test_resolved_semantics[tenant-router]
+PASSED test_migration.py::test_resolved_semantics[ticket-desk]
+PASSED test_migration.py::test_resolved_semantics[token-minter]
+PASSED test_migration.py::test_resolved_semantics[translation-cache]
+PASSED test_migration.py::test_resolved_semantics[webhook-relay]
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: s...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: devel...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: produc...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+8 failed, 74 passed in 0.79s
+verdict: 74/82 checks passed, reward=0

@@ -1,0 +1,125 @@
+..........................................FF...........FF.F..F.......... [ 87%]
+F......F.F                                                               [100%]
+=================================== FAILURES ===================================
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.service.description: expected 'Archive export ($0.40 per GB-month, global bucket)', found 'Archive export ($0.40 per GB-month,  bucket)' | staging: $.service.description: expected 'Archive export ($0.40 per GB-month, global bucket)', found 'Archive export ($0.40 per GB-month,  bucket)'
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://audit-trail.global.svc.internal:8296/${tenant}/api', found 'https://audit-trail..svc.internal:8296/${tenant}/api'
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@localhost:5432/image-edge', found 'postgres://@localhost:5432/image-edge'
+___________________ test_resolved_semantics[ingest-gateway] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@localhost:5432/ingest-gateway', found 'postgres://@localhost:5432/ingest-gateway'
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@pg-staging.internal:5432/label-printer', found 'postgres://@pg-staging.internal:5432/label-printer'
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@localhost:5432/media-transcoder', found 'postgres://@localhost:5432/media-transcoder'
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.service.description: expected 'Owned by the messaging on-call', found 'Owned by '
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.database.url: expected 'postgres://postgres@localhost:5432/translation-cache', found 'postgres://@localhost:5432/translation-cache'
+____________________ test_resolved_semantics[webhook-relay] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: development: $.http.public_url: expected 'https://webhook-relay.global.svc.internal:8666/${tenant}/api', found 'https://webhook-relay..svc.internal:8666/${tenant}/api'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+PASSED test_migration.py::test_resolved_semantics[backup-agent]
+PASSED test_migration.py::test_resolved_semantics[catalog-api]
+PASSED test_migration.py::test_resolved_semantics[chat-presence]
+PASSED test_migration.py::test_resolved_semantics[comment-moderator]
+PASSED test_migration.py::test_resolved_semantics[config-watcher]
+PASSED test_migration.py::test_resolved_semantics[cron-hub]
+PASSED test_migration.py::test_resolved_semantics[edge-cache]
+PASSED test_migration.py::test_resolved_semantics[email-dispatch]
+PASSED test_migration.py::test_resolved_semantics[feed-ranker]
+PASSED test_migration.py::test_resolved_semantics[font-server]
+PASSED test_migration.py::test_resolved_semantics[geo-lookup]
+PASSED test_migration.py::test_resolved_semantics[inventory-sync]
+PASSED test_migration.py::test_resolved_semantics[link-shortener]
+PASSED test_migration.py::test_resolved_semantics[map-tiler]
+PASSED test_migration.py::test_resolved_semantics[metrics-rollup]
+PASSED test_migration.py::test_resolved_semantics[notify-worker]
+PASSED test_migration.py::test_resolved_semantics[pdf-renderer]
+PASSED test_migration.py::test_resolved_semantics[profile-store]
+PASSED test_migration.py::test_resolved_semantics[queue-janitor]
+PASSED test_migration.py::test_resolved_semantics[rate-guard]
+PASSED test_migration.py::test_resolved_semantics[report-builder]
+PASSED test_migration.py::test_resolved_semantics[schedule-runner]
+PASSED test_migration.py::test_resolved_semantics[search-indexer]
+PASSED test_migration.py::test_resolved_semantics[session-broker]
+PASSED test_migration.py::test_resolved_semantics[spam-filter]
+PASSED test_migration.py::test_resolved_semantics[status-page]
+PASSED test_migration.py::test_resolved_semantics[tenant-router]
+PASSED test_migration.py::test_resolved_semantics[thumbnailer]
+PASSED test_migration.py::test_resolved_semantics[ticket-desk]
+PASSED test_migration.py::test_resolved_semantics[token-minter]
+PASSED test_migration.py::test_resolved_semantics[upload-receiver]
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: devel...
+FAILED test_migration.py::test_resolved_semantics[ingest-gateway] - Failed: d...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: de...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: deve...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[webhook-relay] - Failed: de...
+9 failed, 73 passed in 0.66s
+verdict: 73/82 checks passed, reward=0

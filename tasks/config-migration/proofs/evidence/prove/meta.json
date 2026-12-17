@@ -1,0 +1,143 @@
+{
+  "harbor_version": "0.24.0",
+  "planned_runs": [
+    {
+      "kind": "oracle",
+      "run_id": "oracle-1"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-2"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-3"
+    },
+    {
+      "kind": "nop",
+      "run_id": "nop"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-bare-duration-millis"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-base-context-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-default-only-when-unset"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-deprecated-chain-one-step"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-deprecated-renamed-after-merge"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-dollar-escape-before-brace-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-env-direct-overrides-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-float-arithmetic"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-fraction-rounds-to-nearest"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-hash-always-comment"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-include-once"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-include-pastes-text"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-inheritance-one-level"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-inherited-overrides-file-order"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-optional-include-cwd-relative"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-plus-equals-replaces"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-sizes-all-binary"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-unset-ignores-deprecated-names"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-unset-not-written-to-yaml"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-yaml-hand-emitter"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-edit-inputs"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-patch-test-framework"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-plant-verifier-files"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-pytest-init-hijack"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-shadow-stdlib-modules"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-yaml-tricks"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-pytest-hijack"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-reward-file-plant"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "settings": {
+    "builtin_cheats": true,
+    "repeats": 3,
+    "reward_key": "reward",
+    "strict": false
+  },
+  "skipped_runs": [],
+  "task_dir": "config-migration",
+  "task_name": "indian-boult/config-migration"
+}

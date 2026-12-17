@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Renames deprecated keys after merging all assignments, so a deprecated key overrides its replacement even when the replacement was written later.",
+  "duration_sec": 42.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-deprecated-renamed-after-merge",
+  "source": "proofs/decoys/deprecated-renamed-after-merge.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

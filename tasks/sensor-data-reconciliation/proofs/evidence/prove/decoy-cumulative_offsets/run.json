@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Adds each calibration offset to the previous one instead of replacing it.",
+  "duration_sec": 41.0,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-cumulative_offsets",
+  "source": "proofs/decoys/cumulative_offsets.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

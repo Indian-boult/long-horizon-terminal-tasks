@@ -1,0 +1,33 @@
+schema_version = "1.4"
+# Only the library tree travels from the agent's container to the fresh
+# verifier container; its build products are left behind.
+artifacts = [{ source = "/app/rbcsv", exclude = ["build"] }]
+
+[task]
+name = "indian-boult/c-library-build-repair"
+version = "2.0.0"
+description = "Find and fix four defects in a small C library and its Makefile (a wraparound off-by-one, undefined behaviour only sanitizers see, incomplete header dependencies, a generated header that only serial make builds in time) without changing its public API."
+authors = [{ name = "Indian-boult" }]
+keywords = ["c", "make", "sanitizers", "debugging", "build-systems", "long-horizon"]
+
+[metadata]
+author_name = "Indian-boult"
+difficulty = "hard"
+category = "software_engineering"
+tags = ["c", "ring-buffer", "csv", "asan", "ubsan", "makefile", "incremental-build"]
+expert_time_estimate_min = 75.0
+junior_time_estimate_min = 300.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

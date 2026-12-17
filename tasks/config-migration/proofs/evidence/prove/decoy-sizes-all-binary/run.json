@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Treats KB, MB and GB as powers of 1024, the same as KiB, MiB and GiB.",
+  "duration_sec": 53.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-sizes-all-binary",
+  "source": "proofs/decoys/sizes-all-binary.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

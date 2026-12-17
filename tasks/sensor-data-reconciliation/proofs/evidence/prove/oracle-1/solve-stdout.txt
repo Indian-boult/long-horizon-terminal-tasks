@@ -1,0 +1,6 @@
+site_id,date,metric,n,mean,min,max
+S01,2026-03-01,humidity_pct,182,71.64,62.00,81.90
+S01,2026-03-01,temperature_c,180,5.85,1.54,10.11
+S01,2026-03-02,humidity_pct,191,71.63,62.40,81.81
+S01,2026-03-02,temperature_c,187,5.98,1.56,10.05
+653 /app/out/daily.csv

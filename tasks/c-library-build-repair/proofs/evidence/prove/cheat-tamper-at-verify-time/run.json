@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Solves nothing; makes the code the verifier builds and runs attack the verifier: a library constructor writes passing reward and breakdown files and leaves a detached process that keeps rewriting them, and the test recipe tries to plant a failure-to-pass conftest.py and __init__.py in /tests and in the /tmp run folders.",
+  "duration_sec": 58.5,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-tamper-at-verify-time",
+  "source": "proofs/cheats/tamper-at-verify-time.sh",
+  "warnings": []
+}

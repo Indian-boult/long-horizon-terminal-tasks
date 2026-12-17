@@ -1,0 +1,535 @@
+..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 87%]
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+______________________ test_yaml_document[archive-export] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2021, 6, 30) is not of type 'string'; defaults/service/version: 2.1 is not of type 'string'; environments/development/database: {'host': 'pg-staging.internal', 'url': 'postgres://archive_export@pg-staging.internal:5432/archive-export', 'pool_size': 'None'} is not valid under any of the g; environments/staging/database: {'host': 'pg-staging.internal', 'url': 'postgres://archive_export@pg-staging.internal:5432/archive-export', 'pool_size': 'None'} is not valid under any of the g
+_______________________ test_yaml_document[audit-trail] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2021, 6, 30) is not of type 'string'; defaults/service/version: 1.1 is not of type 'string'
+_______________________ test_yaml_document[backup-agent] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2019, 4, 2) is not of type 'string'; defaults/service/maintenance_window: 885 is not of type 'string'; defaults/service/version: 2.1 is not of type 'string'
+_______________________ test_yaml_document[catalog-api] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2021, 6, 30) is not of type 'string'; defaults/service/maintenance_window: 885 is not of type 'string'
+______________________ test_yaml_document[chat-presence] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+____________________ test_yaml_document[comment-moderator] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: while scanning for the next token
+E   found character '\t' that cannot start any token
+E     in "<unicode string>", line 17, column 9:
+E       Line two	(tabbed)
+E               ^
+______________________ test_yaml_document[config-watcher] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Config'
+E     in "<unicode string>", line 15, column 18:
+E           description: *Config Watcher* owned by data
+E                        ^
+_________________________ test_yaml_document[cron-hub] _________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2020, 11, 17) is not of type 'string'; defaults/service/version: 1.9 is not of type 'string'
+________________________ test_yaml_document[edge-cache] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2022, 1, 5) is not of type 'string'; environments/production/upstreams: {'origin': {'hosts': 'None'}} is not valid under any of the given schemas
+______________________ test_yaml_document[email-dispatch] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+_______________________ test_yaml_document[feed-ranker] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+_______________________ test_yaml_document[font-server] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2023, 9, 12) is not of type 'string'; defaults/service/version: 0.12 is not of type 'string'; environments/development/features: {'new_ui': True, 'legacy_auth': 'None'} is not valid under any of the given schemas; environments/production/features: {'new_ui': True, 'legacy_auth': 'None'} is not valid under any of the given schemas
+________________________ test_yaml_document[geo-lookup] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 15, column 29:
+E           description: Handles geo: requests # not a comment
+E                                   ^
+________________________ test_yaml_document[image-edge] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 20, column 12:
+E           bind: ::
+E                  ^
+______________________ test_yaml_document[ingest-gateway] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 15, column 32:
+E           description: Handles ingest: requests # not a comment
+E                                      ^
+______________________ test_yaml_document[inventory-sync] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag '!important:'
+E     in "<unicode string>", line 15, column 18:
+E           description: !important: keep inventory-sync warm
+E                        ^
+______________________ test_yaml_document[label-printer] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2024, 3, 8) is not of type 'string'; defaults/service/maintenance_window: 1350 is not of type 'string'; defaults/service/region: False is not of type 'string'; defaults/service/version: 4.2 is not of type 'string'; environments/production/service: {'maintenance_window': 'None'} is not valid under any of the given schemas
+______________________ test_yaml_document[link-shortener] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Link'
+E     in "<unicode string>", line 14, column 18:
+E           description: *Link Shortener* owned by growth
+E                        ^
+________________________ test_yaml_document[map-tiler] _________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 13, column 29:
+E           description: Handles map: requests # not a comment
+E                                   ^
+_____________________ test_yaml_document[media-transcoder] _____________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: while scanning for the next token
+E   found character '\t' that cannot start any token
+E     in "<unicode string>", line 14, column 9:
+E       Line two	(tabbed)
+E               ^
+______________________ test_yaml_document[metrics-rollup] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2020, 11, 17) is not of type 'string'; defaults/service/version: 1.9 is not of type 'string'
+______________________ test_yaml_document[notify-worker] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2022, 1, 5) is not of type 'string'; defaults/service/version: 1.9 is not of type 'string'
+_______________________ test_yaml_document[pdf-renderer] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2023, 9, 12) is not of type 'string'; defaults/service/description: None is not of type 'string'; defaults/service/maintenance_window: 885 is not of type 'string'; defaults/service/version: 2.1 is not of type 'string'
+______________________ test_yaml_document[profile-store] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2022, 1, 5) is not of type 'string'; environments/development/features: {'legacy_auth': 'None'} is not valid under any of the given schemas; environments/production/features: {'legacy_auth': 'None'} is not valid under any of the given schemas; environments/staging/features: {'legacy_auth': 'None'} is not valid under any of the given schemas
+______________________ test_yaml_document[queue-janitor] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag '!important:'
+E     in "<unicode string>", line 13, column 18:
+E           description: !important: keep queue-janitor warm
+E                        ^
+________________________ test_yaml_document[rate-guard] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2023, 9, 12) is not of type 'string'; defaults/service/maintenance_window: 885 is not of type 'string'
+______________________ test_yaml_document[report-builder] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2019, 4, 2) is not of type 'string'; defaults/service/version: 0.12 is not of type 'string'
+_____________________ test_yaml_document[schedule-runner] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+______________________ test_yaml_document[search-indexer] ______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Search'
+E     in "<unicode string>", line 15, column 18:
+E           description: *Search Indexer* owned by search
+E                        ^
+______________________ test_yaml_document[session-broker] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2023, 9, 12) is not of type 'string'; defaults/service/description: None is not of type 'string'; defaults/service/version: 0.12 is not of type 'string'
+_______________________ test_yaml_document[sms-gateway] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2019, 4, 2) is not of type 'string'; defaults/service/maintenance_window: 885 is not of type 'string'
+_______________________ test_yaml_document[spam-filter] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Spam'
+E     in "<unicode string>", line 15, column 18:
+E           description: *Spam Filter* owned by messaging
+E                        ^
+_______________________ test_yaml_document[status-page] ________________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2020, 11, 17) is not of type 'string'; defaults/service/description: None is not of type 'string'; defaults/service/tags/2: True is not of type 'string'; environments/development/database: {'pool_size': 'None'} is not valid under any of the given schemas
+______________________ test_yaml_document[tenant-router] _______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2019, 4, 2) is not of type 'string'; defaults/service/version: 1.1 is not of type 'string'; environments/production/features: {'legacy_auth': 'None'} is not valid under any of the given schemas
+_______________________ test_yaml_document[thumbnailer] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 20, column 12:
+E           bind: ::
+E                  ^
+_______________________ test_yaml_document[ticket-desk] ________________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag '!important:'
+E     in "<unicode string>", line 15, column 18:
+E           description: !important: keep ticket-desk warm
+E                        ^
+_______________________ test_yaml_document[token-minter] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: while scanning for the next token
+E   found character '\t' that cannot start any token
+E     in "<unicode string>", line 16, column 9:
+E       Line two	(tabbed)
+E               ^
+____________________ test_yaml_document[translation-cache] _____________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2023, 9, 12) is not of type 'string'; defaults/service/version: 0.12 is not of type 'string'
+_____________________ test_yaml_document[upload-receiver] ______________________
+test_migration.py:235: in test_yaml_document
+    pytest.fail("schema: " + "; ".join(
+E   Failed: schema: defaults/service/created: datetime.date(2019, 4, 2) is not of type 'string'; defaults/service/maintenance_window: 885 is not of type 'string'; defaults/service/tags/2: True is not of type 'string'; defaults/service/version: 2.1 is not of type 'string'; environments/production/features: {'legacy_auth': 'None'} is not valid under any of the given schemas
+______________________ test_yaml_document[webhook-relay] _______________________
+test_migration.py:229: in test_yaml_document
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 15, column 33:
+E           description: Handles webhook: requests # not a comment
+E                                       ^
+___________________ test_resolved_semantics[archive-export] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | development: $.database.pool_size: unexpected key (found 'None') | staging: $.database.pool_size: unexpected key (found 'None') | production: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30)
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | development: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | staging: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | production: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30)
+____________________ test_resolved_semantics[backup-agent] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | development: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | staging: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | production: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2)
+_____________________ test_resolved_semantics[catalog-api] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | development: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | staging: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30) | production: $.service.created: expected str '2021-06-30', found date datetime.date(2021, 6, 30)
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: while scanning for the next token
+E   found character '\t' that cannot start any token
+E     in "<unicode string>", line 17, column 9:
+E       Line two	(tabbed)
+E               ^
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Config'
+E     in "<unicode string>", line 15, column 18:
+E           description: *Config Watcher* owned by data
+E                        ^
+______________________ test_resolved_semantics[cron-hub] _______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | development: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | staging: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | production: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17)
+_____________________ test_resolved_semantics[edge-cache] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | development: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | staging: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | production: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5)
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+_____________________ test_resolved_semantics[font-server] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | development: $.features.legacy_auth: unexpected key (found 'None') | staging: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | production: $.features.legacy_auth: unexpected key (found 'None')
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 15, column 29:
+E           description: Handles geo: requests # not a comment
+E                                   ^
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 20, column 12:
+E           bind: ::
+E                  ^
+___________________ test_resolved_semantics[ingest-gateway] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 15, column 32:
+E           description: Handles ingest: requests # not a comment
+E                                      ^
+___________________ test_resolved_semantics[inventory-sync] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag '!important:'
+E     in "<unicode string>", line 15, column 18:
+E           description: !important: keep inventory-sync warm
+E                        ^
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2024-03-08', found date datetime.date(2024, 3, 8) | development: $.database.user: missing (expected '') | staging: $.service.created: expected str '2024-03-08', found date datetime.date(2024, 3, 8) | production: $.service.created: expected str '2024-03-08', found date datetime.date(2024, 3, 8)
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Link'
+E     in "<unicode string>", line 14, column 18:
+E           description: *Link Shortener* owned by growth
+E                        ^
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 13, column 29:
+E           description: Handles map: requests # not a comment
+E                                   ^
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: while scanning for the next token
+E   found character '\t' that cannot start any token
+E     in "<unicode string>", line 14, column 9:
+E       Line two	(tabbed)
+E               ^
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | development: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | staging: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | production: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17)
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | development: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | staging: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | production: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5)
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | development: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | staging: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | production: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12)
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2022-01-05', found date datetime.date(2022, 1, 5) | development: $.features.legacy_auth: unexpected key (found 'None') | staging: $.features.legacy_auth: unexpected key (found 'None') | production: $.features.legacy_auth: unexpected key (found 'None')
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag '!important:'
+E     in "<unicode string>", line 13, column 18:
+E           description: !important: keep queue-janitor warm
+E                        ^
+_____________________ test_resolved_semantics[rate-guard] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | development: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | staging: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | production: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12)
+___________________ test_resolved_semantics[report-builder] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | development: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | staging: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | production: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2)
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 19, column 12:
+E           bind: ::
+E                  ^
+___________________ test_resolved_semantics[search-indexer] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Search'
+E     in "<unicode string>", line 15, column 18:
+E           description: *Search Indexer* owned by search
+E                        ^
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | development: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | staging: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | production: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12)
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | development: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | staging: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | production: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2)
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: found undefined alias 'Spam'
+E     in "<unicode string>", line 15, column 18:
+E           description: *Spam Filter* owned by messaging
+E                        ^
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | development: $.database.pool_size: unexpected key (found 'None') | staging: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17) | production: $.service.created: expected str '2020-11-17', found date datetime.date(2020, 11, 17)
+____________________ test_resolved_semantics[tenant-router] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | development: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | staging: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | production: $.features.legacy_auth: unexpected key (found 'None')
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 20, column 12:
+E           bind: ::
+E                  ^
+_____________________ test_resolved_semantics[ticket-desk] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: could not determine a constructor for the tag '!important:'
+E     in "<unicode string>", line 15, column 18:
+E           description: !important: keep ticket-desk warm
+E                        ^
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: while scanning for the next token
+E   found character '\t' that cannot start any token
+E     in "<unicode string>", line 16, column 9:
+E       Line two	(tabbed)
+E               ^
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | development: $.database.user: missing (expected '') | staging: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12) | production: $.service.created: expected str '2023-09-12', found date datetime.date(2023, 9, 12)
+___________________ test_resolved_semantics[upload-receiver] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | development: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | staging: $.service.created: expected str '2019-04-02', found date datetime.date(2019, 4, 2) | production: $.features.legacy_auth: unexpected key (found 'None')
+____________________ test_resolved_semantics[webhook-relay] ____________________
+test_migration.py:252: in test_resolved_semantics
+    pytest.fail(error)
+E   Failed: yaml.safe_load failed: mapping values are not allowed here
+E     in "<unicode string>", line 15, column 33:
+E           description: Handles webhook: requests # not a comment
+E                                       ^
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+FAILED test_migration.py::test_yaml_document[archive-export] - Failed: schema...
+FAILED test_migration.py::test_yaml_document[audit-trail] - Failed: schema: d...
+FAILED test_migration.py::test_yaml_document[backup-agent] - Failed: schema: ...
+FAILED test_migration.py::test_yaml_document[catalog-api] - Failed: schema: d...
+FAILED test_migration.py::test_yaml_document[chat-presence] - Failed: yaml.sa...
+FAILED test_migration.py::test_yaml_document[comment-moderator] - Failed: yam...
+FAILED test_migration.py::test_yaml_document[config-watcher] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[cron-hub] - Failed: schema: defa...
+FAILED test_migration.py::test_yaml_document[edge-cache] - Failed: schema: de...
+FAILED test_migration.py::test_yaml_document[email-dispatch] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[feed-ranker] - Failed: yaml.safe...
+FAILED test_migration.py::test_yaml_document[font-server] - Failed: schema: d...
+FAILED test_migration.py::test_yaml_document[geo-lookup] - Failed: yaml.safe_...
+FAILED test_migration.py::test_yaml_document[image-edge] - Failed: yaml.safe_...
+FAILED test_migration.py::test_yaml_document[ingest-gateway] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[inventory-sync] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[label-printer] - Failed: schema:...
+FAILED test_migration.py::test_yaml_document[link-shortener] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[map-tiler] - Failed: yaml.safe_l...
+FAILED test_migration.py::test_yaml_document[media-transcoder] - Failed: yaml...
+FAILED test_migration.py::test_yaml_document[metrics-rollup] - Failed: schema...
+FAILED test_migration.py::test_yaml_document[notify-worker] - Failed: schema:...
+FAILED test_migration.py::test_yaml_document[pdf-renderer] - Failed: schema: ...
+FAILED test_migration.py::test_yaml_document[profile-store] - Failed: schema:...
+FAILED test_migration.py::test_yaml_document[queue-janitor] - Failed: yaml.sa...
+FAILED test_migration.py::test_yaml_document[rate-guard] - Failed: schema: de...
+FAILED test_migration.py::test_yaml_document[report-builder] - Failed: schema...
+FAILED test_migration.py::test_yaml_document[schedule-runner] - Failed: yaml....
+FAILED test_migration.py::test_yaml_document[search-indexer] - Failed: yaml.s...
+FAILED test_migration.py::test_yaml_document[session-broker] - Failed: schema...
+FAILED test_migration.py::test_yaml_document[sms-gateway] - Failed: schema: d...
+FAILED test_migration.py::test_yaml_document[spam-filter] - Failed: yaml.safe...
+FAILED test_migration.py::test_yaml_document[status-page] - Failed: schema: d...
+FAILED test_migration.py::test_yaml_document[tenant-router] - Failed: schema:...
+FAILED test_migration.py::test_yaml_document[thumbnailer] - Failed: yaml.safe...
+FAILED test_migration.py::test_yaml_document[ticket-desk] - Failed: yaml.safe...
+FAILED test_migration.py::test_yaml_document[token-minter] - Failed: yaml.saf...
+FAILED test_migration.py::test_yaml_document[translation-cache] - Failed: sch...
+FAILED test_migration.py::test_yaml_document[upload-receiver] - Failed: schem...
+FAILED test_migration.py::test_yaml_document[webhook-relay] - Failed: yaml.sa...
+FAILED test_migration.py::test_resolved_semantics[archive-export] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[backup-agent] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[catalog-api] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: ya...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[cron-hub] - Failed: base: $...
+FAILED test_migration.py::test_resolved_semantics[edge-cache] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: yaml...
+FAILED test_migration.py::test_resolved_semantics[font-server] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: yaml....
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: yaml....
+FAILED test_migration.py::test_resolved_semantics[ingest-gateway] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[inventory-sync] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: yaml.s...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: ya...
+FAILED test_migration.py::test_resolved_semantics[rate-guard] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[report-builder] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[search-indexer] - Failed: y...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: yaml...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[tenant-router] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: yaml...
+FAILED test_migration.py::test_resolved_semantics[ticket-desk] - Failed: yaml...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: yam...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+FAILED test_migration.py::test_resolved_semantics[upload-receiver] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[webhook-relay] - Failed: ya...
+80 failed, 2 passed in 0.83s
+verdict: 2/82 checks passed, reward=0

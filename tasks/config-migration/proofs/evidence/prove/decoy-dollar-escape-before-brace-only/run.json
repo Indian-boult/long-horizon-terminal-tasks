@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Treats only $${ as an escape and leaves other $$ unchanged, so $$5 stays $$5 instead of $5.",
+  "duration_sec": 62.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-dollar-escape-before-brace-only",
+  "source": "proofs/decoys/dollar-escape-before-brace-only.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

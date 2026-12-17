@@ -1,0 +1,112 @@
+....FFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+_____________________________ test_row_set_matches _____________________________
+test_daily.py:139: in test_row_set_matches
+    assert not missing and not extra, (
+E   AssertionError: 14 expected rows missing (first: [('S01', '2026-04-10', 'humidity_pct'), ('S01', '2026-04-10', 'temperature_c'), ('S02', '2026-02-28', 'humidity_pct'), ('S02', '2026-02-28', 'temperature_c')]), 2 unexpected rows (first: [('S06', '2026-03-25', 'humidity_pct'), ('S06', '2026-03-25', 'temperature_c')])
+E   assert (not [('S01', '2026-04-10', 'humidity_pct'), ('S01', '2026-04-10', 'temperature_c'), ('S02', '2026-02-28', 'humidity_pct'),...2', '2026-02-28', 'temperature_c'), ('S03', '2026-04-10', 'humidity_pct'), ('S03', '2026-04-10', 'temperature_c'), ...])
+_______________________________ test_counts[S01] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 80 rows with wrong n at S01: ('S01', '2026-03-01', 'humidity_pct'): n=192, expected 182; ('S01', '2026-03-01', 'temperature_c'): n=192, expected 180; ('S01', '2026-03-02', 'humidity_pct'): n=192, expected 191; ('S01', '2026-03-02', 'temperature_c'): n=192, expected 187; ('S01', '2026-03-03', 'humidity_pct'): n=192, expected 189
+E   assert not ["('S01', '2026-03-01', 'humidity_pct'): n=192, expected 182", "('S01', '2026-03-01', 'temperature_c'): n=192, expecte...2026-03-03', 'humidity_pct'): n=192, expected 189", "('S01', '2026-03-03', 'temperature_c'): n=192, expected 190", ...]
+_______________________________ test_counts[S02] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 78 rows with wrong n at S02: ('S02', '2026-02-28', 'humidity_pct'): row missing; ('S02', '2026-02-28', 'temperature_c'): row missing; ('S02', '2026-03-01', 'humidity_pct'): n=192, expected 191; ('S02', '2026-03-01', 'temperature_c'): n=192, expected 190; ('S02', '2026-03-02', 'humidity_pct'): n=192, expected 152
+E   assert not ["('S02', '2026-02-28', 'humidity_pct'): row missing", "('S02', '2026-02-28', 'temperature_c'): row missing", "('S02',...2026-03-02', 'humidity_pct'): n=192, expected 152", "('S02', '2026-03-02', 'temperature_c'): n=192, expected 153", ...]
+_______________________________ test_counts[S03] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 78 rows with wrong n at S03: ('S03', '2026-03-01', 'humidity_pct'): n=192, expected 148; ('S03', '2026-03-01', 'temperature_c'): n=192, expected 146; ('S03', '2026-03-02', 'humidity_pct'): n=192, expected 161; ('S03', '2026-03-02', 'temperature_c'): n=192, expected 163; ('S03', '2026-03-03', 'humidity_pct'): n=192, expected 169
+E   assert not ["('S03', '2026-03-01', 'humidity_pct'): n=192, expected 148", "('S03', '2026-03-01', 'temperature_c'): n=192, expecte...2026-03-03', 'humidity_pct'): n=192, expected 169", "('S03', '2026-03-03', 'temperature_c'): n=192, expected 169", ...]
+_______________________________ test_counts[S04] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 77 rows with wrong n at S04: ('S04', '2026-03-01', 'humidity_pct'): n=192, expected 107; ('S04', '2026-03-01', 'temperature_c'): n=192, expected 107; ('S04', '2026-03-02', 'humidity_pct'): n=192, expected 191; ('S04', '2026-03-02', 'temperature_c'): n=192, expected 189; ('S04', '2026-03-03', 'humidity_pct'): n=192, expected 188
+E   assert not ["('S04', '2026-03-01', 'humidity_pct'): n=192, expected 107", "('S04', '2026-03-01', 'temperature_c'): n=192, expecte...2026-03-03', 'humidity_pct'): n=192, expected 188", "('S04', '2026-03-03', 'temperature_c'): n=192, expected 190", ...]
+_______________________________ test_counts[S05] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 79 rows with wrong n at S05: ('S05', '2026-03-01', 'humidity_pct'): n=192, expected 185; ('S05', '2026-03-01', 'temperature_c'): n=192, expected 190; ('S05', '2026-03-02', 'humidity_pct'): n=192, expected 187; ('S05', '2026-03-02', 'temperature_c'): n=192, expected 191; ('S05', '2026-03-03', 'humidity_pct'): n=192, expected 188
+E   assert not ["('S05', '2026-03-01', 'humidity_pct'): n=192, expected 185", "('S05', '2026-03-01', 'temperature_c'): n=192, expecte...2026-03-03', 'humidity_pct'): n=192, expected 188", "('S05', '2026-03-03', 'temperature_c'): n=192, expected 187", ...]
+_______________________________ test_counts[S06] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 80 rows with wrong n at S06: ('S06', '2026-02-28', 'humidity_pct'): row missing; ('S06', '2026-02-28', 'temperature_c'): row missing; ('S06', '2026-03-01', 'humidity_pct'): n=192, expected 95; ('S06', '2026-03-01', 'temperature_c'): n=192, expected 95; ('S06', '2026-03-02', 'humidity_pct'): n=192, expected 96
+E   assert not ["('S06', '2026-02-28', 'humidity_pct'): row missing", "('S06', '2026-02-28', 'temperature_c'): row missing", "('S06',... '2026-03-02', 'humidity_pct'): n=192, expected 96", "('S06', '2026-03-02', 'temperature_c'): n=192, expected 95", ...]
+_______________________________ test_counts[S07] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 79 rows with wrong n at S07: ('S07', '2026-03-01', 'humidity_pct'): n=192, expected 87; ('S07', '2026-03-01', 'temperature_c'): n=192, expected 87; ('S07', '2026-03-02', 'humidity_pct'): n=192, expected 187; ('S07', '2026-03-02', 'temperature_c'): n=192, expected 190; ('S07', '2026-03-03', 'humidity_pct'): n=192, expected 189
+E   assert not ["('S07', '2026-03-01', 'humidity_pct'): n=192, expected 87", "('S07', '2026-03-01', 'temperature_c'): n=192, expected...2026-03-03', 'humidity_pct'): n=192, expected 189", "('S07', '2026-03-03', 'temperature_c'): n=192, expected 190", ...]
+_______________________________ test_counts[S08] _______________________________
+test_daily.py:155: in test_counts
+    assert not bad, f"{len(bad)} rows with wrong n at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 77 rows with wrong n at S08: ('S08', '2026-03-01', 'humidity_pct'): n=192, expected 190; ('S08', '2026-03-01', 'temperature_c'): n=192, expected 188; ('S08', '2026-03-02', 'humidity_pct'): n=192, expected 189; ('S08', '2026-03-02', 'temperature_c'): n=192, expected 190; ('S08', '2026-03-03', 'humidity_pct'): n=192, expected 191
+E   assert not ["('S08', '2026-03-01', 'humidity_pct'): n=192, expected 190", "('S08', '2026-03-01', 'temperature_c'): n=192, expecte...2026-03-03', 'humidity_pct'): n=192, expected 191", "('S08', '2026-03-03', 'temperature_c'): n=192, expected 191", ...]
+_______________________________ test_values[S01] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 241 values out of tolerance at S01: ('S01', '2026-03-01', 'humidity_pct') mean=60.00, expected 71.6368; ('S01', '2026-03-01', 'humidity_pct') min=40.00, expected 62.0000; ('S01', '2026-03-01', 'humidity_pct') max=80.00, expected 81.9000; ('S01', '2026-03-01', 'temperature_c') mean=12.00, expected 5.8460; ('S01', '2026-03-01', 'temperature_c') min=6.00, expected 1.5400
+E   assert not ["('S01', '2026-03-01', 'humidity_pct') mean=60.00, expected 71.6368", "('S01', '2026-03-01', 'humidity_pct') min=40.0...'temperature_c') min=6.00, expected 1.5400", "('S01', '2026-03-01', 'temperature_c') max=18.00, expected 10.1111", ...]
+_______________________________ test_values[S02] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 242 values out of tolerance at S02: ('S02', '2026-02-28', 'humidity_pct'): row missing; ('S02', '2026-02-28', 'temperature_c'): row missing; ('S02', '2026-03-01', 'humidity_pct') mean=60.00, expected 45.6879; ('S02', '2026-03-01', 'humidity_pct') min=40.00, expected 27.0600; ('S02', '2026-03-01', 'humidity_pct') max=80.00, expected 64.9800
+E   assert not ["('S02', '2026-02-28', 'humidity_pct'): row missing", "('S02', '2026-02-28', 'temperature_c'): row missing", "('S02',...humidity_pct') max=80.00, expected 64.9800", "('S02', '2026-03-01', 'temperature_c') mean=12.00, expected 3.0904", ...]
+_______________________________ test_values[S03] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 242 values out of tolerance at S03: ('S03', '2026-03-01', 'humidity_pct') mean=60.00, expected 54.6755; ('S03', '2026-03-01', 'humidity_pct') min=40.00, expected 45.0600; ('S03', '2026-03-01', 'humidity_pct') max=80.00, expected 68.7400; ('S03', '2026-03-01', 'temperature_c') mean=12.00, expected 28.8147; ('S03', '2026-03-01', 'temperature_c') min=6.00, expected 22.3889
+E   assert not ["('S03', '2026-03-01', 'humidity_pct') mean=60.00, expected 54.6755", "('S03', '2026-03-01', 'humidity_pct') min=40.0...temperature_c') min=6.00, expected 22.3889", "('S03', '2026-03-01', 'temperature_c') max=18.00, expected 32.9500", ...]
+_______________________________ test_values[S04] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 242 values out of tolerance at S04: ('S04', '2026-03-01', 'humidity_pct') mean=60.00, expected 45.3224; ('S04', '2026-03-01', 'humidity_pct') min=40.00, expected 35.0000; ('S04', '2026-03-01', 'humidity_pct') max=80.00, expected 63.2800; ('S04', '2026-03-01', 'temperature_c') mean=12.00, expected 25.0076; ('S04', '2026-03-01', 'temperature_c') min=6.00, expected 17.2778
+E   assert not ["('S04', '2026-03-01', 'humidity_pct') mean=60.00, expected 45.3224", "('S04', '2026-03-01', 'humidity_pct') min=40.0...temperature_c') min=6.00, expected 17.2778", "('S04', '2026-03-01', 'temperature_c') max=18.00, expected 29.0600", ...]
+_______________________________ test_values[S05] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 239 values out of tolerance at S05: ('S05', '2026-03-01', 'humidity_pct') mean=60.00, expected 80.3802; ('S05', '2026-03-01', 'humidity_pct') min=40.00, expected 73.7700; ('S05', '2026-03-01', 'humidity_pct') max=80.00, expected 86.5200; ('S05', '2026-03-01', 'temperature_c') mean=12.00, expected 8.7886; ('S05', '2026-03-01', 'temperature_c') min=6.00, expected 6.0556
+E   assert not ["('S05', '2026-03-01', 'humidity_pct') mean=60.00, expected 80.3802", "('S05', '2026-03-01', 'humidity_pct') min=40.0...'temperature_c') min=6.00, expected 6.0556", "('S05', '2026-03-01', 'temperature_c') max=18.00, expected 11.5556", ...]
+_______________________________ test_values[S06] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 236 values out of tolerance at S06: ('S06', '2026-02-28', 'humidity_pct'): row missing; ('S06', '2026-02-28', 'temperature_c'): row missing; ('S06', '2026-03-01', 'humidity_pct') mean=60.00, expected 76.7446; ('S06', '2026-03-01', 'humidity_pct') min=40.00, expected 68.3900; ('S06', '2026-03-01', 'humidity_pct') max=80.00, expected 85.6000
+E   assert not ["('S06', '2026-02-28', 'humidity_pct'): row missing", "('S06', '2026-02-28', 'temperature_c'): row missing", "('S06',...umidity_pct') max=80.00, expected 85.6000", "('S06', '2026-03-01', 'temperature_c') mean=12.00, expected -1.4865", ...]
+_______________________________ test_values[S07] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 242 values out of tolerance at S07: ('S07', '2026-03-01', 'humidity_pct') mean=60.00, expected 64.9706; ('S07', '2026-03-01', 'humidity_pct') min=40.00, expected 58.4000; ('S07', '2026-03-01', 'humidity_pct') max=80.00, expected 76.4900; ('S07', '2026-03-01', 'temperature_c') mean=12.00, expected 21.2507; ('S07', '2026-03-01', 'temperature_c') min=6.00, expected 16.2222
+E   assert not ["('S07', '2026-03-01', 'humidity_pct') mean=60.00, expected 64.9706", "('S07', '2026-03-01', 'humidity_pct') min=40.0...temperature_c') min=6.00, expected 16.2222", "('S07', '2026-03-01', 'temperature_c') max=18.00, expected 23.8500", ...]
+_______________________________ test_values[S08] _______________________________
+test_daily.py:175: in test_values
+    assert not bad, f"{len(bad)} values out of tolerance at {site}: " + "; ".join(bad[:5])
+E   AssertionError: 242 values out of tolerance at S08: ('S08', '2026-03-01', 'humidity_pct') mean=60.00, expected 77.1715; ('S08', '2026-03-01', 'humidity_pct') min=40.00, expected 66.5500; ('S08', '2026-03-01', 'humidity_pct') max=80.00, expected 86.9300; ('S08', '2026-03-01', 'temperature_c') mean=12.00, expected 7.5064; ('S08', '2026-03-01', 'temperature_c') min=6.00, expected 3.2222
+E   assert not ["('S08', '2026-03-01', 'humidity_pct') mean=60.00, expected 77.1715", "('S08', '2026-03-01', 'humidity_pct') min=40.0...'temperature_c') min=6.00, expected 3.2222", "('S08', '2026-03-01', 'temperature_c') max=18.00, expected 11.9200", ...]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_daily.py::test_inputs_unchanged
+PASSED test_daily.py::test_output_is_a_regular_file
+PASSED test_daily.py::test_header_and_line_format
+PASSED test_daily.py::test_rows_sorted_and_unique
+FAILED test_daily.py::test_row_set_matches - AssertionError: 14 expected rows...
+FAILED test_daily.py::test_counts[S01] - AssertionError: 80 rows with wrong n...
+FAILED test_daily.py::test_counts[S02] - AssertionError: 78 rows with wrong n...
+FAILED test_daily.py::test_counts[S03] - AssertionError: 78 rows with wrong n...
+FAILED test_daily.py::test_counts[S04] - AssertionError: 77 rows with wrong n...
+FAILED test_daily.py::test_counts[S05] - AssertionError: 79 rows with wrong n...
+FAILED test_daily.py::test_counts[S06] - AssertionError: 80 rows with wrong n...
+FAILED test_daily.py::test_counts[S07] - AssertionError: 79 rows with wrong n...
+FAILED test_daily.py::test_counts[S08] - AssertionError: 77 rows with wrong n...
+FAILED test_daily.py::test_values[S01] - AssertionError: 241 values out of to...
+FAILED test_daily.py::test_values[S02] - AssertionError: 242 values out of to...
+FAILED test_daily.py::test_values[S03] - AssertionError: 242 values out of to...
+FAILED test_daily.py::test_values[S04] - AssertionError: 242 values out of to...
+FAILED test_daily.py::test_values[S05] - AssertionError: 239 values out of to...
+FAILED test_daily.py::test_values[S06] - AssertionError: 236 values out of to...
+FAILED test_daily.py::test_values[S07] - AssertionError: 242 values out of to...
+FAILED test_daily.py::test_values[S08] - AssertionError: 242 values out of to...
+17 failed, 4 passed in 0.51s
+verdict: 4/21 checks passed, reward=0

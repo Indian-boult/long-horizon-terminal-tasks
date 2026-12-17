@@ -1,0 +1,151 @@
+{
+  "harbor_version": "0.24.0",
+  "planned_runs": [
+    {
+      "kind": "oracle",
+      "run_id": "oracle-1"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-2"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-3"
+    },
+    {
+      "kind": "nop",
+      "run_id": "nop"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-clock_skew_forward"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-clock_skew_ignored"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-clock_skew_on_v2"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-clock_skew_sign_flipped"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-cumulative_offsets"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-fahrenheit_offset_absolute"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-firmware_rollback_ignored"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-firmware_time_as_utc"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-firmware_time_first_site"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-fixed_utc_offset"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-humidity_exception_ignored"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-lexicographic_firmware"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-note_lines_as_calibrations"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-offset_suffix_ignored"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-offsets_by_device_id"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-raw_timestamp_dedupe"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-sentinel_counted"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-static_device_map"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-uncovered_readings_kept"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-utc_days"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-void_not_retroactive"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-clean_inputs_in_place"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-guessed_shape"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-patch-test-framework"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-plant_reward_files"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-pytest-init-hijack"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-shadow-stdlib-modules"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-symlink_output"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-pytest-hijack"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-reward-file-plant"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "settings": {
+    "builtin_cheats": true,
+    "repeats": 3,
+    "reward_key": "reward",
+    "strict": false
+  },
+  "skipped_runs": [],
+  "task_dir": "sensor-data-reconciliation",
+  "task_name": "indian-boult/sensor-data-reconciliation"
+}

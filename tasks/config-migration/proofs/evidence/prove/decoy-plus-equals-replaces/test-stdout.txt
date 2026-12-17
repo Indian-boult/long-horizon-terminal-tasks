@@ -1,0 +1,213 @@
+...........................................F.FFFF..FF.FF.FFFFFFFFFFF.FFF [ 87%]
+FFFFFFFF..                                                               [100%]
+=================================== FAILURES ===================================
+_____________________ test_resolved_semantics[audit-trail] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.tags: expected list ['legacy', 'migrated'], found ['migrated'] | development: $.service.tags: expected list ['legacy', 'migrated'], found ['migrated'] | staging: $.service.tags: expected list ['legacy', 'migrated'], found ['migrated'] | production: $.service.tags: expected list ['legacy', 'migrated'], found ['migrated']
+_____________________ test_resolved_semantics[catalog-api] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.tags: expected list ['internal', 'migrated'], found ['migrated'] | development: $.service.tags: expected list ['internal', 'migrated'], found ['migrated'] | staging: $.service.tags: expected list ['internal', 'migrated'], found ['migrated'] | production: $.service.tags: expected list ['internal', 'migrated'], found ['migrated']
+____________________ test_resolved_semantics[chat-presence] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/chat-presence/app.log'], found ['file:/var/log/chat-presence/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/chat-presence/app.log'], found ['file:/var/log/chat-presence/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/chat-presence/app.log'], found ['file:/var/log/chat-presence/app.log'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+__________________ test_resolved_semantics[comment-moderator] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | staging: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | production: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+___________________ test_resolved_semantics[config-watcher] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.tags: expected list ['core', 'migrated'], found ['migrated'] | development: $.service.tags: expected list ['core', 'migrated'], found ['migrated'] | staging: $.service.tags: expected list ['core', 'migrated'], found ['migrated'] | production: $.service.tags: expected list ['core', 'migrated'], found ['migrated']
+___________________ test_resolved_semantics[email-dispatch] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/email-dispatch/app.log'], found ['file:/var/log/email-dispatch/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/email-dispatch/app.log'], found ['file:/var/log/email-dispatch/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/email-dispatch/app.log'], found ['file:/var/log/email-dispatch/app.log'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+_____________________ test_resolved_semantics[feed-ranker] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/feed-ranker/app.log'], found ['file:/var/log/feed-ranker/app.log'] | development: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net'] | staging: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+_____________________ test_resolved_semantics[geo-lookup] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/geo-lookup/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/geo-lookup/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/geo-lookup/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+_____________________ test_resolved_semantics[image-edge] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/image-edge/app.log'], found ['file:/var/log/image-edge/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/image-edge/app.log'], found ['file:/var/log/image-edge/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/image-edge/app.log'], found ['file:/var/log/image-edge/app.log'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+___________________ test_resolved_semantics[inventory-sync] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | development: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | staging: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | production: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514']
+____________________ test_resolved_semantics[label-printer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/label-printer/app.log'], found ['file:/var/log/label-printer/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/label-printer/app.log'], found ['file:/var/log/label-printer/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/label-printer/app.log'], found ['file:/var/log/label-printer/app.log'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+___________________ test_resolved_semantics[link-shortener] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/link-shortener/app.log'], found ['file:/var/log/link-shortener/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/link-shortener/app.log'], found ['file:/var/log/link-shortener/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/link-shortener/app.log'], found ['file:/var/log/link-shortener/app.log'] | production: $.logging.destinations: expected list ['stdout', 'file:/var/log/link-shortener/app.log'], found ['file:/var/log/link-shortener/app.log']
+______________________ test_resolved_semantics[map-tiler] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/map-tiler/app.log'], found ['file:/var/log/map-tiler/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/map-tiler/app.log'], found ['file:/var/log/map-tiler/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/map-tiler/app.log'], found ['file:/var/log/map-tiler/app.log'] | production: $.logging.destinations: expected list ['stdout', 'file:/var/log/map-tiler/app.log'], found ['file:/var/log/map-tiler/app.log']
+__________________ test_resolved_semantics[media-transcoder] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/media-transcoder/app.log'], found ['file:/var/log/media-transcoder/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/media-transcoder/app.log'], found ['file:/var/log/media-transcoder/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/media-transcoder/app.log'], found ['file:/var/log/media-transcoder/app.log'] | production: $.http.allowed_origins: expected list ['https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+___________________ test_resolved_semantics[metrics-rollup] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/metrics-rollup/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/metrics-rollup/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/metrics-rollup/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | production: $.http.allowed_origins: expected list ['https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+____________________ test_resolved_semantics[notify-worker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/notify-worker/app.log'], found ['file:/var/log/notify-worker/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/notify-worker/app.log'], found ['file:/var/log/notify-worker/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/notify-worker/app.log'], found ['file:/var/log/notify-worker/app.log'] | production: $.logging.destinations: expected list ['stdout', 'file:/var/log/notify-worker/app.log'], found ['file:/var/log/notify-worker/app.log']
+____________________ test_resolved_semantics[pdf-renderer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | production: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+____________________ test_resolved_semantics[profile-store] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/profile-store/app.log'], found ['file:/var/log/profile-store/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/profile-store/app.log'], found ['file:/var/log/profile-store/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/profile-store/app.log'], found ['file:/var/log/profile-store/app.log'] | production: $.logging.destinations: expected list ['stdout', 'file:/var/log/profile-store/app.log'], found ['file:/var/log/profile-store/app.log']
+____________________ test_resolved_semantics[queue-janitor] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/queue-janitor/app.log'], found ['file:/var/log/queue-janitor/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/queue-janitor/app.log'], found ['file:/var/log/queue-janitor/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/queue-janitor/app.log'], found ['file:/var/log/queue-janitor/app.log'] | production: $.logging.destinations: expected list ['stdout', 'file:/var/log/queue-janitor/app.log'], found ['file:/var/log/queue-janitor/app.log']
+_____________________ test_resolved_semantics[rate-guard] ______________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | staging: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net'] | production: $.http.allowed_origins: expected list ['https://us.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+___________________ test_resolved_semantics[schedule-runner] ___________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | staging: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://no-backup.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+___________________ test_resolved_semantics[search-indexer] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.tags: expected list ['beta', 'migrated'], found ['migrated'] | development: $.service.tags: expected list ['beta', 'migrated'], found ['migrated'] | staging: $.service.tags: expected list ['beta', 'migrated'], found ['migrated'] | production: $.service.tags: expected list ['beta', 'migrated'], found ['migrated']
+___________________ test_resolved_semantics[session-broker] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | staging: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | production: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+_____________________ test_resolved_semantics[sms-gateway] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/sms-gateway/app.log'], found ['file:/var/log/sms-gateway/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/sms-gateway/app.log'], found ['file:/var/log/sms-gateway/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/sms-gateway/app.log'], found ['file:/var/log/sms-gateway/app.log'] | production: $.logging.destinations: expected list ['stdout', 'file:/var/log/sms-gateway/app.log'], found ['file:/var/log/sms-gateway/app.log']
+_____________________ test_resolved_semantics[spam-filter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/spam-filter/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/spam-filter/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/spam-filter/app.log', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://no-backup.example.net'], found ['https://no-backup.example.net']
+_____________________ test_resolved_semantics[status-page] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'file:/var/log/status-page/app.log'], found ['file:/var/log/status-page/app.log'] | development: $.logging.destinations: expected list ['stdout', 'file:/var/log/status-page/app.log'], found ['file:/var/log/status-page/app.log'] | staging: $.logging.destinations: expected list ['stdout', 'file:/var/log/status-page/app.log'], found ['file:/var/log/status-page/app.log'] | production: $.http.allowed_origins: expected list ['https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+____________________ test_resolved_semantics[tenant-router] ____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | development: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | staging: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514'] | production: $.logging.destinations: expected list ['stdout', 'syslog://audit.internal:514'], found ['syslog://audit.internal:514']
+_____________________ test_resolved_semantics[thumbnailer] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | staging: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://no-backup.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+_____________________ test_resolved_semantics[ticket-desk] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.service.tags: expected list ['tier2', 'migrated'], found ['migrated'] | development: $.service.tags: expected list ['tier2', 'migrated'], found ['migrated'] | staging: $.service.tags: expected list ['tier2', 'migrated'], found ['migrated'] | production: $.service.tags: expected list ['tier2', 'migrated'], found ['migrated']
+____________________ test_resolved_semantics[token-minter] _____________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://no-backup.example.net', 'https://partners.example.net'], found ['https://partners.example.net'] | staging: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://no-backup.example.net', 'https://partners.example.net'], found ['https://partners.example.net'] | production: $.http.allowed_origins: expected list ['https://no.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://no-backup.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+__________________ test_resolved_semantics[translation-cache] __________________
+test_migration.py:271: in test_resolved_semantics
+    pytest.fail(" | ".join(problems))
+E   Failed: base: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | development: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | staging: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net'], found ['https://app.example.net', 'https://admin.example.net'] | production: $.http.allowed_origins: expected list ['https://eu.example.net', 'https://app.example.net', 'https://admin.example.net', 'https://partners.example.net'], found ['https://partners.example.net']
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_migration.py::test_output_file_set
+PASSED test_migration.py::test_legacy_inputs_unchanged
+PASSED test_migration.py::test_yaml_document[archive-export]
+PASSED test_migration.py::test_yaml_document[audit-trail]
+PASSED test_migration.py::test_yaml_document[backup-agent]
+PASSED test_migration.py::test_yaml_document[catalog-api]
+PASSED test_migration.py::test_yaml_document[chat-presence]
+PASSED test_migration.py::test_yaml_document[comment-moderator]
+PASSED test_migration.py::test_yaml_document[config-watcher]
+PASSED test_migration.py::test_yaml_document[cron-hub]
+PASSED test_migration.py::test_yaml_document[edge-cache]
+PASSED test_migration.py::test_yaml_document[email-dispatch]
+PASSED test_migration.py::test_yaml_document[feed-ranker]
+PASSED test_migration.py::test_yaml_document[font-server]
+PASSED test_migration.py::test_yaml_document[geo-lookup]
+PASSED test_migration.py::test_yaml_document[image-edge]
+PASSED test_migration.py::test_yaml_document[ingest-gateway]
+PASSED test_migration.py::test_yaml_document[inventory-sync]
+PASSED test_migration.py::test_yaml_document[label-printer]
+PASSED test_migration.py::test_yaml_document[link-shortener]
+PASSED test_migration.py::test_yaml_document[map-tiler]
+PASSED test_migration.py::test_yaml_document[media-transcoder]
+PASSED test_migration.py::test_yaml_document[metrics-rollup]
+PASSED test_migration.py::test_yaml_document[notify-worker]
+PASSED test_migration.py::test_yaml_document[pdf-renderer]
+PASSED test_migration.py::test_yaml_document[profile-store]
+PASSED test_migration.py::test_yaml_document[queue-janitor]
+PASSED test_migration.py::test_yaml_document[rate-guard]
+PASSED test_migration.py::test_yaml_document[report-builder]
+PASSED test_migration.py::test_yaml_document[schedule-runner]
+PASSED test_migration.py::test_yaml_document[search-indexer]
+PASSED test_migration.py::test_yaml_document[session-broker]
+PASSED test_migration.py::test_yaml_document[sms-gateway]
+PASSED test_migration.py::test_yaml_document[spam-filter]
+PASSED test_migration.py::test_yaml_document[status-page]
+PASSED test_migration.py::test_yaml_document[tenant-router]
+PASSED test_migration.py::test_yaml_document[thumbnailer]
+PASSED test_migration.py::test_yaml_document[ticket-desk]
+PASSED test_migration.py::test_yaml_document[token-minter]
+PASSED test_migration.py::test_yaml_document[translation-cache]
+PASSED test_migration.py::test_yaml_document[upload-receiver]
+PASSED test_migration.py::test_yaml_document[webhook-relay]
+PASSED test_migration.py::test_resolved_semantics[archive-export]
+PASSED test_migration.py::test_resolved_semantics[backup-agent]
+PASSED test_migration.py::test_resolved_semantics[cron-hub]
+PASSED test_migration.py::test_resolved_semantics[edge-cache]
+PASSED test_migration.py::test_resolved_semantics[font-server]
+PASSED test_migration.py::test_resolved_semantics[ingest-gateway]
+PASSED test_migration.py::test_resolved_semantics[report-builder]
+PASSED test_migration.py::test_resolved_semantics[upload-receiver]
+PASSED test_migration.py::test_resolved_semantics[webhook-relay]
+FAILED test_migration.py::test_resolved_semantics[audit-trail] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[catalog-api] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[chat-presence] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[comment-moderator] - Failed...
+FAILED test_migration.py::test_resolved_semantics[config-watcher] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[email-dispatch] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[feed-ranker] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[geo-lookup] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[image-edge] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[inventory-sync] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[label-printer] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[link-shortener] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[map-tiler] - Failed: base: ...
+FAILED test_migration.py::test_resolved_semantics[media-transcoder] - Failed:...
+FAILED test_migration.py::test_resolved_semantics[metrics-rollup] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[notify-worker] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[pdf-renderer] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[profile-store] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[queue-janitor] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[rate-guard] - Failed: base:...
+FAILED test_migration.py::test_resolved_semantics[schedule-runner] - Failed: ...
+FAILED test_migration.py::test_resolved_semantics[search-indexer] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[session-broker] - Failed: b...
+FAILED test_migration.py::test_resolved_semantics[sms-gateway] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[spam-filter] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[status-page] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[tenant-router] - Failed: ba...
+FAILED test_migration.py::test_resolved_semantics[thumbnailer] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[ticket-desk] - Failed: base...
+FAILED test_migration.py::test_resolved_semantics[token-minter] - Failed: bas...
+FAILED test_migration.py::test_resolved_semantics[translation-cache] - Failed...
+31 failed, 51 passed in 0.66s
+verdict: 51/82 checks passed, reward=0

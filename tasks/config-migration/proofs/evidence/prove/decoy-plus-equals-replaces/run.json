@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Handles key += value like key = value, so list appends from includes and overrides replace the list.",
+  "duration_sec": 51.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-plus-equals-replaces",
+  "source": "proofs/decoys/plus-equals-replaces.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "trial": "sensor-data-reconciliation__caLR5Hy",
+  "job": "sensor-data-reconciliation__v2__flash__a",
+  "agent": "terminus-2",
+  "model": "deepseek/deepseek-flash",
+  "reward": 1.0,
+  "episodes": 14,
+  "cost_usd": 0.14680974,
+  "started_at": "2026-12-17T09:00:53.712825Z",
+  "finished_at": "2026-12-17T09:08:29.896384Z",
+  "verifier_environment_mode": "separate"
+}

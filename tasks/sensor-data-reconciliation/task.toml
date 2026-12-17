@@ -1,0 +1,34 @@
+schema_version = "1.4"
+# Harbor copies these paths out of the agent's container into a fresh verifier
+# container built from the same image. /app/data is collected only to prove the
+# inputs were left unchanged.
+artifacts = [{ source = "/app/out" }, { source = "/app/data" }]
+
+[task]
+name = "indian-boult/sensor-data-reconciliation"
+version = "2.0.0"
+description = "Reconcile messy environmental sensor exports (firmware unit changes logged in local time, clock drift, voided calibrations, reused device ids, overlapping exports) into exact daily per-site aggregates."
+authors = [{ name = "Indian-boult" }]
+keywords = ["data-processing", "csv", "time-zones", "data-quality", "long-horizon"]
+
+[metadata]
+author_name = "Indian-boult"
+difficulty = "hard"
+category = "data_processing"
+tags = ["csv", "timezones", "dst", "calibration", "deduplication", "units", "clock-drift", "firmware"]
+expert_time_estimate_min = 105.0
+junior_time_estimate_min = 360.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 5400.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

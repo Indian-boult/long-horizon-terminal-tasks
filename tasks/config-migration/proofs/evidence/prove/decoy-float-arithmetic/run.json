@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Computes durations and sizes with binary floating point and truncates, so 8.2MB gives 8199999 bytes and 4.1m gives 245999 ms.",
+  "duration_sec": 44.8,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-float-arithmetic",
+  "source": "proofs/decoys/float-arithmetic.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

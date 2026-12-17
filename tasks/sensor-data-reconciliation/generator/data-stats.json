@@ -1,0 +1,28 @@
+{
+  "input_files": 66,
+  "input_bytes": 2323139,
+  "export_files_v1": 30,
+  "export_files_v2": 32,
+  "export_rows": 64018,
+  "distinct_readings": 58118,
+  "repeated_rows_within_file": 120,
+  "repeated_rows_across_files": 5780,
+  "off_site_readings": 880,
+  "counted_readings": 57238,
+  "missing_values_in_counted_readings": 1465,
+  "truth_values": 113011,
+  "v1_rows_needing_clock_correction": 6514,
+  "report_rows": 652,
+  "sites": 8,
+  "serials": 16,
+  "log_events": {
+    "BATTERY": 3,
+    "CALIBRATION": 17,
+    "CLOCKSYNC": 8,
+    "DECOMMISSION": 1,
+    "FIRMWARE": 12,
+    "NOTE": 4,
+    "REREGISTER": 3,
+    "VOID": 3
+  }
+}

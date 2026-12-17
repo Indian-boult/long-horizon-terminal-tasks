@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Resolves %unset correctly but writes only added or changed keys into each environment, so a key that an environment lost is not set to null.",
+  "duration_sec": 52.0,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-unset-not-written-to-yaml",
+  "source": "proofs/decoys/unset-not-written-to-yaml.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}
