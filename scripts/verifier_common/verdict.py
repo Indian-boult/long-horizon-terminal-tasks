@@ -1,6 +1,6 @@
 """Turn the pytest result into the binary reward Harbor reads.
 
-Usage: python3 -I /tests/verdict.py <pytest-exit-status> <min-checks>
+Usage: python3 -I <run-dir>/verdict.py <pytest-exit-status> <min-checks>
 
 Reward is 1 only when pytest exited 0, at least <min-checks> checks ran, and
 every one of them passed. Before writing, it kills any process left behind by
@@ -14,7 +14,9 @@ import os
 import shutil
 import sys
 
-sys.path.insert(0, "/tests")
+# Our own folder goes last on sys.path, so nothing in it can shadow the
+# standard library.
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from sandbox import kill_sandbox_processes  # noqa: E402
 
 VDIR = "/logs/verifier"

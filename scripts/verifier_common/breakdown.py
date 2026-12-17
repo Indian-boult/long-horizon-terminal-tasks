@@ -1,9 +1,10 @@
-"""Shared pytest hooks for every task verifier in this suite.
+"""Pytest plugin that records the outcome of every check.
 
-Records the outcome of each check (one pytest test = one check) so that the
-verifier can write a per-check breakdown next to the binary reward. The file is
-copied byte for byte into each task's tests/ directory; scripts/check.sh fails
-if a copy drifts from this canonical version.
+One pytest test is one check. run_pytest.py passes this module to pytest as a
+plugin object (conftest.py files are disabled with --noconftest), and the
+summary lands in /logs/verifier/checks.json next to the binary reward. Copied
+byte for byte into each task's tests/ directory; scripts/check.sh fails if a
+copy drifts from this canonical version.
 """
 
 import json
