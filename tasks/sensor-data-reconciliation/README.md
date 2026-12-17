@@ -154,7 +154,7 @@ Run in December 2026 (2026-12-17) with Harbor 0.24.0, agent terminus-2 (`max_tur
 - 1.0.0 (superseded), deepseek-flash (DeepSeek-V4.1-Flash): 1 of 1 graded trials passed; $0.0414 in total.
 
 Ungraded trial `sensor-data-reconciliation__ZwbpMVJ` (2.0.0):
-- Started as the second trial of job `sensor-data-reconciliation__v2__flash__b`; I stopped it after 7 short exploration episodes, long before it wrote an output, so it was never graded.
+- Started as the second trial of job `sensor-data-reconciliation__v2__flash__b`; it was stopped after 7 short exploration episodes, long before it wrote an output, so it was never graded.
 - Reason: the remaining budget at that point was likely to run out mid-trial, and it was kept for the config-migration trial instead.
 - Its cost is included in the totals above.
 

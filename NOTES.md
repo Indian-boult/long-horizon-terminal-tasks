@@ -4,7 +4,7 @@
 
 1. **Separate verifier container for every task.** Harbor 0.24 can run the
    verifier in a fresh container from the task image and copy in only the
-   declared artifacts. I checked the behavior before relying on it: the fresh
+   declared artifacts. The behavior was checked before relying on it: the fresh
    container had the image's original files, the artifact directories with
    `.git` and file modes intact, an empty `/logs/verifier`, and none of the
    agent's background processes. In shared mode Harbor does not clear
@@ -112,10 +112,10 @@ version the confidence intervals are wide and stated.
 
 **The model solved everything. Is the task set a failure?** As a benchmark of
 frontier difficulty, yes, and the README says so. Each time deepseek-flash
-passed, I read the trajectory, found the shortcut it used (a file-history log
-that pointed at the culprit, a grep that found the clock offset), removed it
-with a rule stated in the instruction, re-proved the task and re-ran the
-model. It still passed: it writes small parsers, checks each answer against a
+passed, its trajectory was read for the shortcut it used (a file-history log
+that pointed at the culprit, a grep that found the clock offset); the shortcut
+was then removed with a rule stated in the instruction, the task re-proved
+and the model re-run. It still passed: it writes small parsers, checks each answer against a
 second method and scans every commit rather than trusting one bisect. What
 remains is a set of fair, well-proved, cheat-resistant environments whose
 difficulty for people is high and for current models is low, plus a clear
