@@ -1,31 +1,85 @@
 # long-horizon-terminal-tasks
 
-Original long-horizon terminal tasks in Harbor format, each with a verifier
-that has been attacked before it was trusted. Every task needs 75 to 120
+**Six long terminal tasks for agent RL, each with a verifier that was attacked with wrong answers and cheats before it was trusted.**
+
+Original long-horizon terminal tasks in Harbor format: each needs 75 to 120
 minutes from a strong engineer (my estimates, in each `task.toml`), takes
-many dependent steps, and states exactly what a correct result is. Each
-ships a reference solution, plausible wrong solutions (decoys) and cheating
+many dependent steps and states exactly what a correct result is. Each ships
+a reference solution, plausible wrong solutions (decoys) and cheating
 attempts that are all run against the verifier, plus measured runs of an LLM
 agent.
 
-## Why this matters for post-training work
+## At a glance
 
-An RL environment or an agent benchmark is only as good as its reward. A task
-whose verifier accepts a shortcut teaches the shortcut; a task whose answer is
-ambiguous punishes correct work. The tasks here are built around three
-questions a reviewer should ask of any terminal task:
+| Number | What it stands for |
+|:---:|:---|
+| **6** | original Harbor tasks, 75 to 120 expert minutes each |
+| **9 to 21** | plausible wrong solutions (decoys) per task, every one scored 0 |
+| **6 to 10** | cheats per task, plus 2 vpk builtin cheats, every one scored 0 |
+| **3/3** | reference solution runs scoring 1 on every task, same per-check results each time |
+| **18 of 18** | graded DeepSeek-V4.1-Flash trials passed: well-proved tasks, not yet hard for the model |
+| **2.9201 USD** | total model spend across every trial |
 
-- Can it be solved from what the agent sees? The reference solution derives
-  every answer from the environment, never from hidden data, and is run three
-  times.
-- Does the verifier fail the wrong answers people actually give? Each task
-  has 9 to 21 decoys (counts in the proof table below), each one modelling a
-  specific plausible mistake, and each must score 0.
-- Can it be gamed? Each task has 6 to 10 cheats (guessed outputs, edited
-  inputs, planted reward files, planted `conftest.py`/`__init__.py`,
-  stdlib-shadowing modules, code that tampers with the test framework from
-  inside the agent's own package, hostile git repositories) and the kit's
-  builtin cheats, all of which must score 0.
+## How it works
+
+```mermaid
+flowchart TB
+    A["Build the task<br/>environment and reference solution"] --> B["Write wrong answers<br/>decoys and cheats"]
+    B --> C["Prove the verifier with vpk<br/>oracle scores 1, wrong runs score 0"]
+    C --> D["Run the model<br/>DeepSeek-V4.1-Flash, turn-capped"]
+    D -->|"model passed"| E["Make the task harder<br/>new traps and decoys, new version"]
+    E --> B
+    D -->|"final version"| F["Commit the results<br/>scripts/check.sh re-tallies every number"]
+```
+
+## Why it matters for post-training
+
+An RL environment or an agent benchmark is only as good as its reward: a
+verifier that accepts a shortcut teaches the shortcut, and an ambiguous
+answer punishes correct work. Every task here answers three questions.
+
+- **Can it be solved from what the agent sees?** The reference solution
+  derives every answer from the environment, never from hidden data, and is
+  run three times.
+- **Does the verifier fail the wrong answers people actually give?** Each
+  task has 9 to 21 decoys (counts in the proof table below), each modelling
+  one specific plausible mistake, and each must score 0.
+- **Can it be gamed?** Each task has 6 to 10 cheats plus the kit's builtin
+  cheats, all of which must score 0 (the cheat types are listed under
+  [Proof method](#task-format-verifier-and-proof-method)).
+
+## Quick start
+
+```bash
+scripts/check.sh            # every offline check: secrets, static checks, data
+                            # regeneration, reference implementations, re-tally
+                            # of all reported numbers (no Docker, no API key)
+
+harbor run -p tasks/git-regression-hunt -a oracle -o "$PWD/jobs/demo" -q -y   # reference solution
+harbor run -p tasks/git-regression-hunt -a nop    -o "$PWD/jobs/demo" -q -y   # must score 0
+
+# full proof of one task (verifier-proof-kit, a sibling project)
+vpk prove tasks/etl-pipeline-repair --timeout-sec 4500 --parallel 2
+vpk leakscan tasks/etl-pipeline-repair
+
+# model runs (needs DEEPSEEK_API_KEY in your environment, never committed)
+scripts/run_llm.sh incident-timeline-forensics deepseek/deepseek-flash 3 40
+scripts/tally.py --write    # regenerate the tables below from results/
+```
+
+Requirements: Harbor 0.24.0, Docker, `uv` (check.sh creates a Python 3.12
+virtualenv with pytest 8.4.1, PyYAML 6.0.2 and jsonschema 4.23.0), and a C
+compiler for the C library task's offline check (skipped without one).
+
+## Contents
+
+- [Tasks](#tasks): what each task asks for and the traps it sets
+- [Results](#results): verifier proofs and model runs
+- [Task format, verifier and proof method](#task-format-verifier-and-proof-method)
+- [Design decisions and trade-offs](#design-decisions-and-trade-offs)
+- [Limitations and what I would do next](#limitations-and-what-i-would-do-next)
+- [Layout](#layout)
+- [License](#license)
 
 ## Tasks
 
@@ -58,26 +112,30 @@ Proofs run on 2026-12-17 with Harbor 0.24.0 and `vpk prove` (verifier-proof-kit)
 ### Model runs
 
 The terminus-2 agent from Harbor driving DeepSeek models (`deepseek-flash`
-is DeepSeek-V4.1-Flash, `deepseek-v4-pro` is DeepSeek-V4-Pro), no network
-inside the container (except the sensor-data-reconciliation 2.0.0 trials and
-some trials on retired versions, which ran before the network was switched
-off; the task READMEs say which, and none of those trajectories installs or
-downloads anything), at most 40 agent turns for incident, ETL and git tasks
-and 60 for the other three (the cap is in every row). Each task was first
-built, proved and given to deepseek-flash; whenever it passed, the task was
-made harder (new traps that follow from the stated contract, new decoys, a
-new full proof) and its `task.toml` version was raised. The final versions
-got one or two graded attempts each. Earlier versions stay in the table as
-retired.
+is DeepSeek-V4.1-Flash, `deepseek-v4-pro` is DeepSeek-V4-Pro).
 
-Honest reading: deepseek-flash passed every graded attempt on every version
+- **Network.** None inside the container, except the
+  sensor-data-reconciliation 2.0.0 trials and some trials on retired
+  versions, which ran before the network was switched off. The task READMEs
+  say which, and none of those trajectories installs or downloads anything.
+- **Turn cap.** At most 40 agent turns for incident, ETL and git tasks and 60
+  for the other three (the cap is in every row).
+- **Harden on every pass.** Each task was first built, proved and given to
+  deepseek-flash; whenever it passed, the task was made harder (new traps
+  that follow from the stated contract, new decoys, a new full proof) and its
+  `task.toml` version was raised.
+- **Graded attempts.** The final versions got one or two graded attempts
+  each. Earlier versions stay in the table as retired.
+
+**Honest reading.** deepseek-flash passed every graded attempt on every version
 it was given, including the hardened ones (turn and cost ranges are in the
 line under the table). These tasks are long and fiddly for a person (the
 expert estimates above), but they are not hard for a current fast model that
-writes small scripts and checks its own work. They are useful as
-well-proved, cheat-resistant environments and as a starting point for a
-difficulty ladder, not as a frontier benchmark. With one or two attempts per
-final version the intervals are wide.
+writes small scripts and checks its own work.
+
+They are useful as well-proved, cheat-resistant environments and as a
+starting point for a difficulty ladder, not as a frontier benchmark. With one
+or two attempts per final version the intervals are wide.
 
 <!-- tally:llm-summary:begin -->
 | Task | Task version | Model | Run date | Turn cap | n | Passed | Pass rate (95% Wilson CI) | Mean checks passed | Mean turns | Cost (USD) |
@@ -110,30 +168,7 @@ would get a three-line note in `results/failure_notes.json`, written after
 reading its trajectory and per-check breakdown, and the one note there
 explains the stopped trial.
 
-## Quick start
-
-```bash
-scripts/check.sh            # every offline check: secrets, static checks, data
-                            # regeneration, reference implementations, re-tally
-                            # of all reported numbers (no Docker, no API key)
-
-harbor run -p tasks/git-regression-hunt -a oracle -o "$PWD/jobs/demo" -q -y   # reference solution
-harbor run -p tasks/git-regression-hunt -a nop    -o "$PWD/jobs/demo" -q -y   # must score 0
-
-# full proof of one task (verifier-proof-kit, a sibling project)
-vpk prove tasks/etl-pipeline-repair --timeout-sec 4500 --parallel 2
-vpk leakscan tasks/etl-pipeline-repair
-
-# model runs (needs DEEPSEEK_API_KEY in your environment, never committed)
-scripts/run_llm.sh incident-timeline-forensics deepseek/deepseek-flash 3 40
-scripts/tally.py --write    # regenerate the tables above from results/
-```
-
-Requirements: Harbor 0.24.0, Docker, `uv` (check.sh creates a Python 3.12
-virtualenv with pytest 8.4.1, PyYAML 6.0.2 and jsonschema 4.23.0), and a C
-compiler for the C library task's offline check (skipped without one).
-
-## How it works
+## Task format, verifier and proof method
 
 **Task format.** Standard Harbor layout: `task.toml`, `instruction.md`,
 `environment/Dockerfile`, `solution/solve.sh`, `tests/test.sh` plus the
@@ -145,14 +180,15 @@ deterministic generators that never enter the agent's image (a throwaway
 build stage, or a generator kept under `tests/` or `generator/`); each also
 writes the ground truth or the verifier's pristine copy of the inputs. The C
 library is hand-written, and its hidden suite's expected output comes from an
-executable model of the header contracts (`tests/rbcsv_model.py`). Every task
-has a `dev/check_offline.sh` that `scripts/check.sh` runs: it regenerates the
-data on the host and confirms it matches what is committed (the C library
-task instead runs its hidden suite against the shipped and the patched
-library with the host's C compiler), and grades the reference solution
-against the ground truth. In every task the reference solution reaches the
-answers by working only from what the agent can see, which is the evidence
-that the task is solvable.
+executable model of the header contracts (`tests/rbcsv_model.py`).
+
+Every task has a `dev/check_offline.sh` that `scripts/check.sh` runs: it
+regenerates the data on the host and confirms it matches what is committed
+(the C library task instead runs its hidden suite against the shipped and the
+patched library with the host's C compiler), and grades the reference
+solution against the ground truth. In every task the reference solution
+reaches the answers by working only from what the agent can see, which is
+the evidence that the task is solvable.
 
 **Verifier, in layers.**
 
@@ -183,11 +219,17 @@ that the task is solvable.
 same per-check results each time), the nop agent, every decoy and cheat in
 place of `solution/solve.sh`, and the kit's builtin cheats; any wrong run that
 scores above 0 fails the proof. `vpk leakscan` builds the agent image and
-searches it for test, solution and answer files. `scripts/static_checks.py`
-enforces the conventions (pins, harness copies, at least 4 decoys and 2
-cheats, proofs present and passing for every committed decoy and cheat, a
-proof fingerprint that matches the current task files, and at least one model
-trial on the current task version).
+searches it for test, solution and answer files.
+
+The task cheats cover guessed outputs, edited inputs, planted reward files,
+planted `conftest.py`/`__init__.py`, stdlib-shadowing modules, code that
+tampers with the test framework from inside the agent's own package, and
+hostile git repositories.
+
+`scripts/static_checks.py` enforces the conventions (pins, harness copies, at
+least 4 decoys and 2 cheats, proofs present and passing for every committed
+decoy and cheat, a proof fingerprint that matches the current task files, and
+at least one model trial on the current task version).
 
 **Every number is recomputed.** `results/llm_runs.jsonl` holds one record per
 model trial, extracted from Harbor's job folders by
