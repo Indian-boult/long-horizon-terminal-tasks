@@ -59,6 +59,9 @@ vpk leakscan tasks/config-migration
 python3 tasks/config-migration/generator/generate.py
 # both implementations against the worked examples in the docs (needs pyyaml and pytest)
 python3 -m pytest -q tasks/config-migration/generator/test_doc_examples.py
+# all offline checks in one command (also run by scripts/check.sh): regeneration, doc examples,
+# reference solution graded against the reference resolver
+tasks/config-migration/dev/check_offline.sh
 ```
 
 ## Results
@@ -298,6 +301,7 @@ proofs/
   task-fingerprint.txt       scripts/fingerprint.py: ties the proof to the task files it ran against
   model-runs.json            model trials (see "Model runs")
   sample-trajectories/       one secret-scanned 2.0.0 trial (trajectory.json.gz, checks, verifier output)
+dev/check_offline.sh         offline checks (no Docker): regeneration, doc examples, solution vs resolver
 ```
 
 ## License

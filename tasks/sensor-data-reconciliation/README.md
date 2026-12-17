@@ -88,7 +88,11 @@ vpk leakscan tasks/sensor-data-reconciliation
 
 Regenerate the data, the hidden truth and `generator/data-stats.json`
 (deterministic, runs in the pinned base image so the time zone database
-matches): `generator/run.sh`.
+matches): `generator/run.sh`. Without Docker,
+`tasks/sensor-data-reconciliation/dev/check_offline.sh` (also run by
+`scripts/check.sh`) regenerates everything with the host's Python, confirms
+it is reproduced byte for byte, and grades the reference solution against
+the hidden truth.
 
 ## Results
 
@@ -302,4 +306,5 @@ proofs/LEAKSCAN-*       vpk leakscan of the agent-visible image (leakscan-result
 proofs/model-runs.json  model trials, written by proofs/summarize_model_runs.py from Harbor job folders
 proofs/sample-trajectories/  one secret-scanned 2.0.0 trial (trajectory.json.gz, checks, verifier output)
 proofs/task-fingerprint.txt  scripts/fingerprint.py: ties the proof to the task files it ran against
+dev/check_offline.sh    offline checks: regeneration, reference solution against the truth
 ```
