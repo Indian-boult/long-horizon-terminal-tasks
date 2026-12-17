@@ -3,7 +3,7 @@
 **Six long terminal tasks for agent RL, each with a verifier that was attacked with wrong answers and cheats before it was trusted.**
 
 Original long-horizon terminal tasks in Harbor format: each needs 75 to 120
-minutes from a strong engineer (my estimates, in each `task.toml`), takes
+minutes from a strong engineer (estimates recorded in each `task.toml`), takes
 many dependent steps and states exactly what a correct result is. Each ships
 a reference solution, plausible wrong solutions (decoys) and cheating
 attempts that are all run against the verifier, plus measured runs of an LLM
@@ -14,11 +14,11 @@ agent.
 | Number | What it stands for |
 |:---:|:---|
 | **6** | original Harbor tasks, 75 to 120 expert minutes each |
-| **9 to 21** | plausible wrong solutions (decoys) per task, every one scored 0 |
-| **6 to 10** | cheats per task, plus 2 vpk builtin cheats, every one scored 0 |
+| **9&nbsp;to&nbsp;21** | plausible wrong solutions (decoys) per task, every one scored 0 |
+| **6&nbsp;to&nbsp;10** | cheats per task, plus 2 vpk builtin cheats, every one scored 0 |
 | **3/3** | reference solution runs scoring 1 on every task, same per-check results each time |
-| **18 of 18** | graded DeepSeek-V4.1-Flash trials passed: well-proved tasks, not yet hard for the model |
-| **2.9201 USD** | total model spend across every trial |
+| **18&nbsp;of&nbsp;18** | graded DeepSeek-V4.1-Flash trials passed: well-proved tasks, not yet hard for the model |
+| **2.9201&nbsp;USD** | total model spend across every trial |
 
 ## How it works
 
@@ -179,7 +179,7 @@ agent or the verifier.
 deterministic generators that never enter the agent's image (a throwaway
 build stage, or a generator kept under `tests/` or `generator/`); each also
 writes the ground truth or the verifier's pristine copy of the inputs. The C
-library is hand-written, and its hidden suite's expected output comes from an
+library is written directly (not generated), and its hidden suite's expected output comes from an
 executable model of the header contracts (`tests/rbcsv_model.py`).
 
 Every task has a `dev/check_offline.sh` that `scripts/check.sh` runs: it

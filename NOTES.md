@@ -33,7 +33,7 @@
    `core.hooksPath=/dev/null`, then checks ancestry by hash.
 5. **Generated worlds with deliberate traps.** Five of the six environments
    come from a seeded generator that stays out of the agent's image; the C
-   library is hand-written and judged against an executable model of its
+   library is written directly (not generated) and judged against an executable model of its
    header contracts. The generator (or the model) gives the ground truth; the
    reference solution recomputes the answers from what the agent sees. The
    two agreeing is the evidence that the task is fair, and each task's
