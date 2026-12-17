@@ -1,0 +1,60 @@
+...FFFF.....F.                                                           [100%]
+=================================== FAILURES ===================================
+__________________________ test_root_cause_request_id __________________________
+test_incident.py:129: in test_root_cause_request_id
+    assert got == EXPECTED["root_cause_request_id"], f"expected {EXPECTED['root_cause_request_id']}, got {got!r}"
+E   AssertionError: expected fe8be81fe466e527, got '0b82ab9732bce84a'
+E   assert '0b82ab9732bce84a' == 'fe8be81fe466e527'
+E     
+E     - fe8be81fe466e527
+E     + 0b82ab9732bce84a
+____________________________ test_root_cause_tenant ____________________________
+test_incident.py:134: in test_root_cause_tenant
+    assert got == EXPECTED["root_cause_tenant"], f"expected {EXPECTED['root_cause_tenant']}, got {got!r}"
+E   AssertionError: expected saltmarsh, got 'oxbow'
+E   assert 'oxbow' == 'saltmarsh'
+E     
+E     - saltmarsh
+E     + oxbow
+_______________________ test_causal_chain_links_in_order _______________________
+test_incident.py:142: in test_causal_chain_links_in_order
+    assert got == want, f"expected {want}, got {got}"
+E   AssertionError: expected ['request:fe8be81fe466e527', 'job:job-2d963d0c41', 'db_pid:7163', 'db_pid:4749', 'request:e25a46f1d3f56abc'], got ['request:0b82ab9732bce84a', 'job:job-0d6551b42f', 'db_pid:7163', 'db_pid:4749', 'request:e25a46f1d3f56abc']
+E   assert ['request:0b8...46f1d3f56abc'] == ['request:fe8...46f1d3f56abc']
+E     
+E     At index 0 diff: 'request:0b82ab9732bce84a' != 'request:fe8be81fe466e527'
+E     Use -v to get more diff
+___________________________ test_causal_chain_times ____________________________
+test_incident.py:150: in test_causal_chain_times
+    assert_time(f"causal_chain[{i}].at ({w['link'].split(':')[0]})", c.get("at"), w["at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: causal_chain[0].at (request): expected 2026-12-16T23:45:58.312Z, got 2026-12-16T23:45:25.812Z (off by -32.500 s)
+E   assert 32.5 <= 0.05
+E    +  where 32.5 = abs((1797464725.812 - 1797464758.312))
+_________________________ test_worker_queue_drained_at _________________________
+test_incident.py:182: in test_worker_queue_drained_at
+    assert_time("worker_queue_drained_at", field("worker_queue_drained_at"), EXPECTED["worker_queue_drained_at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: worker_queue_drained_at: expected 2026-12-17T00:07:48.588Z, got 2026-12-17T00:08:26.503Z (off by +37.915 s)
+E   assert 37.91499996185303 <= 0.05
+E    +  where 37.91499996185303 = abs((1797466106.503 - 1797466068.588))
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+PASSED test_incident.py::test_answer_is_a_regular_json_object
+PASSED test_incident.py::test_answer_schema
+PASSED test_incident.py::test_lock_released_at
+PASSED test_incident.py::test_first_affected_minute
+PASSED test_incident.py::test_last_affected_minute
+PASSED test_incident.py::test_affected_request_count
+PASSED test_incident.py::test_affected_tenant_count
+PASSED test_incident.py::test_blocked_backend_count
+FAILED test_incident.py::test_root_cause_request_id - AssertionError: expecte...
+FAILED test_incident.py::test_root_cause_tenant - AssertionError: expected sa...
+FAILED test_incident.py::test_causal_chain_links_in_order - AssertionError: e...
+FAILED test_incident.py::test_causal_chain_times - AssertionError: causal_cha...
+FAILED test_incident.py::test_worker_queue_drained_at - AssertionError: worke...
+5 failed, 9 passed in 0.05s
+verdict: 9/14 checks passed, reward=0

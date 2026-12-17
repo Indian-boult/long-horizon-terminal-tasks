@@ -1,0 +1,24 @@
+{
+  "batch": "batch-0002",
+  "exported_at": "2026-10-31T23:30:00Z",
+  "files": [
+    {
+      "file": "cactusride_rides.csv",
+      "operator": "cactusride",
+      "encoding": "windows-1252",
+      "rows": 52
+    },
+    {
+      "file": "northloop_rides.csv",
+      "operator": "northloop",
+      "encoding": "utf-8",
+      "rows": 45
+    },
+    {
+      "file": "riverline_rides.csv",
+      "operator": "riverline",
+      "encoding": "utf-8",
+      "rows": 57
+    }
+  ]
+}

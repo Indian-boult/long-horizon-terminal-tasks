@@ -1,0 +1,33 @@
+{
+  "root_cause_request_id": "c5559a78b8c3fa3e",
+  "root_cause_tenant": "kestrel",
+  "causal_chain": [
+    {
+      "link": "request:c5559a78b8c3fa3e",
+      "at": "2026-12-16T23:46:00.000Z"
+    },
+    {
+      "link": "job:unknown",
+      "at": "2026-12-16T23:46:00.000Z"
+    },
+    {
+      "link": "db_pid:5528",
+      "at": "2026-12-16T23:46:00.000Z"
+    },
+    {
+      "link": "db_pid:5528",
+      "at": "2026-12-16T23:46:01.000Z"
+    },
+    {
+      "link": "request:c5559a78b8c3fa3e",
+      "at": "2026-12-16T23:46:01.000Z"
+    }
+  ],
+  "lock_released_at": "2026-12-17T00:07:00.000Z",
+  "first_affected_minute": "2026-12-16T23:46Z",
+  "last_affected_minute": "2026-12-17T00:07Z",
+  "affected_request_count": 500,
+  "affected_tenant_count": 50,
+  "worker_queue_drained_at": "2026-12-17T00:08:00.000Z",
+  "blocked_backend_count": 20
+}

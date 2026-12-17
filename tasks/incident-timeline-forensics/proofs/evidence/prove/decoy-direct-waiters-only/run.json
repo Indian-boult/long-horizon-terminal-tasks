@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: counts only sessions whose lock-wait DETAIL names the root backend, missing those queued behind another waiter (tuple-lock waits).",
+  "duration_sec": 40.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-direct-waiters-only",
+  "source": "proofs/decoys/direct-waiters-only.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

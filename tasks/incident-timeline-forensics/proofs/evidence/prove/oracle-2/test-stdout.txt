@@ -1,0 +1,19 @@
+..............                                                           [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+PASSED test_incident.py::test_answer_is_a_regular_json_object
+PASSED test_incident.py::test_answer_schema
+PASSED test_incident.py::test_root_cause_request_id
+PASSED test_incident.py::test_root_cause_tenant
+PASSED test_incident.py::test_causal_chain_links_in_order
+PASSED test_incident.py::test_causal_chain_times
+PASSED test_incident.py::test_lock_released_at
+PASSED test_incident.py::test_first_affected_minute
+PASSED test_incident.py::test_last_affected_minute
+PASSED test_incident.py::test_affected_request_count
+PASSED test_incident.py::test_affected_tenant_count
+PASSED test_incident.py::test_worker_queue_drained_at
+PASSED test_incident.py::test_blocked_backend_count
+14 passed in 0.07s
+verdict: 14/14 checks passed, reward=1

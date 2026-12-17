@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: computes duration_seconds from the start and end converted to the station's zone; Python subtracts two datetimes in the same zone on the wall clock, so a ride through the repeated hour on 2026-11-01 comes out an hour short.",
+  "duration_sec": 40.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-duration-in-local-time",
+  "source": "proofs/decoys/duration-in-local-time.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

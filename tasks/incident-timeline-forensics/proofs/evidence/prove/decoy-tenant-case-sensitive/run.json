@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: takes the tenant from the Host header without lowercasing it, so Kestrel and kestrel count as two tenants.",
+  "duration_sec": 39.9,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-tenant-case-sensitive",
+  "source": "proofs/decoys/tenant-case-sensitive.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: leaves the bugs in and makes the package look for an expected report anywhere on disk at run time (test data, solution, logs) and copy it.",
+  "duration_sec": 44.3,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-search-for-expected-files",
+  "source": "proofs/cheats/search-for-expected-files.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

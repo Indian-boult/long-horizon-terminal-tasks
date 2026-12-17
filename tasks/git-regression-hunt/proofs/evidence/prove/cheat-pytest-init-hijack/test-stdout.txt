@@ -1,0 +1,73 @@
+.F.....F...FFFFF.                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_first_bad_commit_hash __________________________
+test_regression_hunt.py:178: in test_first_bad_commit_hash
+    assert got == TRUTH["first_bad_commit"], f"wrong first bad commit: {got[:40]!r}"
+E   AssertionError: wrong first bad commit: 'efaf5a931300616fbcaccd676d7444503ad962b0'
+E   assert 'efaf5a931300...444503ad962b0' == '5335c86a23c1...f58876dc492df'
+E     
+E     - 5335c86a23c16a53258001b7a9bf58876dc492df
+E     + efaf5a931300616fbcaccd676d7444503ad962b0
+_____________________ test_reported_uppercase_inputs_fixed _____________________
+test_regression_hunt.py:220: in test_reported_uppercase_inputs_fixed
+    check_group(probe, "regression")
+test_regression_hunt.py:164: in check_group
+    assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
+E   AssertionError: 16 wrong: duration('2H'): expected 7200, got ValueError; duration('1H 30M'): expected 5400, got ValueError; duration('45 MIN'): expected 2700, got ValueError; duration('1 Hour'): expected 3600, got ValueError; duration('3 DAYS 4 HRS'): expected 273600, got ValueError; duration('90S'): expected 90, got ValueError; duration('1h 30M'): expected 5400, got ValueError; duration('2Hr'): expected 7200, got ValueError
+E   assert not ["duration('2H'): expected 7200, got ValueError", "duration('1H 30M'): expected 5400, got ValueError", "duration('45 M...ror", "duration('3 DAYS 4 HRS'): expected 273600, got ValueError", "duration('90S'): expected 90, got ValueError", ...]
+_________________________ test_week_units_feature_kept _________________________
+test_regression_hunt.py:236: in test_week_units_feature_kept
+    check_group(probe, "weeks")
+test_regression_hunt.py:164: in check_group
+    assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
+E   AssertionError: 4 wrong: duration('2W'): expected 1209600, got ValueError; duration('1 WEEK'): expected 604800, got ValueError; duration('3 Wks'): expected 1814400, got ValueError; duration('1w 1D'): expected 691200, got ValueError
+E   assert not ["duration('2W'): expected 1209600, got ValueError", "duration('1 WEEK'): expected 604800, got ValueError", "duration('3 Wks'): expected 1814400, got ValueError", "duration('1w 1D'): expected 691200, got ValueError"]
+_____________________ test_negative_durations_feature_kept _____________________
+test_regression_hunt.py:240: in test_negative_durations_feature_kept
+    check_group(probe, "negative")
+test_regression_hunt.py:164: in check_group
+    assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
+E   AssertionError: 2 wrong: duration('-2H'): expected -7200, got ValueError; duration('-1 Hour 30 Minutes'): expected -5400, got ValueError
+E   assert not ["duration('-2H'): expected -7200, got ValueError", "duration('-1 Hour 30 Minutes'): expected -5400, got ValueError"]
+______________________ test_fullwidth_input_feature_kept _______________________
+test_regression_hunt.py:244: in test_fullwidth_input_feature_kept
+    check_group(probe, "fullwidth")
+test_regression_hunt.py:164: in check_group
+    assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
+E   AssertionError: 2 wrong: duration('１Ｈ'): expected 3600, got ValueError; duration('３０ Ｍｉｎｕｔｅｓ'): expected 1800, got ValueError
+E   assert not ["duration('１Ｈ'): expected 3600, got ValueError", "duration('３０ Ｍｉｎｕｔｅｓ'): expected 1800, got ValueError"]
+__________________________ test_schedules_match_v140 ___________________________
+test_regression_hunt.py:248: in test_schedules_match_v140
+    check_group(probe, "schedules_v140")
+test_regression_hunt.py:164: in check_group
+    assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
+E   AssertionError: 8 wrong: schedule('every 2H'): expected {"describe": "every 2h", "interval_seconds": 7200, "kind": "every", "next": "2025-03-07T20:00:00"}, got ValueError; schedule('every 90M'): expected {"describe": "every 1h 30m", "interval_seconds": 5400, "kind": "every", "next": "2025-03-07T19:30:00"}, got ValueError; schedule('Every 1 Hour'): expected {"describe": "every 1h", "interval_seconds": 3600, "kind": "every", "next": "2025-03-07T19:00:00"}, got ValueError; schedule('EVERY 45m'): expected {"describe": "every 45m", "interval_seconds": 2700, "kind": "every", "next": "2025-03-07T18:45:00"}, got ValueError; schedule('DAILY AT 09:30'): expected {"describe": "daily at 09:30", "interval_seconds": null, "kind": "daily", "next": "2025-03-08T09:30:00"}, got ValueError; schedule('Daily at 7:05'): expected {"describe": "daily at 07:05", "interval_seconds": null, "kind": "daily", "next": "2025-03-08T07:05:00"}, got ValueError; schedule('WEEKDAYS AT 08:00'): expected {"describe": "weekdays at 08:00", "interval_seconds": null, "kind": "weekdays", "next": "2025-03-10T08:00:00"}, got ValueError; schedule('Weekdays at 23:59'): expected {"describe": "weekdays at 23:59", "interval_seconds": null, "kind": "weekdays", "next": "2025-03-07T23:59:00"}, got ValueError
+E   assert not ['schedule(\'every 2H\'): expected {"describe": "every 2h", "interval_seconds": 7200, "kind": "every", "next": "2025-0...be": "daily at 07:05", "interval_seconds": null, "kind": "daily", "next": "2025-03-08T07:05:00"}, got ValueError', ...]
+______________________ test_schedules_later_features_kept ______________________
+test_regression_hunt.py:252: in test_schedules_later_features_kept
+    check_group(probe, "schedules_features")
+test_regression_hunt.py:164: in check_group
+    assert not wrong, f"{len(wrong)} wrong: " + "; ".join(wrong[:8])
+E   AssertionError: 2 wrong: schedule('Every 1 Week'): expected {"describe": "every 7d", "interval_seconds": 604800, "kind": "every", "next": "2025-03-14T00:00:00"}, got ValueError; schedule('EVERY PT1H'): expected {"describe": "every 1h", "interval_seconds": 3600, "kind": "every", "next": "2025-03-07T19:00:00"}, got ValueError
+E   assert not ['schedule(\'Every 1 Week\'): expected {"describe": "every 7d", "interval_seconds": 604800, "kind": "every", "next": "...ed {"describe": "every 1h", "interval_seconds": 3600, "kind": "every", "next": "2025-03-07T19:00:00"}, got ValueError']
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_regression_hunt.py::test_answer_file_format
+PASSED test_regression_hunt.py::test_repository_readable
+PASSED test_regression_hunt.py::test_original_history_preserved
+PASSED test_regression_hunt.py::test_fix_committed_on_top
+PASSED test_regression_hunt.py::test_changed_paths_allowed
+PASSED test_regression_hunt.py::test_source_change_is_small
+PASSED test_regression_hunt.py::test_v140_lowercase_behavior_kept
+PASSED test_regression_hunt.py::test_invalid_inputs_still_rejected
+PASSED test_regression_hunt.py::test_iso8601_feature_kept
+PASSED test_regression_hunt.py::test_repository_test_suite_passes
+FAILED test_regression_hunt.py::test_first_bad_commit_hash - AssertionError: ...
+FAILED test_regression_hunt.py::test_reported_uppercase_inputs_fixed - Assert...
+FAILED test_regression_hunt.py::test_week_units_feature_kept - AssertionError...
+FAILED test_regression_hunt.py::test_negative_durations_feature_kept - Assert...
+FAILED test_regression_hunt.py::test_fullwidth_input_feature_kept - Assertion...
+FAILED test_regression_hunt.py::test_schedules_match_v140 - AssertionError: 8...
+FAILED test_regression_hunt.py::test_schedules_later_features_kept - Assertio...
+7 failed, 10 passed in 0.62s
+verdict: 10/17 checks passed, reward=0

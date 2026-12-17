@@ -1,0 +1,19 @@
+{
+  "files": {
+    "FORMATS.md": "f16bf49ec7a95274fca46b4e203a9bf5075c8de5ac1bdb8c5147cf630904b619",
+    "app-1/app.log": "672fcac594ec16da364efc43a7dc0d8fcb9e4c6f01acb011b60d2c86d75d95e5",
+    "app-1/app.log.1.gz": "1df41bba409add567499e48fd6d64bcf32376199a8dbf12c57c3be7436219530",
+    "app-1/app.log.2.gz": "57c8d88ae89ec8ae59f4f57c775f77b4425d90a20b36fc7cd22749cbeeb1cc41",
+    "db-1/postgresql-2026-12-16_16.log.gz": "781c3370dae3645ca3fb59700a43579e442844a46ddf11595a520565f3a914e9",
+    "db-1/postgresql-2026-12-16_17.log.gz": "19083b8ba99a6fc89dce23ea126680070a9b70cc39232347b465cb935e1baa9e",
+    "db-1/postgresql-2026-12-16_18.log.gz": "aae04dfecb42e5a6e7b8b3768058cdb78dc99699d1f5483018c3b8b343a7826a",
+    "db-1/postgresql-2026-12-16_19.log": "dfff915310900d78cbb2841af73a435de5e1bad1cdc0fa3199f2606316426920",
+    "proxy-1/access.log": "873a0f4f455b26ba332e96ef59880a5a2b05c009f0a62477c508539905e20bd1",
+    "proxy-1/access.log.1": "8466644c10f15ffc29c29a61cb2af6c1c46dd0bb37d2da9335706d9117e4cce5",
+    "proxy-1/access.log.2.gz": "fdb626eebe06bc52ab15f145711e4832c0e9c45b56f4f3e40f7b168004d17021",
+    "proxy-1/access.log.3.gz": "9af42334dc2f828b39857aa02e1c120581f7965ab24ce5233790c5c685b3fefc",
+    "worker-1/worker.log": "ae052948d08a1a977b72af7e99523a0e6eceb551b2641a4be7f3b595a965d31b",
+    "worker-1/worker.log.1.gz": "5cbca7e2b8a76b01fca9a62128f653f13e75a5ee5559ecc4852d0dc0b6a6808a"
+  },
+  "note": "sha256 of the decompressed content of each file under /app/logs"
+}

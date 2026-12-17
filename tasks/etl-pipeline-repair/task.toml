@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = ["/app/etl"]
+
+[task]
+name = "lhtt/etl-pipeline-repair"
+version = "2.0.0"
+description = "Fix ten defects in four interacting areas (declared encodings, time zones and offsets, operator-scoped ids stored as delivered, revision-ordered corrections and cancellations) in a Python + SQLite ETL so it follows its data contract on visible and hidden inputs."
+authors = [{ name = "Indian-boult" }]
+keywords = ["long-horizon", "debugging", "etl", "sqlite", "data-engineering", "time-zones"]
+
+[metadata]
+difficulty = "hard"
+category = "data-engineering"
+tags = ["python", "sqlite", "sqlite-type-affinity", "csv", "encoding", "time-zones", "dst", "deduplication", "late-arriving-data", "hidden-inputs"]
+expert_time_estimate_min = 120
+junior_time_estimate_min = 360
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

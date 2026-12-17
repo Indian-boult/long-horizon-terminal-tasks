@@ -1,0 +1,150 @@
+.FFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_____________________ test_answer_is_a_regular_json_object _____________________
+test_incident.py:52: in answer
+    st = os.lstat(ANSWER)
+         ^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/app/answer/incident.json'
+
+During handling of the above exception, another exception occurred:
+test_incident.py:104: in test_answer_is_a_regular_json_object
+    assert isinstance(answer(), dict)
+                      ^^^^^^^^
+test_incident.py:62: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+______________________________ test_answer_schema ______________________________
+test_incident.py:108: in test_answer_schema
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+__________________________ test_root_cause_request_id __________________________
+test_incident.py:128: in test_root_cause_request_id
+    got = field("root_cause_request_id")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+____________________________ test_root_cause_tenant ____________________________
+test_incident.py:133: in test_root_cause_tenant
+    got = field("root_cause_tenant")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+_______________________ test_causal_chain_links_in_order _______________________
+test_incident.py:138: in test_causal_chain_links_in_order
+    chain = field("causal_chain")
+            ^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+___________________________ test_causal_chain_times ____________________________
+test_incident.py:146: in test_causal_chain_times
+    chain = field("causal_chain")
+            ^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+____________________________ test_lock_released_at _____________________________
+test_incident.py:154: in test_lock_released_at
+    assert_time("lock_released_at", field("lock_released_at"), EXPECTED["lock_released_at"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+__________________________ test_first_affected_minute __________________________
+test_incident.py:159: in test_first_affected_minute
+    got = field("first_affected_minute")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+__________________________ test_last_affected_minute ___________________________
+test_incident.py:164: in test_last_affected_minute
+    got = field("last_affected_minute")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+_________________________ test_affected_request_count __________________________
+test_incident.py:169: in test_affected_request_count
+    got = field("affected_request_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+__________________________ test_affected_tenant_count __________________________
+test_incident.py:175: in test_affected_tenant_count
+    got = field("affected_tenant_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+_________________________ test_worker_queue_drained_at _________________________
+test_incident.py:182: in test_worker_queue_drained_at
+    assert_time("worker_queue_drained_at", field("worker_queue_drained_at"), EXPECTED["worker_queue_drained_at"])
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+__________________________ test_blocked_backend_count __________________________
+test_incident.py:187: in test_blocked_backend_count
+    got = field("blocked_backend_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:71: in field
+    a = answer()
+        ^^^^^^^^
+test_incident.py:48: in answer
+    raise AssertionError(_cache["error"])
+E   AssertionError: missing /app/answer/incident.json
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+FAILED test_incident.py::test_answer_is_a_regular_json_object - AssertionErro...
+FAILED test_incident.py::test_answer_schema - AssertionError: missing /app/an...
+FAILED test_incident.py::test_root_cause_request_id - AssertionError: missing...
+FAILED test_incident.py::test_root_cause_tenant - AssertionError: missing /ap...
+FAILED test_incident.py::test_causal_chain_links_in_order - AssertionError: m...
+FAILED test_incident.py::test_causal_chain_times - AssertionError: missing /a...
+FAILED test_incident.py::test_lock_released_at - AssertionError: missing /app...
+FAILED test_incident.py::test_first_affected_minute - AssertionError: missing...
+FAILED test_incident.py::test_last_affected_minute - AssertionError: missing ...
+FAILED test_incident.py::test_affected_request_count - AssertionError: missin...
+FAILED test_incident.py::test_affected_tenant_count - AssertionError: missing...
+FAILED test_incident.py::test_worker_queue_drained_at - AssertionError: missi...
+FAILED test_incident.py::test_blocked_backend_count - AssertionError: missing...
+13 failed, 1 passed in 0.08s
+verdict: 1/14 checks passed, reward=0

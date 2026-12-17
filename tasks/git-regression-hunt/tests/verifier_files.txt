@@ -1,0 +1,3 @@
+# Files copied into the fresh verifier run folder (see test.sh). One name per line.
+# probe.py is not imported; the tests copy it from /tests for the sandboxed run.
+test_regression_hunt.py

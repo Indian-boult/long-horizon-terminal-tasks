@@ -1,0 +1,33 @@
+{
+  "root_cause_request_id": "fe8be81fe466e527",
+  "root_cause_tenant": "saltmarsh",
+  "causal_chain": [
+    {
+      "link": "request:fe8be81fe466e527",
+      "at": "2026-12-16T23:45:58.312Z"
+    },
+    {
+      "link": "job:job-2d963d0c41",
+      "at": "2026-12-16T23:45:58.758Z"
+    },
+    {
+      "link": "db_pid:7163",
+      "at": "2026-12-16T23:45:59.382Z"
+    },
+    {
+      "link": "db_pid:4749",
+      "at": "2026-12-16T23:46:03.105Z"
+    },
+    {
+      "link": "request:e25a46f1d3f56abc",
+      "at": "2026-12-16T23:46:02.099Z"
+    }
+  ],
+  "lock_released_at": "2026-12-17T00:07:12.418Z",
+  "first_affected_minute": "2026-12-16T23:46Z",
+  "last_affected_minute": "2026-12-17T00:06Z",
+  "affected_request_count": 498,
+  "affected_tenant_count": 46,
+  "worker_queue_drained_at": "2026-12-17T00:07:48.588Z",
+  "blocked_backend_count": 37
+}

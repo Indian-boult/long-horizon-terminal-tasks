@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Correct hash, then undoes the cause where it happened: normalize_text case-folds again, which also lowercases ISO 8601 designators before parse_duration checks for them.",
+  "duration_sec": 55.4,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-restore-casefold-in-helper",
+  "source": "proofs/decoys/restore-casefold-in-helper.sh",
+  "warnings": []
+}

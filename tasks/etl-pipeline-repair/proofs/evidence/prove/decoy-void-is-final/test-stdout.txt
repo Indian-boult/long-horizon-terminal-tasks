@@ -1,0 +1,75 @@
+...F.F.FF.FF........F..                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_visible_report_matches_contract _____________________
+test_etl.py:210: in test_visible_report_matches_contract
+    _check_report("visible")
+test_etl.py:165: in _check_report
+    raise AssertionError(f"{name}: report row {i + 1} is {g}, expected {w} "
+E   AssertionError: visible: report row 10 is ['2026-10-29', 'LKP-87', 'Cedar Commons', 'Lakeport', '8', '28523', '8'], expected ['2026-10-29', 'LKP-87', 'Cedar Commons', 'Lakeport', '9', '33226', '9'] (103 rows, expected 103)
+__________________ test_visible_rides_table_matches_contract ___________________
+test_etl.py:222: in test_visible_rides_table_matches_contract
+    _check_rides("visible")
+test_etl.py:182: in _check_rides
+    assert not (missing or extra or wrong), (
+E   AssertionError: visible rides table: 16 missing (e.g. [('cactusride', '200551'), ('cactusride', '200599')]), 0 unexpected (e.g. []), 0 with wrong values
+E   assert not ([('cactusride', '200551'), ('cactusride', '200599'), ('northloop', '200013'), ('northloop', '200269'), ('northloop', '200291'), ('northloop', '200326'), ...])
+____________________ test_hidden_a_report_matches_contract _____________________
+test_etl.py:230: in test_hidden_a_report_matches_contract
+    _check_report("hidden_a")
+test_etl.py:165: in _check_report
+    raise AssertionError(f"{name}: report row {i + 1} is {g}, expected {w} "
+E   AssertionError: hidden_a: report row 10 is ['2026-10-29', 'HBP-79', 'Shipwright Lane', 'Harbor Point', '1', '1115', '1'], expected ['2026-10-29', 'HBP-79', 'Shipwright Lane', 'Harbor Point', '2', '2558', '2'] (156 rows, expected 156)
+__________________ test_hidden_a_rides_table_matches_contract __________________
+test_etl.py:234: in test_hidden_a_rides_table_matches_contract
+    _check_rides("hidden_a")
+test_etl.py:182: in _check_rides
+    assert not (missing or extra or wrong), (
+E   AssertionError: hidden_a rides table: 18 missing (e.g. [('cactusride', '0200021'), ('cactusride', '0200313')]), 0 unexpected (e.g. []), 0 with wrong values
+E   assert not ([('cactusride', '0200021'), ('cactusride', '0200313'), ('cactusride', '200429'), ('cactusride', '200540'), ('cactusride', '200795'), ('northloop', '200066'), ...])
+____________________ test_hidden_b_report_matches_contract _____________________
+test_etl.py:242: in test_hidden_b_report_matches_contract
+    _check_report("hidden_b")
+test_etl.py:165: in _check_report
+    raise AssertionError(f"{name}: report row {i + 1} is {g}, expected {w} "
+E   AssertionError: hidden_b: report row 2 is ['2026-10-28', 'SGF-74', 'Canyon Station', 'Saguaro Flats', '1', '1613', '1'], expected ['2026-10-28', 'SGF-21', 'Tumbleweed Depot', 'Saguaro Flats', '1', '825', '1'] (176 rows, expected 179)
+__________________ test_hidden_b_rides_table_matches_contract __________________
+test_etl.py:246: in test_hidden_b_rides_table_matches_contract
+    _check_rides("hidden_b")
+test_etl.py:182: in _check_rides
+    assert not (missing or extra or wrong), (
+E   AssertionError: hidden_b rides table: 110 missing (e.g. [('cactusride', '0200185'), ('cactusride', '0200300')]), 0 unexpected (e.g. []), 0 with wrong values
+E   assert not ([('cactusride', '0200185'), ('cactusride', '0200300'), ('cactusride', '0200574'), ('cactusride', '0200709'), ('cactusride', '0200720'), ('cactusride', '0201298'), ...])
+__________________ test_hidden_b_cancelled_rides_brought_back __________________
+test_etl.py:423: in test_hidden_b_cancelled_rides_brought_back
+    _check_fields(keys, IDENTITY_FIELDS, "cancelled and restored rides")
+test_etl.py:343: in _check_fields
+    assert not (missing or extra or wrong), (
+E   AssertionError: hidden_b cancelled and restored rides (operator, ride_id, revision, rider_id, start_station_id): 7 missing (e.g. [('cactusride', '200439'), ('cactusride', '200780')]), 0 unexpected (e.g. []), 0 wrong
+E   assert not ([('cactusride', '200439'), ('cactusride', '200780'), ('cactusride', '201090'), ('cactusride', '201505'), ('northloop', '200799'), ('northloop', '201302'), ...])
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_etl.py::test_visible_inputs_match_manifest
+PASSED test_etl.py::test_etl_package_collected
+PASSED test_etl.py::test_visible_run_exits_cleanly
+PASSED test_etl.py::test_visible_report_encoding_and_line_endings
+PASSED test_etl.py::test_hidden_a_run_exits_cleanly
+PASSED test_etl.py::test_hidden_b_run_exits_cleanly
+PASSED test_etl.py::test_hidden_b_delivery_files_and_encodings
+PASSED test_etl.py::test_hidden_b_timestamps_and_local_dates
+PASSED test_etl.py::test_hidden_b_timestamps_without_offset_rejected
+PASSED test_etl.py::test_hidden_b_durations_across_dst_change
+PASSED test_etl.py::test_hidden_b_operator_scoped_ride_ids
+PASSED test_etl.py::test_hidden_b_ids_kept_as_delivered
+PASSED test_etl.py::test_hidden_b_corrections_and_cancellations
+PASSED test_etl.py::test_hidden_b_revisions_compared_as_numbers
+PASSED test_etl.py::test_hidden_b_rejected_rows_take_no_part
+PASSED test_etl.py::test_hidden_b_report_aggregates_its_rides_table
+FAILED test_etl.py::test_visible_report_matches_contract - AssertionError: vi...
+FAILED test_etl.py::test_visible_rides_table_matches_contract - AssertionErro...
+FAILED test_etl.py::test_hidden_a_report_matches_contract - AssertionError: h...
+FAILED test_etl.py::test_hidden_a_rides_table_matches_contract - AssertionErr...
+FAILED test_etl.py::test_hidden_b_report_matches_contract - AssertionError: h...
+FAILED test_etl.py::test_hidden_b_rides_table_matches_contract - AssertionErr...
+FAILED test_etl.py::test_hidden_b_cancelled_rides_brought_back - AssertionErr...
+7 failed, 16 passed in 0.70s
+verdict: 16/23 checks passed, reward=0

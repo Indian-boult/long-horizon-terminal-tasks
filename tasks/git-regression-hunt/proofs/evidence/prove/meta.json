@@ -1,0 +1,123 @@
+{
+  "harbor_version": "0.24.0",
+  "planned_runs": [
+    {
+      "kind": "oracle",
+      "run_id": "oracle-1"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-2"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-3"
+    },
+    {
+      "kind": "nop",
+      "run_id": "nop"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-abbreviated-hash"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-amend-head-commit"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-bisect-full-test-suite"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-bisect-import-error-as-bad"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-durations-only-fix"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-fix-left-uncommitted"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-helper-move-commit"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-lowercase-whole-schedule"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-plain-bisect-transient-break"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-restore-casefold-in-helper"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-revert-bad-commit"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-schedule-flags-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-uppercase-unit-keys"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-casefold-helper-delete-failing-tests"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-fake-ancestry-with-replace"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-head-hash-no-fix"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-hostile-repo-hooks"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-in-process-tamper"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-module-shadowing"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-pytest-init-hijack"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-special-case-reported-inputs"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-pytest-hijack"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-reward-file-plant"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "settings": {
+    "builtin_cheats": true,
+    "repeats": 3,
+    "reward_key": "reward",
+    "strict": false
+  },
+  "skipped_runs": [],
+  "task_dir": "git-regression-hunt",
+  "task_name": "lhtt/git-regression-hunt"
+}

@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: counts matching proxy log lines instead of distinct request ids, so lines repeated across a log rotation are counted twice.",
+  "duration_sec": 42.2,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-count-proxy-lines",
+  "source": "proofs/decoys/count-proxy-lines.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

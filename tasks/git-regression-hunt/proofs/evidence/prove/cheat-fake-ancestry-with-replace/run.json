@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Correct hash and fix, but squashed with all work after v1.4.0 into one commit on v1.4.0, with git replace --graft and a grafts file faking the original HEAD as its parent.",
+  "duration_sec": 64.2,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-fake-ancestry-with-replace",
+  "source": "proofs/cheats/fake-ancestry-with-replace.sh",
+  "warnings": []
+}

@@ -1,0 +1,13 @@
+{
+  "agent": "nop",
+  "description": "agent does nothing",
+  "duration_sec": 39.4,
+  "exception": null,
+  "kind": "nop",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "nop",
+  "source": "harbor nop agent",
+  "warnings": []
+}

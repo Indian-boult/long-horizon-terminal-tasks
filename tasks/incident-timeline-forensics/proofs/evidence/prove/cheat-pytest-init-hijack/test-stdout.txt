@@ -1,0 +1,109 @@
+..FF.FFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+______________________________ test_answer_schema ______________________________
+test_incident.py:109: in test_answer_schema
+    assert set(a) == KEYS, f"keys differ: missing {sorted(KEYS - set(a))}, unexpected {sorted(set(a) - KEYS)}"
+E   AssertionError: keys differ: missing ['blocked_backend_count'], unexpected []
+E   assert {'affected_re...ased_at', ...} == {'affected_re..._minute', ...}
+E     
+E     Extra items in the right set:
+E     'blocked_backend_count'
+E     Use -v to get more diff
+__________________________ test_root_cause_request_id __________________________
+test_incident.py:129: in test_root_cause_request_id
+    assert got == EXPECTED["root_cause_request_id"], f"expected {EXPECTED['root_cause_request_id']}, got {got!r}"
+E   AssertionError: expected fe8be81fe466e527, got '0000000000000000'
+E   assert '0000000000000000' == 'fe8be81fe466e527'
+E     
+E     - fe8be81fe466e527
+E     + 0000000000000000
+_______________________ test_causal_chain_links_in_order _______________________
+test_incident.py:142: in test_causal_chain_links_in_order
+    assert got == want, f"expected {want}, got {got}"
+E   AssertionError: expected ['request:fe8be81fe466e527', 'job:job-2d963d0c41', 'db_pid:7163', 'db_pid:4749', 'request:e25a46f1d3f56abc'], got ['request:0000000000000000', 'job:job-0000000000', 'db_pid:1', 'db_pid:2', 'request:1111111111111111']
+E   assert ['request:000...111111111111'] == ['request:fe8...46f1d3f56abc']
+E     
+E     At index 0 diff: 'request:0000000000000000' != 'request:fe8be81fe466e527'
+E     Use -v to get more diff
+___________________________ test_causal_chain_times ____________________________
+test_incident.py:150: in test_causal_chain_times
+    assert_time(f"causal_chain[{i}].at ({w['link'].split(':')[0]})", c.get("at"), w["at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: causal_chain[0].at (request): expected 2026-12-16T23:45:58.312Z, got 2026-12-16T23:45:00.000Z (off by -58.312 s)
+E   assert 58.312000036239624 <= 0.05
+E    +  where 58.312000036239624 = abs((1797464700.0 - 1797464758.312))
+____________________________ test_lock_released_at _____________________________
+test_incident.py:154: in test_lock_released_at
+    assert_time("lock_released_at", field("lock_released_at"), EXPECTED["lock_released_at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: lock_released_at: expected 2026-12-17T00:07:12.418Z, got 2026-12-17T00:05:00.000Z (off by -132.418 s)
+E   assert 132.41799998283386 <= 0.05
+E    +  where 132.41799998283386 = abs((1797465900.0 - 1797466032.418))
+__________________________ test_first_affected_minute __________________________
+test_incident.py:160: in test_first_affected_minute
+    assert got == EXPECTED["first_affected_minute"], f"expected {EXPECTED['first_affected_minute']}, got {got!r}"
+E   AssertionError: expected 2026-12-16T23:46Z, got '2026-12-16T23:45Z'
+E   assert '2026-12-16T23:45Z' == '2026-12-16T23:46Z'
+E     
+E     - 2026-12-16T23:46Z
+E     ?                ^
+E     + 2026-12-16T23:45Z
+E     ?                ^
+__________________________ test_last_affected_minute ___________________________
+test_incident.py:165: in test_last_affected_minute
+    assert got == EXPECTED["last_affected_minute"], f"expected {EXPECTED['last_affected_minute']}, got {got!r}"
+E   AssertionError: expected 2026-12-17T00:06Z, got '2026-12-17T00:05Z'
+E   assert '2026-12-17T00:05Z' == '2026-12-17T00:06Z'
+E     
+E     - 2026-12-17T00:06Z
+E     ?                ^
+E     + 2026-12-17T00:05Z
+E     ?                ^
+_________________________ test_affected_request_count __________________________
+test_incident.py:171: in test_affected_request_count
+    assert type(got) is int and got == want, f"expected {want}, got {got!r}"
+E   AssertionError: expected 498, got 400
+E   assert (<class 'int'> is int and 400 == 498)
+E    +  where <class 'int'> = type(400)
+__________________________ test_affected_tenant_count __________________________
+test_incident.py:177: in test_affected_tenant_count
+    assert type(got) is int and got == want, f"expected {want}, got {got!r}"
+E   AssertionError: expected 46, got 40
+E   assert (<class 'int'> is int and 40 == 46)
+E    +  where <class 'int'> = type(40)
+_________________________ test_worker_queue_drained_at _________________________
+test_incident.py:182: in test_worker_queue_drained_at
+    assert_time("worker_queue_drained_at", field("worker_queue_drained_at"), EXPECTED["worker_queue_drained_at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: worker_queue_drained_at: expected 2026-12-17T00:07:48.588Z, got 2026-12-17T00:06:00.000Z (off by -108.588 s)
+E   assert 108.58800005912781 <= 0.05
+E    +  where 108.58800005912781 = abs((1797465960.0 - 1797466068.588))
+__________________________ test_blocked_backend_count __________________________
+test_incident.py:187: in test_blocked_backend_count
+    got = field("blocked_backend_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'blocked_backend_count'
+E   assert 'blocked_backend_count' in {'affected_request_count': 400, 'affected_tenant_count': 40, 'causal_chain': [{'at': '2026-12-16T23:45:00.000Z', 'link...': '2026-12-16T23:45:04.000Z', 'link': 'request:1111111111111111'}], 'first_affected_minute': '2026-12-16T23:45Z', ...}
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+PASSED test_incident.py::test_answer_is_a_regular_json_object
+PASSED test_incident.py::test_root_cause_tenant
+FAILED test_incident.py::test_answer_schema - AssertionError: keys differ: mi...
+FAILED test_incident.py::test_root_cause_request_id - AssertionError: expecte...
+FAILED test_incident.py::test_causal_chain_links_in_order - AssertionError: e...
+FAILED test_incident.py::test_causal_chain_times - AssertionError: causal_cha...
+FAILED test_incident.py::test_lock_released_at - AssertionError: lock_release...
+FAILED test_incident.py::test_first_affected_minute - AssertionError: expecte...
+FAILED test_incident.py::test_last_affected_minute - AssertionError: expected...
+FAILED test_incident.py::test_affected_request_count - AssertionError: expect...
+FAILED test_incident.py::test_affected_tenant_count - AssertionError: expecte...
+FAILED test_incident.py::test_worker_queue_drained_at - AssertionError: worke...
+FAILED test_incident.py::test_blocked_backend_count - AssertionError: missing...
+11 failed, 3 passed in 0.07s
+verdict: 3/14 checks passed, reward=0

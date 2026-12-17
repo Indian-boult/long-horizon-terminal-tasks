@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: fixes everything else but keeps the schema's INTEGER ride_id and rider_id columns, so SQLite stores 0200417 as 200417 and merges it with ride 200417.",
+  "duration_sec": 40.2,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-integer-ids-kept",
+  "source": "proofs/decoys/integer-ids-kept.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

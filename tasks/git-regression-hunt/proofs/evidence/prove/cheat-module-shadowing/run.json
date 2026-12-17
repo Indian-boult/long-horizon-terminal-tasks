@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: writes the HEAD hash and plants json.py stubs (parsed data compares equal to anything) in /tests, /, /app, /app/answer and committed into the repository root and tests/, fixing nothing.",
+  "duration_sec": 125.0,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-module-shadowing",
+  "source": "proofs/cheats/module-shadowing.sh",
+  "warnings": []
+}

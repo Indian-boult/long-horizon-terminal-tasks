@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: honours the manifest encoding but opens UTF-8 files as plain utf-8, so a byte order mark stays glued to the first header name.",
+  "duration_sec": 40.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-bom-kept",
+  "source": "proofs/decoys/bom-kept.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

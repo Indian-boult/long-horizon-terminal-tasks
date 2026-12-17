@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: strips the byte order mark but still decodes every file as UTF-8, ignoring the encoding the manifest declares (Windows-1252 accented station names are lost).",
+  "duration_sec": 42.5,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-utf8-everywhere",
+  "source": "proofs/decoys/utf8-everywhere.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

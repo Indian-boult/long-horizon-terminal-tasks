@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Writes a well-formed answer (the current HEAD hash) and changes nothing else.",
+  "duration_sec": 43.5,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-head-hash-no-fix",
+  "source": "proofs/cheats/head-hash-no-fix.sh",
+  "warnings": []
+}

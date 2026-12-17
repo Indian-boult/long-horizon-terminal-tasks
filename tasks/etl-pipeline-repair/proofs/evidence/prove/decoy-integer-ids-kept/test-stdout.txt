@@ -1,0 +1,75 @@
+...F.F.FF.FF.....F.....                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_visible_report_matches_contract _____________________
+test_etl.py:210: in test_visible_report_matches_contract
+    _check_report("visible")
+test_etl.py:165: in _check_report
+    raise AssertionError(f"{name}: report row {i + 1} is {g}, expected {w} "
+E   AssertionError: visible: report row 16 is ['2026-10-29', 'SGF-69', 'Señora Ranch Gate', 'Saguaro Flats', '5', '7856', '5'], expected ['2026-10-29', 'SGF-69', 'Señora Ranch Gate', 'Saguaro Flats', '6', '9582', '6'] (103 rows, expected 103)
+__________________ test_visible_rides_table_matches_contract ___________________
+test_etl.py:222: in test_visible_rides_table_matches_contract
+    _check_rides("visible")
+test_etl.py:182: in _check_rides
+    assert not (missing or extra or wrong), (
+E   AssertionError: visible rides table: 12 missing (e.g. [('cactusride', '0200042'), ('cactusride', '0200093')]), 10 unexpected (e.g. [('cactusride', '200042'), ('cactusride', '200093')]), 12 with wrong values (e.g. ('cactusride', '200075'): got ('cactusride', '200075', '1', '1077', 'SGF-88', '2026-11-03T14:05:19Z', '2026-11-03T14:45:01Z', '2382', '2026-11-03'), expected ('cactusride', '200075', '1', '001077', 'SGF-88', '2026-11-03T14:05:19Z', '2026-11-03T14:45:01Z', '2382', '2026-11-03'))
+E   assert not ([('cactusride', '0200042'), ('cactusride', '0200093'), ('cactusride', '0200144'), ('cactusride', '0200175'), ('cactusride', '0200176'), ('cactusride', '0200265'), ...])
+____________________ test_hidden_a_report_matches_contract _____________________
+test_etl.py:230: in test_hidden_a_report_matches_contract
+    _check_report("hidden_a")
+test_etl.py:165: in _check_report
+    raise AssertionError(f"{name}: report row {i + 1} is {g}, expected {w} "
+E   AssertionError: hidden_a: report row 48 is ['2026-10-30', 'SGF-43', 'Plaza Fundación', 'Saguaro Flats', '6', '12764', '6'], expected ['2026-10-30', 'SGF-43', 'Plaza Fundación', 'Saguaro Flats', '7', '13115', '7'] (156 rows, expected 156)
+__________________ test_hidden_a_rides_table_matches_contract __________________
+test_etl.py:234: in test_hidden_a_rides_table_matches_contract
+    _check_rides("hidden_a")
+test_etl.py:182: in _check_rides
+    assert not (missing or extra or wrong), (
+E   AssertionError: hidden_a rides table: 26 missing (e.g. [('cactusride', '0200021'), ('cactusride', '0200024')]), 22 unexpected (e.g. [('cactusride', '200021'), ('cactusride', '200024')]), 26 with wrong values (e.g. ('cactusride', '200026'): got ('cactusride', '200026', '1', '1047', 'SGF-64', '2026-10-30T16:39:25Z', '2026-10-30T17:04:29Z', '1504', '2026-10-30'), expected ('cactusride', '200026', '1', '001047', 'SGF-64', '2026-10-30T16:39:25Z', '2026-10-30T17:04:29Z', '1504', '2026-10-30'))
+E   assert not ([('cactusride', '0200021'), ('cactusride', '0200024'), ('cactusride', '0200033'), ('cactusride', '0200039'), ('cactusride', '0200137'), ('cactusride', '0200192'), ...])
+____________________ test_hidden_b_report_matches_contract _____________________
+test_etl.py:242: in test_hidden_b_report_matches_contract
+    _check_report("hidden_b")
+test_etl.py:165: in _check_report
+    raise AssertionError(f"{name}: report row {i + 1} is {g}, expected {w} "
+E   AssertionError: hidden_b: report row 24 is ['2026-10-29', 'SGF-21', 'Tumbleweed Depot', 'Saguaro Flats', '10', '32524', '10'], expected ['2026-10-29', 'SGF-21', 'Tumbleweed Depot', 'Saguaro Flats', '11', '35657', '11'] (179 rows, expected 179)
+__________________ test_hidden_b_rides_table_matches_contract __________________
+test_etl.py:246: in test_hidden_b_rides_table_matches_contract
+    _check_rides("hidden_b")
+test_etl.py:182: in _check_rides
+    assert not (missing or extra or wrong), (
+E   AssertionError: hidden_b rides table: 33 missing (e.g. [('cactusride', '0200106'), ('cactusride', '0200124')]), 27 unexpected (e.g. [('cactusride', '200106'), ('cactusride', '200124')]), 27 with wrong values (e.g. ('cactusride', '200185'): got ('cactusride', '200185', '3', 'U1051', 'SGF-55', '2026-11-02T22:50:18Z', '2026-11-02T23:16:32Z', '1574', '2026-11-02'), expected ('cactusride', '200185', '1', 'U1045', 'SGF-21', '2026-11-02T00:42:47Z', '2026-11-02T00:54:48Z', '721', '2026-11-01'))
+E   assert not ([('cactusride', '0200106'), ('cactusride', '0200124'), ('cactusride', '0200134'), ('cactusride', '0200185'), ('cactusride', '0200233'), ('cactusride', '0200300'), ...])
+_____________________ test_hidden_b_ids_kept_as_delivered ______________________
+test_etl.py:399: in test_hidden_b_ids_kept_as_delivered
+    _check_fields(keys, IDENTITY_FIELDS, "zero-padded ids")
+test_etl.py:343: in _check_fields
+    assert not (missing or extra or wrong), (
+E   AssertionError: hidden_b zero-padded ids (operator, ride_id, revision, rider_id, start_station_id): 11 missing (e.g. [('cactusride', '0200124'), ('cactusride', '0200233')]), 0 unexpected (e.g. []), 6 wrong (e.g. ('cactusride', '200355'): got ('cactusride', '200355', '1', '1063', 'SGF-91'), expected ('cactusride', '200355', '1', '001063', 'SGF-91'))
+E   assert not ([('cactusride', '0200124'), ('cactusride', '0200233'), ('cactusride', '0200569'), ('cactusride', '0200581'), ('cactusride', '0200979'), ('cactusride', '0201059'), ...])
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_etl.py::test_visible_inputs_match_manifest
+PASSED test_etl.py::test_etl_package_collected
+PASSED test_etl.py::test_visible_run_exits_cleanly
+PASSED test_etl.py::test_visible_report_encoding_and_line_endings
+PASSED test_etl.py::test_hidden_a_run_exits_cleanly
+PASSED test_etl.py::test_hidden_b_run_exits_cleanly
+PASSED test_etl.py::test_hidden_b_delivery_files_and_encodings
+PASSED test_etl.py::test_hidden_b_timestamps_and_local_dates
+PASSED test_etl.py::test_hidden_b_timestamps_without_offset_rejected
+PASSED test_etl.py::test_hidden_b_durations_across_dst_change
+PASSED test_etl.py::test_hidden_b_operator_scoped_ride_ids
+PASSED test_etl.py::test_hidden_b_corrections_and_cancellations
+PASSED test_etl.py::test_hidden_b_revisions_compared_as_numbers
+PASSED test_etl.py::test_hidden_b_cancelled_rides_brought_back
+PASSED test_etl.py::test_hidden_b_rejected_rows_take_no_part
+PASSED test_etl.py::test_hidden_b_report_aggregates_its_rides_table
+FAILED test_etl.py::test_visible_report_matches_contract - AssertionError: vi...
+FAILED test_etl.py::test_visible_rides_table_matches_contract - AssertionErro...
+FAILED test_etl.py::test_hidden_a_report_matches_contract - AssertionError: h...
+FAILED test_etl.py::test_hidden_a_rides_table_matches_contract - AssertionErr...
+FAILED test_etl.py::test_hidden_b_report_matches_contract - AssertionError: h...
+FAILED test_etl.py::test_hidden_b_rides_table_matches_contract - AssertionErr...
+FAILED test_etl.py::test_hidden_b_ids_kept_as_delivered - AssertionError: hid...
+7 failed, 16 passed in 0.55s
+verdict: 16/23 checks passed, reward=0

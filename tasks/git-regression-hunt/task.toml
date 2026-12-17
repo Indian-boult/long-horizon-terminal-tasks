@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = ["/app/answer", "/app/repo"]
+
+[task]
+name = "lhtt/git-regression-hunt"
+version = "2.0.0"
+description = "Find the commit that introduced the regression still present at HEAD in a 200-commit history (past an earlier, undone break and a helper-module rename) and land a minimal two-module fix on top of main without losing later features."
+authors = [{ name = "Indian-boult" }]
+keywords = ["long-horizon", "git", "bisect", "debugging", "regression"]
+
+[metadata]
+difficulty = "hard"
+category = "debugging"
+tags = ["git-bisect", "git-log-follow", "python", "regression", "minimal-fix", "history-preservation"]
+expert_time_estimate_min = 90
+junior_time_estimate_min = 300
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

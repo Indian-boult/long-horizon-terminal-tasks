@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "regression-01",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "2H"
+    },
+    "expected": {
+      "ok": true,
+      "value": 7200
+    }
+  },
+  {
+    "id": "regression-02",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1H 30M"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "regression-03",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "45 MIN"
+    },
+    "expected": {
+      "ok": true,
+      "value": 2700
+    }
+  },
+  {
+    "id": "regression-04",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 Hour"
+    },
+    "expected": {
+      "ok": true,
+      "value": 3600
+    }
+  },
+  {
+    "id": "regression-05",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "3 DAYS 4 HRS"
+    },
+    "expected": {
+      "ok": true,
+      "value": 273600
+    }
+  },
+  {
+    "id": "regression-06",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "90S"
+    },
+    "expected": {
+      "ok": true,
+      "value": 90
+    }
+  },
+  {
+    "id": "regression-07",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h 30M"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "regression-08",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "2Hr"
+    },
+    "expected": {
+      "ok": true,
+      "value": 7200
+    }
+  },
+  {
+    "id": "regression-09",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "10 Seconds"
+    },
+    "expected": {
+      "ok": true,
+      "value": 10
+    }
+  },
+  {
+    "id": "regression-10",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1D2H3M4S"
+    },
+    "expected": {
+      "ok": true,
+      "value": 93784
+    }
+  },
+  {
+    "id": "regression-11",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "  2H  "
+    },
+    "expected": {
+      "ok": true,
+      "value": 7200
+    }
+  },
+  {
+    "id": "regression-12",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1H\t30M"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "regression-13",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "5 Mins 5 Secs"
+    },
+    "expected": {
+      "ok": true,
+      "value": 305
+    }
+  },
+  {
+    "id": "regression-14",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1M"
+    },
+    "expected": {
+      "ok": true,
+      "value": 60
+    }
+  },
+  {
+    "id": "regression-15",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "100S"
+    },
+    "expected": {
+      "ok": true,
+      "value": 100
+    }
+  },
+  {
+    "id": "regression-16",
+    "group": "regression",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "2 HOURS 1 minute"
+    },
+    "expected": {
+      "ok": true,
+      "value": 7260
+    }
+  },
+  {
+    "id": "v140_kept-01",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "2h"
+    },
+    "expected": {
+      "ok": true,
+      "value": 7200
+    }
+  },
+  {
+    "id": "v140_kept-02",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h 30m"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "v140_kept-03",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "45 min"
+    },
+    "expected": {
+      "ok": true,
+      "value": 2700
+    }
+  },
+  {
+    "id": "v140_kept-04",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 hour"
+    },
+    "expected": {
+      "ok": true,
+      "value": 3600
+    }
+  },
+  {
+    "id": "v140_kept-05",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "3 days 4 hrs"
+    },
+    "expected": {
+      "ok": true,
+      "value": 273600
+    }
+  },
+  {
+    "id": "v140_kept-06",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "90s"
+    },
+    "expected": {
+      "ok": true,
+      "value": 90
+    }
+  },
+  {
+    "id": "v140_kept-07",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1d2h3m4s"
+    },
+    "expected": {
+      "ok": true,
+      "value": 93784
+    }
+  },
+  {
+    "id": "v140_kept-08",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": " 15m "
+    },
+    "expected": {
+      "ok": true,
+      "value": 900
+    }
+  },
+  {
+    "id": "v140_kept-09",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h\t30m"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "v140_kept-10",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "59m 59s"
+    },
+    "expected": {
+      "ok": true,
+      "value": 3599
+    }
+  },
+  {
+    "id": "v140_kept-11",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "0s"
+    },
+    "expected": {
+      "ok": true,
+      "value": 0
+    }
+  },
+  {
+    "id": "v140_kept-12",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 day 1 hour 1 minute 1 second"
+    },
+    "expected": {
+      "ok": true,
+      "value": 90061
+    }
+  },
+  {
+    "id": "v140_kept-13",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "30m 1h"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "v140_kept-14",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h 1h"
+    },
+    "expected": {
+      "ok": true,
+      "value": 7200
+    }
+  },
+  {
+    "id": "v140_kept-15",
+    "group": "v140_kept",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff15m"
+    },
+    "expected": {
+      "ok": true,
+      "value": 300
+    }
+  },
+  {
+    "id": "rejections-01",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": ""
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-02",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "   "
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-03",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "abc"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-04",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "5"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-05",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1.5h"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-06",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h x"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-07",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "h1"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-08",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 fortnight"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-09",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h30"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-10",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "--1h"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-11",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "pt1h30m"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-12",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "PT1h30m"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-13",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "Pt1H"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-14",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "P2W"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-15",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 h 30"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-16",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1hh"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-17",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1h!"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-18",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "int",
+      "value": 5400
+    },
+    "expected": {
+      "ok": false,
+      "error": "TypeError"
+    }
+  },
+  {
+    "id": "rejections-19",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "none"
+    },
+    "expected": {
+      "ok": false,
+      "error": "TypeError"
+    }
+  },
+  {
+    "id": "rejections-20",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "bytes",
+      "value": "1h"
+    },
+    "expected": {
+      "ok": false,
+      "error": "TypeError"
+    }
+  },
+  {
+    "id": "rejections-21",
+    "group": "rejections",
+    "call": "duration",
+    "arg": {
+      "kind": "float",
+      "value": 1.5
+    },
+    "expected": {
+      "ok": false,
+      "error": "TypeError"
+    }
+  },
+  {
+    "id": "rejections-22",
+    "group": "rejections",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every pt15m"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-23",
+    "group": "rejections",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "Every Pt15M"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-24",
+    "group": "rejections",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "hourly"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-25",
+    "group": "rejections",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every -5m"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-26",
+    "group": "rejections",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "DAILY AT 25:00"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "rejections-27",
+    "group": "rejections",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every"
+    },
+    "expected": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  },
+  {
+    "id": "iso8601-01",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "PT1H30M"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "iso8601-02",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "P1D"
+    },
+    "expected": {
+      "ok": true,
+      "value": 86400
+    }
+  },
+  {
+    "id": "iso8601-03",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "PT45S"
+    },
+    "expected": {
+      "ok": true,
+      "value": 45
+    }
+  },
+  {
+    "id": "iso8601-04",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "P1DT2H"
+    },
+    "expected": {
+      "ok": true,
+      "value": 93600
+    }
+  },
+  {
+    "id": "iso8601-05",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "PT0S"
+    },
+    "expected": {
+      "ok": true,
+      "value": 0
+    }
+  },
+  {
+    "id": "iso8601-06",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "PT90M"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "iso8601-07",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "P2DT3H4M5S"
+    },
+    "expected": {
+      "ok": true,
+      "value": 183845
+    }
+  },
+  {
+    "id": "iso8601-08",
+    "group": "iso8601",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": " PT1H "
+    },
+    "expected": {
+      "ok": true,
+      "value": 3600
+    }
+  },
+  {
+    "id": "weeks-01",
+    "group": "weeks",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "2w"
+    },
+    "expected": {
+      "ok": true,
+      "value": 1209600
+    }
+  },
+  {
+    "id": "weeks-02",
+    "group": "weeks",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 week 2 days"
+    },
+    "expected": {
+      "ok": true,
+      "value": 777600
+    }
+  },
+  {
+    "id": "weeks-03",
+    "group": "weeks",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "2W"
+    },
+    "expected": {
+      "ok": true,
+      "value": 1209600
+    }
+  },
+  {
+    "id": "weeks-04",
+    "group": "weeks",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1 WEEK"
+    },
+    "expected": {
+      "ok": true,
+      "value": 604800
+    }
+  },
+  {
+    "id": "weeks-05",
+    "group": "weeks",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "3 Wks"
+    },
+    "expected": {
+      "ok": true,
+      "value": 1814400
+    }
+  },
+  {
+    "id": "weeks-06",
+    "group": "weeks",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "1w 1D"
+    },
+    "expected": {
+      "ok": true,
+      "value": 691200
+    }
+  },
+  {
+    "id": "negative-01",
+    "group": "negative",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-2h"
+    },
+    "expected": {
+      "ok": true,
+      "value": -7200
+    }
+  },
+  {
+    "id": "negative-02",
+    "group": "negative",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-90 s"
+    },
+    "expected": {
+      "ok": true,
+      "value": -90
+    }
+  },
+  {
+    "id": "negative-03",
+    "group": "negative",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-PT30M"
+    },
+    "expected": {
+      "ok": true,
+      "value": -1800
+    }
+  },
+  {
+    "id": "negative-04",
+    "group": "negative",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-2H"
+    },
+    "expected": {
+      "ok": true,
+      "value": -7200
+    }
+  },
+  {
+    "id": "negative-05",
+    "group": "negative",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-1 Hour 30 Minutes"
+    },
+    "expected": {
+      "ok": true,
+      "value": -5400
+    }
+  },
+  {
+    "id": "negative-06",
+    "group": "negative",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-0s"
+    },
+    "expected": {
+      "ok": true,
+      "value": 0
+    }
+  },
+  {
+    "id": "fullwidth-01",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff11\uff48"
+    },
+    "expected": {
+      "ok": true,
+      "value": 3600
+    }
+  },
+  {
+    "id": "fullwidth-02",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff11\uff48 \uff13\uff10\uff4d"
+    },
+    "expected": {
+      "ok": true,
+      "value": 5400
+    }
+  },
+  {
+    "id": "fullwidth-03",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff12\uff57"
+    },
+    "expected": {
+      "ok": true,
+      "value": 1209600
+    }
+  },
+  {
+    "id": "fullwidth-04",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff30\uff34\uff11\uff15\uff2d"
+    },
+    "expected": {
+      "ok": true,
+      "value": 900
+    }
+  },
+  {
+    "id": "fullwidth-05",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "-\uff11\uff48"
+    },
+    "expected": {
+      "ok": true,
+      "value": -3600
+    }
+  },
+  {
+    "id": "fullwidth-06",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff11\uff28"
+    },
+    "expected": {
+      "ok": true,
+      "value": 3600
+    }
+  },
+  {
+    "id": "fullwidth-07",
+    "group": "fullwidth",
+    "call": "duration",
+    "arg": {
+      "kind": "str",
+      "value": "\uff13\uff10 \uff2d\uff49\uff4e\uff55\uff54\uff45\uff53"
+    },
+    "expected": {
+      "ok": true,
+      "value": 1800
+    }
+  },
+  {
+    "id": "schedules_v140-01",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every 2H"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 7200,
+        "describe": "every 2h",
+        "next": "2025-03-07T20:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-02",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every 90M"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 5400,
+        "describe": "every 1h 30m",
+        "next": "2025-03-07T19:30:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-03",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "Every 1 Hour"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 3600,
+        "describe": "every 1h",
+        "next": "2025-03-07T19:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-04",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "EVERY 45m"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 2700,
+        "describe": "every 45m",
+        "next": "2025-03-07T18:45:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-05",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every 45m"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 2700,
+        "describe": "every 45m",
+        "next": "2025-03-07T18:45:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-06",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "DAILY AT 09:30"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "daily",
+        "interval_seconds": null,
+        "describe": "daily at 09:30",
+        "next": "2025-03-08T09:30:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-07",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "Daily at 7:05"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "daily",
+        "interval_seconds": null,
+        "describe": "daily at 07:05",
+        "next": "2025-03-08T07:05:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-08",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "WEEKDAYS AT 08:00"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "weekdays",
+        "interval_seconds": null,
+        "describe": "weekdays at 08:00",
+        "next": "2025-03-10T08:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-09",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "Weekdays at 23:59"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "weekdays",
+        "interval_seconds": null,
+        "describe": "weekdays at 23:59",
+        "next": "2025-03-07T23:59:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-10",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "weekdays at 08:00"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "weekdays",
+        "interval_seconds": null,
+        "describe": "weekdays at 08:00",
+        "next": "2025-03-10T08:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_v140-11",
+    "group": "schedules_v140",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "daily at 09:30"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "daily",
+        "interval_seconds": null,
+        "describe": "daily at 09:30",
+        "next": "2025-03-08T09:30:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_features-01",
+    "group": "schedules_features",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every PT15M"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 900,
+        "describe": "every 15m",
+        "next": "2025-03-07T18:15:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_features-02",
+    "group": "schedules_features",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every \uff11\uff48"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 3600,
+        "describe": "every 1h",
+        "next": "2025-03-07T19:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_features-03",
+    "group": "schedules_features",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every 2w"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 1209600,
+        "describe": "every 14d",
+        "next": "2025-03-21T00:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_features-04",
+    "group": "schedules_features",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "Every 1 Week"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 604800,
+        "describe": "every 7d",
+        "next": "2025-03-14T00:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_features-05",
+    "group": "schedules_features",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "EVERY PT1H"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 3600,
+        "describe": "every 1h",
+        "next": "2025-03-07T19:00:00"
+      }
+    }
+  },
+  {
+    "id": "schedules_features-06",
+    "group": "schedules_features",
+    "call": "schedule",
+    "arg": {
+      "kind": "str",
+      "value": "every \uff30\uff34\uff11\uff15\uff2d"
+    },
+    "expected": {
+      "ok": true,
+      "value": {
+        "kind": "every",
+        "interval_seconds": 900,
+        "describe": "every 15m",
+        "next": "2025-03-07T18:15:00"
+      }
+    }
+  }
+]

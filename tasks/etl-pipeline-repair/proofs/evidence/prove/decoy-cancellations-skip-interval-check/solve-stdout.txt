@@ -1,0 +1,6 @@
+fix_etl: applied 13 edits
+files: 24
+ cactusride: read   363  staged   352  rejected {'bad_interval': 2, 'bad_value': 6, 'missing_field': 1, 'unknown_station': 2}
+  northloop: read   458  staged   447  rejected {'bad_interval': 2, 'bad_value': 6, 'missing_field': 1, 'unknown_station': 2}
+  riverline: read   401  staged   390  rejected {'bad_interval': 2, 'bad_value': 6, 'missing_field': 1, 'unknown_station': 2}
+rides: 851  report rows: 103

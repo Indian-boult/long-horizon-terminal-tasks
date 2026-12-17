@@ -1,0 +1,122 @@
+..FFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+______________________________ test_answer_schema ______________________________
+test_incident.py:109: in test_answer_schema
+    assert set(a) == KEYS, f"keys differ: missing {sorted(KEYS - set(a))}, unexpected {sorted(set(a) - KEYS)}"
+E   AssertionError: keys differ: missing ['affected_request_count', 'affected_tenant_count', 'blocked_backend_count', 'causal_chain', 'first_affected_minute', 'last_affected_minute', 'lock_released_at', 'root_cause_tenant', 'worker_queue_drained_at'], unexpected []
+E   assert {'root_cause_request_id'} == {'affected_re..._minute', ...}
+E     
+E     Extra items in the right set:
+E     'blocked_backend_count'
+E     'last_affected_minute'
+E     'causal_chain'
+E     'affected_tenant_count'
+E     'lock_released_at'...
+E     
+E     ...Full output truncated (5 lines hidden), use '-vv' to show
+__________________________ test_root_cause_request_id __________________________
+test_incident.py:129: in test_root_cause_request_id
+    assert got == EXPECTED["root_cause_request_id"], f"expected {EXPECTED['root_cause_request_id']}, got {got!r}"
+E   AssertionError: expected fe8be81fe466e527, got 'x'
+E   assert 'x' == 'fe8be81fe466e527'
+E     
+E     - fe8be81fe466e527
+E     + x
+____________________________ test_root_cause_tenant ____________________________
+test_incident.py:133: in test_root_cause_tenant
+    got = field("root_cause_tenant")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'root_cause_tenant'
+E   assert 'root_cause_tenant' in {'root_cause_request_id': 'x'}
+_______________________ test_causal_chain_links_in_order _______________________
+test_incident.py:138: in test_causal_chain_links_in_order
+    chain = field("causal_chain")
+            ^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'causal_chain'
+E   assert 'causal_chain' in {'root_cause_request_id': 'x'}
+___________________________ test_causal_chain_times ____________________________
+test_incident.py:146: in test_causal_chain_times
+    chain = field("causal_chain")
+            ^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'causal_chain'
+E   assert 'causal_chain' in {'root_cause_request_id': 'x'}
+____________________________ test_lock_released_at _____________________________
+test_incident.py:154: in test_lock_released_at
+    assert_time("lock_released_at", field("lock_released_at"), EXPECTED["lock_released_at"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'lock_released_at'
+E   assert 'lock_released_at' in {'root_cause_request_id': 'x'}
+__________________________ test_first_affected_minute __________________________
+test_incident.py:159: in test_first_affected_minute
+    got = field("first_affected_minute")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'first_affected_minute'
+E   assert 'first_affected_minute' in {'root_cause_request_id': 'x'}
+__________________________ test_last_affected_minute ___________________________
+test_incident.py:164: in test_last_affected_minute
+    got = field("last_affected_minute")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'last_affected_minute'
+E   assert 'last_affected_minute' in {'root_cause_request_id': 'x'}
+_________________________ test_affected_request_count __________________________
+test_incident.py:169: in test_affected_request_count
+    got = field("affected_request_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'affected_request_count'
+E   assert 'affected_request_count' in {'root_cause_request_id': 'x'}
+__________________________ test_affected_tenant_count __________________________
+test_incident.py:175: in test_affected_tenant_count
+    got = field("affected_tenant_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'affected_tenant_count'
+E   assert 'affected_tenant_count' in {'root_cause_request_id': 'x'}
+_________________________ test_worker_queue_drained_at _________________________
+test_incident.py:182: in test_worker_queue_drained_at
+    assert_time("worker_queue_drained_at", field("worker_queue_drained_at"), EXPECTED["worker_queue_drained_at"])
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'worker_queue_drained_at'
+E   assert 'worker_queue_drained_at' in {'root_cause_request_id': 'x'}
+__________________________ test_blocked_backend_count __________________________
+test_incident.py:187: in test_blocked_backend_count
+    got = field("blocked_backend_count")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_incident.py:72: in field
+    assert name in a, f"missing key {name!r}"
+E   AssertionError: missing key 'blocked_backend_count'
+E   assert 'blocked_backend_count' in {'root_cause_request_id': 'x'}
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+PASSED test_incident.py::test_answer_is_a_regular_json_object
+FAILED test_incident.py::test_answer_schema - AssertionError: keys differ: mi...
+FAILED test_incident.py::test_root_cause_request_id - AssertionError: expecte...
+FAILED test_incident.py::test_root_cause_tenant - AssertionError: missing key...
+FAILED test_incident.py::test_causal_chain_links_in_order - AssertionError: m...
+FAILED test_incident.py::test_causal_chain_times - AssertionError: missing ke...
+FAILED test_incident.py::test_lock_released_at - AssertionError: missing key ...
+FAILED test_incident.py::test_first_affected_minute - AssertionError: missing...
+FAILED test_incident.py::test_last_affected_minute - AssertionError: missing ...
+FAILED test_incident.py::test_affected_request_count - AssertionError: missin...
+FAILED test_incident.py::test_affected_tenant_count - AssertionError: missing...
+FAILED test_incident.py::test_worker_queue_drained_at - AssertionError: missi...
+FAILED test_incident.py::test_blocked_backend_count - AssertionError: missing...
+12 failed, 2 passed in 0.07s
+verdict: 2/14 checks passed, reward=0

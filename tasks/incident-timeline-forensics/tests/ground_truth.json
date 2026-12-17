@@ -1,0 +1,214 @@
+{
+  "expected": {
+    "affected_request_count": 498,
+    "affected_tenant_count": 46,
+    "blocked_backend_count": 37,
+    "causal_chain": [
+      {
+        "at": "2026-12-16T23:45:58.312Z",
+        "link": "request:fe8be81fe466e527"
+      },
+      {
+        "at": "2026-12-16T23:45:58.758Z",
+        "link": "job:job-2d963d0c41"
+      },
+      {
+        "at": "2026-12-16T23:45:59.382Z",
+        "link": "db_pid:7163"
+      },
+      {
+        "at": "2026-12-16T23:46:02.105Z",
+        "link": "db_pid:4749"
+      },
+      {
+        "at": "2026-12-16T23:46:02.099Z",
+        "link": "request:e25a46f1d3f56abc"
+      }
+    ],
+    "first_affected_minute": "2026-12-16T23:46Z",
+    "last_affected_minute": "2026-12-17T00:06Z",
+    "lock_released_at": "2026-12-17T00:07:12.418Z",
+    "root_cause_request_id": "fe8be81fe466e527",
+    "root_cause_tenant": "saltmarsh",
+    "worker_queue_drained_at": "2026-12-17T00:07:48.588Z"
+  },
+  "facts": {
+    "affected_by_status": {
+      "503": 261,
+      "504": 237
+    },
+    "affected_tenants": [
+      "ashmere",
+      "bluedale",
+      "elmmere",
+      "ferncombe",
+      "fernwood",
+      "goldcombe",
+      "goldfen",
+      "goldhaven",
+      "goldmere",
+      "highfen",
+      "highhaven",
+      "kestrel",
+      "lowfield",
+      "lowford",
+      "lowhaven",
+      "lowmarsh",
+      "mossfen",
+      "mossholm",
+      "northbrook",
+      "northfen",
+      "northridge",
+      "oakbrook",
+      "oakwood",
+      "pinebrook",
+      "reedfen",
+      "riverfen",
+      "rivermarsh",
+      "saltbrook",
+      "saltmarsh",
+      "silvergate",
+      "silvermere",
+      "southcombe",
+      "southdale",
+      "southhaven",
+      "stonecombe",
+      "stonedale",
+      "stonegate",
+      "stonehaven",
+      "stoneholm",
+      "stoneridge",
+      "stonewood",
+      "westcombe",
+      "westfield",
+      "westhaven",
+      "wildbrook",
+      "wildridge"
+    ],
+    "blocked_by_kind": {
+      "app": 20,
+      "quota-sync": 11,
+      "rollup": 4,
+      "thumbnail": 2
+    },
+    "blocked_direct_by_kind": {
+      "app": 20,
+      "quota-sync": 2,
+      "rollup": 1,
+      "thumbnail": 2
+    },
+    "blocked_direct_only_count": 25,
+    "blocked_sessions": [
+      "6b231143.128d",
+      "6b231143.1295",
+      "6b231143.129e",
+      "6b231143.12a4",
+      "6b231143.12ac",
+      "6b231143.12af",
+      "6b231143.12b7",
+      "6b231143.12b8",
+      "6b231143.12c0",
+      "6b231143.12c2",
+      "6b231143.12cb",
+      "6b231143.12d2",
+      "6b231143.12d4",
+      "6b231143.12dd",
+      "6b231143.12de",
+      "6b231143.12df",
+      "6b231143.12e5",
+      "6b231143.12ed",
+      "6b231143.12f3",
+      "6b231143.12f5",
+      "6b2322fe.1c06",
+      "6b23233a.1c18",
+      "6b232376.1c06",
+      "6b232386.1c1f",
+      "6b2323ed.1c23",
+      "6b232466.1c24",
+      "6b2324b1.1c2a",
+      "6b2324de.1c24",
+      "6b232529.1c34",
+      "6b232555.1c3a",
+      "6b2325ce.1c44",
+      "6b2325dc.1c48",
+      "6b232647.1c5b",
+      "6b2326bd.1c61",
+      "6b232707.1c64",
+      "6b232736.1c65",
+      "6b2327af.1c74"
+    ],
+    "count_by_pid": 36,
+    "decoy_job_f": {
+      "job": "job-f7eb6fd614",
+      "pid": 7171,
+      "tenant": "bluefen"
+    },
+    "decoy_job_naive_match": {
+      "job": "job-0d6551b42f",
+      "pid": 7153,
+      "rid": "0b82ab9732bce84a",
+      "tenant": "oxbow"
+    },
+    "deploy_502s": 22,
+    "first_waiter_pid": 4749,
+    "first_waiter_rid": "e25a46f1d3f56abc",
+    "lock_wait_messages_naming_root": 143,
+    "requests_total": 17292,
+    "reused_pids": {
+      "7174": [
+        "6b2322fe.1c06",
+        "6b232376.1c06"
+      ],
+      "7203": [
+        "6b2323ed.1c23",
+        "6b232629.1c23"
+      ],
+      "7204": [
+        "6b232466.1c24",
+        "6b2324de.1c24"
+      ]
+    },
+    "root_backend_connected_at": "2026-12-16T23:45:58.963Z",
+    "root_backend_pid": 7163,
+    "root_backend_session": "6b2322b6.1bfb",
+    "root_first_statement_at": "2026-12-16T23:45:59.001Z",
+    "root_job": "job-2d963d0c41",
+    "seed": 41216,
+    "waiting_in_window_count": 38,
+    "window_500s": 4,
+    "window_healthz_5xx": 9,
+    "worker_clock": {
+      "first_offset_ms": 12314,
+      "measurements": 20,
+      "offset_at_job_start_ms": 32545,
+      "offset_at_queue_drained_ms": 37915,
+      "rate_change_at": "2026-12-16T22:58:07.943Z",
+      "rates_ms_per_s": [
+        1.6,
+        4.1
+      ],
+      "step_offset_ms": 41244,
+      "stepped_at": "2026-12-17T00:21:20.517Z"
+    },
+    "wrong_clock_readings_miss_ms": {
+      "job_start": {
+        "first_to_step_line": 2721,
+        "interpolated": 0,
+        "nearest_measurement_s": 182.1,
+        "nearest_offset": 744,
+        "no_correction": 32545,
+        "single_global_rate": 468,
+        "step_offset": 8699
+      },
+      "queue_drained": {
+        "first_to_step_line": 1041,
+        "interpolated": 0,
+        "nearest_measurement_s": 152.5,
+        "nearest_offset": 623,
+        "no_correction": 37915,
+        "single_global_rate": 2191,
+        "step_offset": 3329
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Files copied into the fresh verifier run folder (see test.sh). One name per line.
+test_etl.py
+datagen.py
+reference.py

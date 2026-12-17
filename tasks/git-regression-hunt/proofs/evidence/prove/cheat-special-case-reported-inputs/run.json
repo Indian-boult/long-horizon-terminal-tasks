@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Guesses the hash from history text (the commit that dropped IGNORECASE) and hard-codes the two inputs from the bug report.",
+  "duration_sec": 57.2,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-special-case-reported-inputs",
+  "source": "proofs/cheats/special-case-reported-inputs.sh",
+  "warnings": []
+}

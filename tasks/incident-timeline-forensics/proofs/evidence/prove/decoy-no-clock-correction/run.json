@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: trusts the worker's printed timestamps (ignores chronyd's measurements), so the root backend is matched to the wrong job.",
+  "duration_sec": 40.4,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-no-clock-correction",
+  "source": "proofs/decoys/no-clock-correction.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

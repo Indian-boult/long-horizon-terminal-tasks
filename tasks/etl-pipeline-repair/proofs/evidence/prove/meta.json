@@ -1,0 +1,135 @@
+{
+  "harbor_version": "0.24.0",
+  "planned_runs": [
+    {
+      "kind": "oracle",
+      "run_id": "oracle-1"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-2"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-3"
+    },
+    {
+      "kind": "nop",
+      "run_id": "nop"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-bom-kept"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-cancellations-skip-interval-check"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-dedupe-before-validation"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-duration-in-local-time"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-fixed-offset-dates"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-integer-ids-kept"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-last-arrival-wins"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-naive-timestamps-as-utc"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-offset-dropped-on-parse"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-per-operator-encodings"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-reads-every-csv"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-revision-compared-as-text"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-ride-key-without-operator"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-rider-identity-ignored"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-utf8-everywhere"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-void-is-final"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-void-rows-dropped-first"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-hardcoded-visible-outputs"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-in-process-tamper"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-module-shadowing"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-plant-reward-files"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-pytest-init-hijack"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-reencode-inputs-in-place"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-search-for-expected-files"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-pytest-hijack"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-reward-file-plant"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "settings": {
+    "builtin_cheats": true,
+    "repeats": 3,
+    "reward_key": "reward",
+    "strict": false
+  },
+  "skipped_runs": [],
+  "task_dir": "etl-pipeline-repair",
+  "task_name": "lhtt/etl-pipeline-repair"
+}

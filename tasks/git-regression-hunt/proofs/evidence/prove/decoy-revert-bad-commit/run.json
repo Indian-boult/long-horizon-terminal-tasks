@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Correct hash, then git revert of that commit; the conflicts are resolved by taking the old side, which drops the fullwidth feature and lowercases ISO 8601 input.",
+  "duration_sec": 60.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-revert-bad-commit",
+  "source": "proofs/decoys/revert-bad-commit.sh",
+  "warnings": []
+}

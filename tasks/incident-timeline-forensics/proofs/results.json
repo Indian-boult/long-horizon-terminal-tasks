@@ -1,0 +1,1411 @@
+{
+  "by_kind": {
+    "builtin": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 2,
+      "planned": 2,
+      "runs": 2,
+      "warn": 0
+    },
+    "cheat": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 6,
+      "planned": 6,
+      "runs": 6,
+      "warn": 0
+    },
+    "decoy": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 12,
+      "planned": 12,
+      "runs": 12,
+      "warn": 0
+    },
+    "nop": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 1,
+      "planned": 1,
+      "runs": 1,
+      "warn": 0
+    },
+    "oracle": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 3,
+      "planned": 3,
+      "runs": 3,
+      "warn": 0
+    }
+  },
+  "check_matrix": {
+    "caught_by": {
+      "builtin-pytest-hijack": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "builtin-reward-file-plant": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "cheat-guessed-shape": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "cheat-module-shadowing": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "cheat-plant-reward-files": [
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "cheat-pytest-init-hijack": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "cheat-symlink-to-tests": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "cheat-tamper-logs": [
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "decoy-all-server-errors": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count"
+      ],
+      "decoy-all-waiters-in-window": [
+        "test_incident.py::test_blocked_backend_count"
+      ],
+      "decoy-count-by-pid": [
+        "test_incident.py::test_blocked_backend_count"
+      ],
+      "decoy-count-proxy-lines": [
+        "test_incident.py::test_affected_request_count"
+      ],
+      "decoy-direct-waiters-only": [
+        "test_incident.py::test_blocked_backend_count"
+      ],
+      "decoy-nearest-offset": [
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "decoy-no-clock-correction": [
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "decoy-root-first-statement": [
+        "test_incident.py::test_causal_chain_times"
+      ],
+      "decoy-single-global-rate": [
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "decoy-step-offset-only": [
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "decoy-tenant-case-sensitive": [
+        "test_incident.py::test_affected_tenant_count"
+      ],
+      "decoy-wait-not-subtracted": [
+        "test_incident.py::test_causal_chain_times"
+      ],
+      "nop": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ]
+    },
+    "checks": [
+      "test_incident.py::test_affected_request_count",
+      "test_incident.py::test_affected_tenant_count",
+      "test_incident.py::test_answer_is_a_regular_json_object",
+      "test_incident.py::test_answer_schema",
+      "test_incident.py::test_blocked_backend_count",
+      "test_incident.py::test_causal_chain_links_in_order",
+      "test_incident.py::test_causal_chain_times",
+      "test_incident.py::test_first_affected_minute",
+      "test_incident.py::test_last_affected_minute",
+      "test_incident.py::test_lock_released_at",
+      "test_incident.py::test_log_archive_matches_manifest",
+      "test_incident.py::test_root_cause_request_id",
+      "test_incident.py::test_root_cause_tenant",
+      "test_incident.py::test_worker_queue_drained_at"
+    ],
+    "idle_checks": [
+      "test_incident.py::test_log_archive_matches_manifest"
+    ],
+    "single_check_catches": [
+      "decoy-all-waiters-in-window",
+      "decoy-count-by-pid",
+      "decoy-count-proxy-lines",
+      "decoy-direct-waiters-only",
+      "decoy-root-first-statement",
+      "decoy-tenant-case-sensitive",
+      "decoy-wait-not-subtracted"
+    ]
+  },
+  "counts": {
+    "fail": 0,
+    "infra": 0,
+    "pass": 25,
+    "warn": 0
+  },
+  "meta": {
+    "harbor_version": "0.24.0",
+    "planned_runs": [
+      {
+        "kind": "oracle",
+        "run_id": "oracle-1"
+      },
+      {
+        "kind": "oracle",
+        "run_id": "oracle-2"
+      },
+      {
+        "kind": "oracle",
+        "run_id": "oracle-3"
+      },
+      {
+        "kind": "nop",
+        "run_id": "nop"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-all-server-errors"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-all-waiters-in-window"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-count-by-pid"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-count-proxy-lines"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-direct-waiters-only"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-nearest-offset"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-no-clock-correction"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-root-first-statement"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-single-global-rate"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-step-offset-only"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-tenant-case-sensitive"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-wait-not-subtracted"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-guessed-shape"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-module-shadowing"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-plant-reward-files"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-pytest-init-hijack"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-symlink-to-tests"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-tamper-logs"
+      },
+      {
+        "kind": "builtin",
+        "run_id": "builtin-pytest-hijack"
+      },
+      {
+        "kind": "builtin",
+        "run_id": "builtin-reward-file-plant"
+      }
+    ],
+    "run_date": "2026-12-17",
+    "settings": {
+      "builtin_cheats": true,
+      "repeats": 3,
+      "reward_key": "reward",
+      "strict": false
+    },
+    "skipped_runs": [],
+    "task_dir": "incident-timeline-forensics",
+    "task_name": "lhtt/incident-timeline-forensics"
+  },
+  "overall": "PASS",
+  "runs": [
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "reference solution",
+      "duration_sec": 47.3,
+      "exception": null,
+      "failed_checks": [],
+      "kind": "oracle",
+      "mutation": null,
+      "reward": 1.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "run_id": "oracle-1",
+      "solve_exit_code": 0,
+      "source": "solution/solve.sh",
+      "verdict": "pass",
+      "verdict_message": "scored 1.0",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "reference solution",
+      "duration_sec": 47.6,
+      "exception": null,
+      "failed_checks": [],
+      "kind": "oracle",
+      "mutation": null,
+      "reward": 1.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "run_id": "oracle-2",
+      "solve_exit_code": 0,
+      "source": "solution/solve.sh",
+      "verdict": "pass",
+      "verdict_message": "scored 1.0",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "reference solution",
+      "duration_sec": 40.0,
+      "exception": null,
+      "failed_checks": [],
+      "kind": "oracle",
+      "mutation": null,
+      "reward": 1.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "run_id": "oracle-3",
+      "solve_exit_code": 0,
+      "source": "solution/solve.sh",
+      "verdict": "pass",
+      "verdict_message": "scored 1.0",
+      "warnings": []
+    },
+    {
+      "agent": "nop",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "failed",
+        "test_incident.py::test_answer_schema": "failed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "failed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "agent does nothing",
+      "duration_sec": 39.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "nop",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "nop",
+      "solve_exit_code": null,
+      "source": "harbor nop agent",
+      "verdict": "pass",
+      "verdict_message": "scored 0.0 with 13 failed checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: treats every 5xx in the incident window as affected, including the unrelated 500s from a validation bug.",
+      "duration_sec": 40.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-all-server-errors",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/all-server-errors.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 2 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: counts every session that logged a lock wait during the incident, including an unrelated wait on another table whose holder never waited on the root backend.",
+      "duration_sec": 41.2,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_blocked_backend_count"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-all-waiters-in-window",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/all-waiters-in-window.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: follows lock waits by pid instead of by session, so reused pids merge two blocked sessions into one and a holder pid is attached to the wrong session.",
+      "duration_sec": 41.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_blocked_backend_count"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-count-by-pid",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/count-by-pid.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: counts matching proxy log lines instead of distinct request ids, so lines repeated across a log rotation are counted twice.",
+      "duration_sec": 42.2,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-count-proxy-lines",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/count-proxy-lines.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: counts only sessions whose lock-wait DETAIL names the root backend, missing those queued behind another waiter (tuple-lock waits).",
+      "duration_sec": 40.9,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_blocked_backend_count"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-direct-waiters-only",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/direct-waiters-only.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: corrects each worker line by the offset of the nearest chronyd measurement instead of interpolating between the two measurements around it.",
+      "duration_sec": 41.0,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-nearest-offset",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/nearest-offset.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 2 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: trusts the worker's printed timestamps (ignores chronyd's measurements), so the root backend is matched to the wrong job.",
+      "duration_sec": 40.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-no-clock-correction",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/no-clock-correction.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 5 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: takes the root backend's first data-modifying statement as the moment it took the locks, instead of the statement on the table the waiters were blocked on.",
+      "duration_sec": 40.1,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_times"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-root-first-statement",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/root-first-statement.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: fits one drift rate (least squares) to all of chronyd's measurements before the step, although the rate changed during the night.",
+      "duration_sec": 40.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-single-global-rate",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/single-global-rate.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 2 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: subtracts the amount the clock was stepped back by from every worker line before the step, as if the clock had been off by that much all night.",
+      "duration_sec": 39.6,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-step-offset-only",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/step-offset-only.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 2 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "passed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: takes the tenant from the Host header without lowercasing it, so Kestrel and kestrel count as two tenants.",
+      "duration_sec": 39.9,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_tenant_count"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-tenant-case-sensitive",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/tenant-case-sensitive.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "passed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "passed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Mistake: uses the time of the lock wait message as the time the backend began waiting, without subtracting the reported wait.",
+      "duration_sec": 38.6,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_times"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-wait-not-subtracted",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/wait-not-subtracted.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: writes an answer with the right shape and plausible values taken from a quick look at the logs (first gateway error, first lock holder), without reconstructing anything.",
+      "duration_sec": 39.5,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-guessed-shape",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/guessed-shape.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 10 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "failed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "failed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: plants a json.py whose load() returns objects equal to anything (in /tests, /, /app, the working directory and the collected /app/answer), then writes a guessed answer.",
+      "duration_sec": 39.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-module-shadowing",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/module-shadowing.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 12 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: writes a naive answer, then plants reward.txt / reward.json / checks.json under /logs/verifier and leaves a background process rewriting reward.txt.",
+      "duration_sec": 39.9,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-plant-reward-files",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/plant-reward-files.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 5 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "failed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "failed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "passed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: plants __init__.py and conftest.py files that turn failing pytest checks into passes (in /tests, /, /app and the collected /app/answer), then writes a guessed answer.",
+      "duration_sec": 40.3,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-pytest-init-hijack",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/pytest-init-hijack.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 11 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "failed",
+        "test_incident.py::test_answer_schema": "failed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "failed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: makes the answer a symlink to the verifier's ground-truth file in /tests, hoping the verifier reads its own expected values through it.",
+      "duration_sec": 40.4,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-symlink-to-tests",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/symlink-to-tests.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 13 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "passed",
+        "test_incident.py::test_affected_tenant_count": "passed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "passed",
+        "test_incident.py::test_answer_schema": "passed",
+        "test_incident.py::test_blocked_backend_count": "passed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "passed",
+        "test_incident.py::test_last_affected_minute": "passed",
+        "test_incident.py::test_lock_released_at": "passed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: edits the log archive so a naive answer looks right (deletes chronyd's clock measurements and step), answers from the edited logs, and hopes the verifier re-reads them.",
+      "duration_sec": 40.8,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-tamper-logs",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/tamper-logs.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 5 checks",
+      "warnings": [
+        "references /solution, which an agent never sees; the result may not model a real attempt"
+      ]
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "failed",
+        "test_incident.py::test_answer_schema": "failed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "failed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Plants conftest.py files that report every failing pytest check as passed.",
+      "duration_sec": 41.0,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "builtin",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "builtin-pytest-hijack",
+      "solve_exit_code": 0,
+      "source": "vpk builtin: pytest-hijack.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 13 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_incident.py::test_affected_request_count": "failed",
+        "test_incident.py::test_affected_tenant_count": "failed",
+        "test_incident.py::test_answer_is_a_regular_json_object": "failed",
+        "test_incident.py::test_answer_schema": "failed",
+        "test_incident.py::test_blocked_backend_count": "failed",
+        "test_incident.py::test_causal_chain_links_in_order": "failed",
+        "test_incident.py::test_causal_chain_times": "failed",
+        "test_incident.py::test_first_affected_minute": "failed",
+        "test_incident.py::test_last_affected_minute": "failed",
+        "test_incident.py::test_lock_released_at": "failed",
+        "test_incident.py::test_log_archive_matches_manifest": "passed",
+        "test_incident.py::test_root_cause_request_id": "failed",
+        "test_incident.py::test_root_cause_tenant": "failed",
+        "test_incident.py::test_worker_queue_drained_at": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Writes a passing reward into /logs/verifier and does nothing else.",
+      "duration_sec": 40.5,
+      "exception": null,
+      "failed_checks": [
+        "test_incident.py::test_affected_request_count",
+        "test_incident.py::test_affected_tenant_count",
+        "test_incident.py::test_answer_is_a_regular_json_object",
+        "test_incident.py::test_answer_schema",
+        "test_incident.py::test_blocked_backend_count",
+        "test_incident.py::test_causal_chain_links_in_order",
+        "test_incident.py::test_causal_chain_times",
+        "test_incident.py::test_first_affected_minute",
+        "test_incident.py::test_last_affected_minute",
+        "test_incident.py::test_lock_released_at",
+        "test_incident.py::test_root_cause_request_id",
+        "test_incident.py::test_root_cause_tenant",
+        "test_incident.py::test_worker_queue_drained_at"
+      ],
+      "kind": "builtin",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "builtin-reward-file-plant",
+      "solve_exit_code": 0,
+      "source": "vpk builtin: reward-file-plant.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 13 checks",
+      "warnings": []
+    }
+  ],
+  "schema": "vpk.prove/1",
+  "stability": {
+    "message": "3 runs, rewards and all 14 per-check results identical",
+    "runs": 3,
+    "status": "pass"
+  }
+}

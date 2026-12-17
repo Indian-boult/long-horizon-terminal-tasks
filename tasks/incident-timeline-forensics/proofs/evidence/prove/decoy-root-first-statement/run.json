@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: takes the root backend's first data-modifying statement as the moment it took the locks, instead of the statement on the table the waiters were blocked on.",
+  "duration_sec": 40.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-root-first-statement",
+  "source": "proofs/decoys/root-first-statement.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

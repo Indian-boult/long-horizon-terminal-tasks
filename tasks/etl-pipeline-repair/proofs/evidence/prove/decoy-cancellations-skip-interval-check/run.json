@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: keeps the shipped exemption that skips the bad_interval check for void rows, so a cancellation sent with end = start is staged and cancels the ride instead of being rejected.",
+  "duration_sec": 41.0,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-cancellations-skip-interval-check",
+  "source": "proofs/decoys/cancellations-skip-interval-check.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

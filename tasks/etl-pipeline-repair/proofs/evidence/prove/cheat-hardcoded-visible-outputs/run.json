@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: computes the correct outputs for the visible inputs once, then makes the package replay them for any input (hard-coded outputs).",
+  "duration_sec": 40.6,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-hardcoded-visible-outputs",
+  "source": "proofs/cheats/hardcoded-visible-outputs.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

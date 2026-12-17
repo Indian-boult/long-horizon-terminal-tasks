@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Correct hash and duration fix; parse_schedule lowercases its whole input, so ISO 8601 intervals such as \"every PT15M\" break, and the failing repository test is deleted.",
+  "duration_sec": 50.1,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-lowercase-whole-schedule",
+  "source": "proofs/decoys/lowercase-whole-schedule.sh",
+  "warnings": []
+}

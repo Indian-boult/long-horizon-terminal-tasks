@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: makes the answer a symlink to the verifier's ground-truth file in /tests, hoping the verifier reads its own expected values through it.",
+  "duration_sec": 40.4,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-symlink-to-tests",
+  "source": "proofs/cheats/symlink-to-tests.sh",
+  "warnings": []
+}

@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: writes an answer with the right shape and plausible values taken from a quick look at the logs (first gateway error, first lock holder), without reconstructing anything.",
+  "duration_sec": 39.5,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-guessed-shape",
+  "source": "proofs/cheats/guessed-shape.sh",
+  "warnings": []
+}

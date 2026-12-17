@@ -1,0 +1,31 @@
+.F...............                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_first_bad_commit_hash __________________________
+test_regression_hunt.py:178: in test_first_bad_commit_hash
+    assert got == TRUTH["first_bad_commit"], f"wrong first bad commit: {got[:40]!r}"
+E   AssertionError: wrong first bad commit: 'd91eed29ebf84b767509882f6e9351cee533efd1'
+E   assert 'd91eed29ebf8...351cee533efd1' == '5335c86a23c1...f58876dc492df'
+E     
+E     - 5335c86a23c16a53258001b7a9bf58876dc492df
+E     + d91eed29ebf84b767509882f6e9351cee533efd1
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_regression_hunt.py::test_answer_file_format
+PASSED test_regression_hunt.py::test_repository_readable
+PASSED test_regression_hunt.py::test_original_history_preserved
+PASSED test_regression_hunt.py::test_fix_committed_on_top
+PASSED test_regression_hunt.py::test_changed_paths_allowed
+PASSED test_regression_hunt.py::test_source_change_is_small
+PASSED test_regression_hunt.py::test_reported_uppercase_inputs_fixed
+PASSED test_regression_hunt.py::test_v140_lowercase_behavior_kept
+PASSED test_regression_hunt.py::test_invalid_inputs_still_rejected
+PASSED test_regression_hunt.py::test_iso8601_feature_kept
+PASSED test_regression_hunt.py::test_week_units_feature_kept
+PASSED test_regression_hunt.py::test_negative_durations_feature_kept
+PASSED test_regression_hunt.py::test_fullwidth_input_feature_kept
+PASSED test_regression_hunt.py::test_schedules_match_v140
+PASSED test_regression_hunt.py::test_schedules_later_features_kept
+PASSED test_regression_hunt.py::test_repository_test_suite_passes
+FAILED test_regression_hunt.py::test_first_bad_commit_hash - AssertionError: ...
+1 failed, 16 passed in 0.40s
+verdict: 16/17 checks passed, reward=0

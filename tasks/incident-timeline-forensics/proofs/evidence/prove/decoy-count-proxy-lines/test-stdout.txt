@@ -1,0 +1,26 @@
+..........F...                                                           [100%]
+=================================== FAILURES ===================================
+_________________________ test_affected_request_count __________________________
+test_incident.py:171: in test_affected_request_count
+    assert type(got) is int and got == want, f"expected {want}, got {got!r}"
+E   AssertionError: expected 498, got 503
+E   assert (<class 'int'> is int and 503 == 498)
+E    +  where <class 'int'> = type(503)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+PASSED test_incident.py::test_answer_is_a_regular_json_object
+PASSED test_incident.py::test_answer_schema
+PASSED test_incident.py::test_root_cause_request_id
+PASSED test_incident.py::test_root_cause_tenant
+PASSED test_incident.py::test_causal_chain_links_in_order
+PASSED test_incident.py::test_causal_chain_times
+PASSED test_incident.py::test_lock_released_at
+PASSED test_incident.py::test_first_affected_minute
+PASSED test_incident.py::test_last_affected_minute
+PASSED test_incident.py::test_affected_tenant_count
+PASSED test_incident.py::test_worker_queue_drained_at
+PASSED test_incident.py::test_blocked_backend_count
+FAILED test_incident.py::test_affected_request_count - AssertionError: expect...
+1 failed, 13 passed in 0.04s
+verdict: 13/14 checks passed, reward=0

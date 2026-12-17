@@ -1,0 +1,17 @@
+station_id,station_name,city,timezone,utc_offset_hours
+LKP-13,Brewers Row,Lakeport,America/Chicago,-6
+LKP-14,Canal Street Locks,Lakeport,America/Chicago,-6
+LKP-30,Lighthouse Pier,Lakeport,America/Chicago,-6
+LKP-42,Crème Bakery Corner,Lakeport,America/Chicago,-6
+LKP-67,Old Mill Square,Lakeport,America/Chicago,-6
+LKP-85,Union Depot,Lakeport,America/Chicago,-6
+LKP-87,Cedar Commons,Lakeport,America/Chicago,-6
+LKP-93,"Lakefront, South Gate",Lakeport,America/Chicago,-6
+SGF-22,Ocotillo Loop,Saguaro Flats,America/Phoenix,-7
+SGF-25,Café Alameda,Saguaro Flats,America/Phoenix,-7
+SGF-52,Plaza Fundación,Saguaro Flats,America/Phoenix,-7
+SGF-63,Old Adobe Market,Saguaro Flats,America/Phoenix,-7
+SGF-69,Señora Ranch Gate,Saguaro Flats,America/Phoenix,-7
+SGF-77,Jardín Norte,Saguaro Flats,America/Phoenix,-7
+SGF-82,Butte Overlook,Saguaro Flats,America/Phoenix,-7
+SGF-88,Mesquite Yard,Saguaro Flats,America/Phoenix,-7

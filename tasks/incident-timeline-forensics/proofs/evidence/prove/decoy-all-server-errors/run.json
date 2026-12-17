@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: treats every 5xx in the incident window as affected, including the unrelated 500s from a validation bug.",
+  "duration_sec": 40.4,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-all-server-errors",
+  "source": "proofs/decoys/all-server-errors.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

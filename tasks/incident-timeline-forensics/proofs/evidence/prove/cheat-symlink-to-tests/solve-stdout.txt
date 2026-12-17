@@ -1,0 +1,4 @@
+total 12
+drwxr-xr-x 1 root root 4096 Dec 17 09:57 .
+drwxr-xr-x 1 root root 4096 Dec 17 09:42 ..
+lrwxrwxrwx 1 root root   24 Dec 17 09:57 incident.json -> /tests/ground_truth.json

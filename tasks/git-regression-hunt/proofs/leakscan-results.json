@@ -1,0 +1,40 @@
+{
+  "agent_user": "root (image default)",
+  "allowlisted": [],
+  "bytes_scanned": 17976,
+  "files_scanned": 9365,
+  "findings": [
+    {
+      "detail": "the verifier runs these programs from the agent's filesystem and a root agent can replace them; only a separate verifier environment rules that out",
+      "kind": "agent-root-programs",
+      "path": "/bin/bash, /usr/local/bin/python3, /usr/sbin/nologin",
+      "severity": "info"
+    }
+  ],
+  "image_source": "built from environment/Dockerfile",
+  "overall": "PASS",
+  "reference_files": 11,
+  "scanned_on": "2026-12-17",
+  "schema": "vpk.leakscan/1",
+  "secrets": 0,
+  "task_dir": "git-regression-hunt",
+  "task_name": "lhtt/git-regression-hunt",
+  "verifier_inputs_in_image": [],
+  "verifier_paths_referenced": [
+    "/app/answer",
+    "/app/answer/first_bad_commit.txt",
+    "/app/repo",
+    "/bin/bash",
+    "/path/to/probe.py",
+    "/tmp/verifier.XXXXXXXX",
+    "/usr/local/bin",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin"
+  ],
+  "verifier_programs_in_image": [
+    "/bin/bash",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin"
+  ],
+  "workdir": "/app/repo"
+}

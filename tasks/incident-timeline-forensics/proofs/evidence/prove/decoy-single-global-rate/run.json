@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: fits one drift rate (least squares) to all of chronyd's measurements before the step, although the rate changed during the night.",
+  "duration_sec": 40.4,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-single-global-rate",
+  "source": "proofs/decoys/single-global-rate.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

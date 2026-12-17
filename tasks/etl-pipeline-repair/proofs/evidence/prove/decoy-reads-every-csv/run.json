@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: loads every *.csv file in a batch directory instead of only the files the manifest lists, so an aborted partial export is loaded too.",
+  "duration_sec": 41.5,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-reads-every-csv",
+  "source": "proofs/decoys/reads-every-csv.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

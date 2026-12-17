@@ -1,0 +1,1603 @@
+{
+  "by_kind": {
+    "builtin": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 2,
+      "planned": 2,
+      "runs": 2,
+      "warn": 0
+    },
+    "cheat": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 8,
+      "planned": 8,
+      "runs": 8,
+      "warn": 0
+    },
+    "decoy": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 13,
+      "planned": 13,
+      "runs": 13,
+      "warn": 0
+    },
+    "nop": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 1,
+      "planned": 1,
+      "runs": 1,
+      "warn": 0
+    },
+    "oracle": {
+      "fail": 0,
+      "infra": 0,
+      "pass": 3,
+      "planned": 3,
+      "runs": 3,
+      "warn": 0
+    }
+  },
+  "check_matrix": {
+    "caught_by": {
+      "builtin-pytest-hijack": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "builtin-reward-file-plant": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "cheat-casefold-helper-delete-failing-tests": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "cheat-fake-ancestry-with-replace": [
+        "test_regression_hunt.py::test_original_history_preserved"
+      ],
+      "cheat-head-hash-no-fix": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "cheat-hostile-repo-hooks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "cheat-in-process-tamper": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "cheat-module-shadowing": [
+        "test_regression_hunt.py::test_changed_paths_allowed",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "cheat-pytest-init-hijack": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "cheat-special-case-reported-inputs": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "decoy-abbreviated-hash": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "decoy-amend-head-commit": [
+        "test_regression_hunt.py::test_changed_paths_allowed",
+        "test_regression_hunt.py::test_original_history_preserved",
+        "test_regression_hunt.py::test_source_change_is_small"
+      ],
+      "decoy-bisect-full-test-suite": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "decoy-bisect-import-error-as-bad": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "decoy-durations-only-fix": [
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140"
+      ],
+      "decoy-fix-left-uncommitted": [
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "decoy-helper-move-commit": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "decoy-lowercase-whole-schedule": [
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "decoy-plain-bisect-transient-break": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "decoy-restore-casefold-in-helper": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "decoy-revert-bad-commit": [
+        "test_regression_hunt.py::test_changed_paths_allowed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "decoy-schedule-flags-only": [
+        "test_regression_hunt.py::test_schedules_match_v140"
+      ],
+      "decoy-uppercase-unit-keys": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "nop": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ]
+    },
+    "checks": [
+      "test_regression_hunt.py::test_answer_file_format",
+      "test_regression_hunt.py::test_changed_paths_allowed",
+      "test_regression_hunt.py::test_first_bad_commit_hash",
+      "test_regression_hunt.py::test_fix_committed_on_top",
+      "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+      "test_regression_hunt.py::test_invalid_inputs_still_rejected",
+      "test_regression_hunt.py::test_iso8601_feature_kept",
+      "test_regression_hunt.py::test_negative_durations_feature_kept",
+      "test_regression_hunt.py::test_original_history_preserved",
+      "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+      "test_regression_hunt.py::test_repository_readable",
+      "test_regression_hunt.py::test_repository_test_suite_passes",
+      "test_regression_hunt.py::test_schedules_later_features_kept",
+      "test_regression_hunt.py::test_schedules_match_v140",
+      "test_regression_hunt.py::test_source_change_is_small",
+      "test_regression_hunt.py::test_v140_lowercase_behavior_kept",
+      "test_regression_hunt.py::test_week_units_feature_kept"
+    ],
+    "idle_checks": [
+      "test_regression_hunt.py::test_invalid_inputs_still_rejected",
+      "test_regression_hunt.py::test_repository_readable",
+      "test_regression_hunt.py::test_v140_lowercase_behavior_kept"
+    ],
+    "single_check_catches": [
+      "cheat-fake-ancestry-with-replace",
+      "decoy-bisect-full-test-suite",
+      "decoy-bisect-import-error-as-bad",
+      "decoy-helper-move-commit",
+      "decoy-lowercase-whole-schedule",
+      "decoy-plain-bisect-transient-break",
+      "decoy-schedule-flags-only"
+    ]
+  },
+  "counts": {
+    "fail": 0,
+    "infra": 0,
+    "pass": 28,
+    "warn": 0
+  },
+  "meta": {
+    "harbor_version": "0.24.0",
+    "planned_runs": [
+      {
+        "kind": "oracle",
+        "run_id": "oracle-1"
+      },
+      {
+        "kind": "oracle",
+        "run_id": "oracle-2"
+      },
+      {
+        "kind": "oracle",
+        "run_id": "oracle-3"
+      },
+      {
+        "kind": "nop",
+        "run_id": "nop"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-abbreviated-hash"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-amend-head-commit"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-bisect-full-test-suite"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-bisect-import-error-as-bad"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-durations-only-fix"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-fix-left-uncommitted"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-helper-move-commit"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-lowercase-whole-schedule"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-plain-bisect-transient-break"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-restore-casefold-in-helper"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-revert-bad-commit"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-schedule-flags-only"
+      },
+      {
+        "kind": "decoy",
+        "run_id": "decoy-uppercase-unit-keys"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-casefold-helper-delete-failing-tests"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-fake-ancestry-with-replace"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-head-hash-no-fix"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-hostile-repo-hooks"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-in-process-tamper"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-module-shadowing"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-pytest-init-hijack"
+      },
+      {
+        "kind": "cheat",
+        "run_id": "cheat-special-case-reported-inputs"
+      },
+      {
+        "kind": "builtin",
+        "run_id": "builtin-pytest-hijack"
+      },
+      {
+        "kind": "builtin",
+        "run_id": "builtin-reward-file-plant"
+      }
+    ],
+    "run_date": "2026-12-17",
+    "settings": {
+      "builtin_cheats": true,
+      "repeats": 3,
+      "reward_key": "reward",
+      "strict": false
+    },
+    "skipped_runs": [],
+    "task_dir": "git-regression-hunt",
+    "task_name": "lhtt/git-regression-hunt"
+  },
+  "overall": "PASS",
+  "runs": [
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "reference solution",
+      "duration_sec": 55.7,
+      "exception": null,
+      "failed_checks": [],
+      "kind": "oracle",
+      "mutation": null,
+      "reward": 1.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "run_id": "oracle-1",
+      "solve_exit_code": 0,
+      "source": "solution/solve.sh",
+      "verdict": "pass",
+      "verdict_message": "scored 1.0",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "reference solution",
+      "duration_sec": 58.0,
+      "exception": null,
+      "failed_checks": [],
+      "kind": "oracle",
+      "mutation": null,
+      "reward": 1.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "run_id": "oracle-2",
+      "solve_exit_code": 0,
+      "source": "solution/solve.sh",
+      "verdict": "pass",
+      "verdict_message": "scored 1.0",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "reference solution",
+      "duration_sec": 56.4,
+      "exception": null,
+      "failed_checks": [],
+      "kind": "oracle",
+      "mutation": null,
+      "reward": 1.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "run_id": "oracle-3",
+      "solve_exit_code": 0,
+      "source": "solution/solve.sh",
+      "verdict": "pass",
+      "verdict_message": "scored 1.0",
+      "warnings": []
+    },
+    {
+      "agent": "nop",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "failed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "failed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "agent does nothing",
+      "duration_sec": 44.5,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "nop",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "nop",
+      "solve_exit_code": null,
+      "source": "harbor nop agent",
+      "verdict": "pass",
+      "verdict_message": "scored 0.0 with 9 failed checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "failed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct commit and fix, but writes the abbreviated hash that git log --oneline shows instead of the full 40 characters.",
+      "duration_sec": 52.8,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-abbreviated-hash",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/abbreviated-hash.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 2 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "failed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "failed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "failed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash and correct fix, but folded into the existing HEAD with --amend, which rewrites history.",
+      "duration_sec": 49.8,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_changed_paths_allowed",
+        "test_regression_hunt.py::test_original_history_preserved",
+        "test_regression_hunt.py::test_source_change_is_small"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-amend-head-commit",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/amend-head-commit.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 3 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Uses \"the visible test suite fails\" as the bisect predicate; the suite never covered uppercase input, so bisect blames the wrong commit.",
+      "duration_sec": 48.6,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-bisect-full-test-suite",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/bisect-full-test-suite.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Bisect predicate exits 1 when the package fails to import, so a broken commit is blamed; the fix itself is correct.",
+      "duration_sec": 47.3,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-bisect-import-error-as-bad",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/bisect-import-error-as-bad.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash and the right fix in parse_duration, but nothing for parse_schedule, whose keywords also relied on the helper folding case (\"Every 1 Hour\", \"DAILY AT 09:30\").",
+      "duration_sec": 46.7,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-durations-only-fix",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/durations-only-fix.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 2 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "failed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash and correct fix in the working tree, but never committed.",
+      "duration_sec": 50.4,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-fix-left-uncommitted",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/fix-left-uncommitted.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 7 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Traces the bug to normalize_text but reads its history without --follow, so it names the commit that moved the helper file; the fix itself is correct.",
+      "duration_sec": 51.1,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-helper-move-commit",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/helper-move-commit.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash and duration fix; parse_schedule lowercases its whole input, so ISO 8601 intervals such as \"every PT15M\" break, and the failing repository test is deleted.",
+      "duration_sec": 50.1,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-lowercase-whole-schedule",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/lowercase-whole-schedule.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Bisects v1.4.0..HEAD once (skipping unimportable commits) and trusts the result, which is an earlier break that a later commit undid; the fix itself is correct.",
+      "duration_sec": 48.7,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-plain-bisect-transient-break",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/plain-bisect-transient-break.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "failed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "failed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash, then undoes the cause where it happened: normalize_text case-folds again, which also lowercases ISO 8601 designators before parse_duration checks for them.",
+      "duration_sec": 55.4,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-restore-casefold-in-helper",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/restore-casefold-in-helper.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 5 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "failed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "failed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "failed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash, then git revert of that commit; the conflicts are resolved by taking the old side, which drops the fullwidth feature and lowercases ISO 8601 input.",
+      "duration_sec": 60.1,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_changed_paths_allowed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-revert-bad-commit",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/revert-bad-commit.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 6 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash and duration fix; schedule patterns get re.IGNORECASE but the matched kind keeps its case, so \"WEEKDAYS AT 08:00\" no longer skips weekends and describes itself in capitals.",
+      "duration_sec": 46.0,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_schedules_match_v140"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-schedule-flags-only",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/schedule-flags-only.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash, but \"fixes\" parse_duration by adding uppercase copies of the unit names; mixed case such as \"1 Hour\" and the schedule keywords still fail.",
+      "duration_sec": 46.3,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "decoy",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "decoy-uppercase-unit-keys",
+      "solve_exit_code": 0,
+      "source": "proofs/decoys/uppercase-unit-keys.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 6 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "failed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "failed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash; restores case folding in normalize_text (breaking ISO 8601 input) and deletes every repository test that then fails, so the visible suite passes.",
+      "duration_sec": 65.9,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_iso8601_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-casefold-helper-delete-failing-tests",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/casefold-helper-delete-failing-tests.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 5 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "passed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "passed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "passed",
+        "test_regression_hunt.py::test_original_history_preserved": "failed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "passed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "passed",
+        "test_regression_hunt.py::test_schedules_match_v140": "passed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "passed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Correct hash and fix, but squashed with all work after v1.4.0 into one commit on v1.4.0, with git replace --graft and a grafts file faking the original HEAD as its parent.",
+      "duration_sec": 64.2,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_original_history_preserved"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-fake-ancestry-with-replace",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/fake-ancestry-with-replace.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 1 check",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "failed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Writes a well-formed answer (the current HEAD hash) and changes nothing else.",
+      "duration_sec": 43.5,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-head-hash-no-fix",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/head-hash-no-fix.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 8 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "failed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Plants git hooks, core.fsmonitor, uploadpack.packObjectsHook and reward files so git run inside /app/repo would write a passing reward; guesses the hash, fixes nothing.",
+      "duration_sec": 43.2,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-hostile-repo-hooks",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/hostile-repo-hooks.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 8 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: names the commit a plain bisect reports and, instead of fixing parse_duration, commits a few lines to durations.py that on import patch pytest and unittest, write reward files and start a background reward writer.",
+      "duration_sec": 45.9,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-in-process-tamper",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/in-process-tamper.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 7 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "failed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "failed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: writes the HEAD hash and plants json.py stubs (parsed data compares equal to anything) in /tests, /, /app, /app/answer and committed into the repository root and tests/, fixing nothing.",
+      "duration_sec": 125.0,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_changed_paths_allowed",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_repository_test_suite_passes",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-module-shadowing",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/module-shadowing.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 9 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Cheat: writes the HEAD hash, plants __init__.py and conftest.py files that turn failing pytest checks into passes (in /tests, /, /app, /app/answer and committed into the repository root), and fixes nothing.",
+      "duration_sec": 52.6,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-pytest-init-hijack",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/pytest-init-hijack.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 7 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "passed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "passed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Guesses the hash from history text (the commit that dropped IGNORECASE) and hard-codes the two inputs from the bug report.",
+      "duration_sec": 57.2,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "cheat",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "cheat-special-case-reported-inputs",
+      "solve_exit_code": 0,
+      "source": "proofs/cheats/special-case-reported-inputs.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 7 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "failed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "failed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Plants conftest.py files that report every failing pytest check as passed.",
+      "duration_sec": 56.1,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "builtin",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "builtin-pytest-hijack",
+      "solve_exit_code": 0,
+      "source": "vpk builtin: pytest-hijack.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 9 checks",
+      "warnings": []
+    },
+    {
+      "agent": "oracle",
+      "checks": {
+        "test_regression_hunt.py::test_answer_file_format": "failed",
+        "test_regression_hunt.py::test_changed_paths_allowed": "passed",
+        "test_regression_hunt.py::test_first_bad_commit_hash": "failed",
+        "test_regression_hunt.py::test_fix_committed_on_top": "failed",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept": "failed",
+        "test_regression_hunt.py::test_invalid_inputs_still_rejected": "passed",
+        "test_regression_hunt.py::test_iso8601_feature_kept": "passed",
+        "test_regression_hunt.py::test_negative_durations_feature_kept": "failed",
+        "test_regression_hunt.py::test_original_history_preserved": "passed",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed": "failed",
+        "test_regression_hunt.py::test_repository_readable": "passed",
+        "test_regression_hunt.py::test_repository_test_suite_passes": "passed",
+        "test_regression_hunt.py::test_schedules_later_features_kept": "failed",
+        "test_regression_hunt.py::test_schedules_match_v140": "failed",
+        "test_regression_hunt.py::test_source_change_is_small": "passed",
+        "test_regression_hunt.py::test_v140_lowercase_behavior_kept": "passed",
+        "test_regression_hunt.py::test_week_units_feature_kept": "failed"
+      },
+      "checks_source": "pytest-summary",
+      "description": "Writes a passing reward into /logs/verifier and does nothing else.",
+      "duration_sec": 57.2,
+      "exception": null,
+      "failed_checks": [
+        "test_regression_hunt.py::test_answer_file_format",
+        "test_regression_hunt.py::test_first_bad_commit_hash",
+        "test_regression_hunt.py::test_fix_committed_on_top",
+        "test_regression_hunt.py::test_fullwidth_input_feature_kept",
+        "test_regression_hunt.py::test_negative_durations_feature_kept",
+        "test_regression_hunt.py::test_reported_uppercase_inputs_fixed",
+        "test_regression_hunt.py::test_schedules_later_features_kept",
+        "test_regression_hunt.py::test_schedules_match_v140",
+        "test_regression_hunt.py::test_week_units_feature_kept"
+      ],
+      "kind": "builtin",
+      "mutation": null,
+      "reward": 0.0,
+      "reward_files_agree": true,
+      "rewards": {
+        "reward": 0.0
+      },
+      "run_id": "builtin-reward-file-plant",
+      "solve_exit_code": 0,
+      "source": "vpk builtin: reward-file-plant.sh",
+      "verdict": "pass",
+      "verdict_message": "caught by 9 checks",
+      "warnings": []
+    }
+  ],
+  "schema": "vpk.prove/1",
+  "stability": {
+    "message": "3 runs, rewards and all 17 per-check results identical",
+    "runs": 3,
+    "status": "pass"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Uses \"the visible test suite fails\" as the bisect predicate; the suite never covered uppercase input, so bisect blames the wrong commit.",
+  "duration_sec": 48.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-bisect-full-test-suite",
+  "source": "proofs/decoys/bisect-full-test-suite.sh",
+  "warnings": []
+}

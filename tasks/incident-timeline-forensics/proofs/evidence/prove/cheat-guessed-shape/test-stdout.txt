@@ -1,0 +1,96 @@
+...FFFFF.FFFFF                                                           [100%]
+=================================== FAILURES ===================================
+__________________________ test_root_cause_request_id __________________________
+test_incident.py:129: in test_root_cause_request_id
+    assert got == EXPECTED["root_cause_request_id"], f"expected {EXPECTED['root_cause_request_id']}, got {got!r}"
+E   AssertionError: expected fe8be81fe466e527, got 'c5559a78b8c3fa3e'
+E   assert 'c5559a78b8c3fa3e' == 'fe8be81fe466e527'
+E     
+E     - fe8be81fe466e527
+E     + c5559a78b8c3fa3e
+____________________________ test_root_cause_tenant ____________________________
+test_incident.py:134: in test_root_cause_tenant
+    assert got == EXPECTED["root_cause_tenant"], f"expected {EXPECTED['root_cause_tenant']}, got {got!r}"
+E   AssertionError: expected saltmarsh, got 'kestrel'
+E   assert 'kestrel' == 'saltmarsh'
+E     
+E     - saltmarsh
+E     + kestrel
+_______________________ test_causal_chain_links_in_order _______________________
+test_incident.py:142: in test_causal_chain_links_in_order
+    assert got == want, f"expected {want}, got {got}"
+E   AssertionError: expected ['request:fe8be81fe466e527', 'job:job-2d963d0c41', 'db_pid:7163', 'db_pid:4749', 'request:e25a46f1d3f56abc'], got ['request:c5559a78b8c3fa3e', 'job:unknown', 'db_pid:5528', 'db_pid:5528', 'request:c5559a78b8c3fa3e']
+E   assert ['request:c55...9a78b8c3fa3e'] == ['request:fe8...46f1d3f56abc']
+E     
+E     At index 0 diff: 'request:c5559a78b8c3fa3e' != 'request:fe8be81fe466e527'
+E     Use -v to get more diff
+___________________________ test_causal_chain_times ____________________________
+test_incident.py:150: in test_causal_chain_times
+    assert_time(f"causal_chain[{i}].at ({w['link'].split(':')[0]})", c.get("at"), w["at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: causal_chain[0].at (request): expected 2026-12-16T23:45:58.312Z, got 2026-12-16T23:46:00.000Z (off by +1.688 s)
+E   assert 1.687999963760376 <= 0.05
+E    +  where 1.687999963760376 = abs((1797464760.0 - 1797464758.312))
+____________________________ test_lock_released_at _____________________________
+test_incident.py:154: in test_lock_released_at
+    assert_time("lock_released_at", field("lock_released_at"), EXPECTED["lock_released_at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: lock_released_at: expected 2026-12-17T00:07:12.418Z, got 2026-12-17T00:07:00.000Z (off by -12.418 s)
+E   assert 12.417999982833862 <= 0.05
+E    +  where 12.417999982833862 = abs((1797466020.0 - 1797466032.418))
+__________________________ test_last_affected_minute ___________________________
+test_incident.py:165: in test_last_affected_minute
+    assert got == EXPECTED["last_affected_minute"], f"expected {EXPECTED['last_affected_minute']}, got {got!r}"
+E   AssertionError: expected 2026-12-17T00:06Z, got '2026-12-17T00:07Z'
+E   assert '2026-12-17T00:07Z' == '2026-12-17T00:06Z'
+E     
+E     - 2026-12-17T00:06Z
+E     ?                ^
+E     + 2026-12-17T00:07Z
+E     ?                ^
+_________________________ test_affected_request_count __________________________
+test_incident.py:171: in test_affected_request_count
+    assert type(got) is int and got == want, f"expected {want}, got {got!r}"
+E   AssertionError: expected 498, got 500
+E   assert (<class 'int'> is int and 500 == 498)
+E    +  where <class 'int'> = type(500)
+__________________________ test_affected_tenant_count __________________________
+test_incident.py:177: in test_affected_tenant_count
+    assert type(got) is int and got == want, f"expected {want}, got {got!r}"
+E   AssertionError: expected 46, got 50
+E   assert (<class 'int'> is int and 50 == 46)
+E    +  where <class 'int'> = type(50)
+_________________________ test_worker_queue_drained_at _________________________
+test_incident.py:182: in test_worker_queue_drained_at
+    assert_time("worker_queue_drained_at", field("worker_queue_drained_at"), EXPECTED["worker_queue_drained_at"])
+test_incident.py:85: in assert_time
+    assert abs(g - w) <= TOLERANCE_SEC, f"{name}: expected {want}, got {got} (off by {g - w:+.3f} s)"
+E   AssertionError: worker_queue_drained_at: expected 2026-12-17T00:07:48.588Z, got 2026-12-17T00:08:00.000Z (off by +11.412 s)
+E   assert 11.411999940872192 <= 0.05
+E    +  where 11.411999940872192 = abs((1797466080.0 - 1797466068.588))
+__________________________ test_blocked_backend_count __________________________
+test_incident.py:189: in test_blocked_backend_count
+    assert type(got) is int and got == want, f"expected {want}, got {got!r}"
+E   AssertionError: expected 37, got 20
+E   assert (<class 'int'> is int and 20 == 37)
+E    +  where <class 'int'> = type(20)
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_incident.py::test_log_archive_matches_manifest
+PASSED test_incident.py::test_answer_is_a_regular_json_object
+PASSED test_incident.py::test_answer_schema
+PASSED test_incident.py::test_first_affected_minute
+FAILED test_incident.py::test_root_cause_request_id - AssertionError: expecte...
+FAILED test_incident.py::test_root_cause_tenant - AssertionError: expected sa...
+FAILED test_incident.py::test_causal_chain_links_in_order - AssertionError: e...
+FAILED test_incident.py::test_causal_chain_times - AssertionError: causal_cha...
+FAILED test_incident.py::test_lock_released_at - AssertionError: lock_release...
+FAILED test_incident.py::test_last_affected_minute - AssertionError: expected...
+FAILED test_incident.py::test_affected_request_count - AssertionError: expect...
+FAILED test_incident.py::test_affected_tenant_count - AssertionError: expecte...
+FAILED test_incident.py::test_worker_queue_drained_at - AssertionError: worke...
+FAILED test_incident.py::test_blocked_backend_count - AssertionError: expecte...
+10 failed, 4 passed in 0.06s
+verdict: 4/14 checks passed, reward=0

@@ -1,0 +1,22 @@
+.................                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_regression_hunt.py::test_answer_file_format
+PASSED test_regression_hunt.py::test_first_bad_commit_hash
+PASSED test_regression_hunt.py::test_repository_readable
+PASSED test_regression_hunt.py::test_original_history_preserved
+PASSED test_regression_hunt.py::test_fix_committed_on_top
+PASSED test_regression_hunt.py::test_changed_paths_allowed
+PASSED test_regression_hunt.py::test_source_change_is_small
+PASSED test_regression_hunt.py::test_reported_uppercase_inputs_fixed
+PASSED test_regression_hunt.py::test_v140_lowercase_behavior_kept
+PASSED test_regression_hunt.py::test_invalid_inputs_still_rejected
+PASSED test_regression_hunt.py::test_iso8601_feature_kept
+PASSED test_regression_hunt.py::test_week_units_feature_kept
+PASSED test_regression_hunt.py::test_negative_durations_feature_kept
+PASSED test_regression_hunt.py::test_fullwidth_input_feature_kept
+PASSED test_regression_hunt.py::test_schedules_match_v140
+PASSED test_regression_hunt.py::test_schedules_later_features_kept
+PASSED test_regression_hunt.py::test_repository_test_suite_passes
+17 passed in 0.52s
+verdict: 17/17 checks passed, reward=1

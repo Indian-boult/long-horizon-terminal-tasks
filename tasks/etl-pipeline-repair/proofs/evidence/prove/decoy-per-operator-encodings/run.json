@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: hard-codes each operator's encoding from the first batches (cactusride Windows-1252, the others UTF-8 with an optional BOM) instead of reading the manifest, which misses cactusride's switch to UTF-8.",
+  "duration_sec": 40.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-per-operator-encodings",
+  "source": "proofs/decoys/per-operator-encodings.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "agent": "oracle",
+  "description": "Bisects v1.4.0..HEAD once (skipping unimportable commits) and trusts the result, which is an earlier break that a later commit undid; the fix itself is correct.",
+  "duration_sec": 48.7,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-plain-bisect-transient-break",
+  "source": "proofs/decoys/plain-bisect-transient-break.sh",
+  "warnings": []
+}

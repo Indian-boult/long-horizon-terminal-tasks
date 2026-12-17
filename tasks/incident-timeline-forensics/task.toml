@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = ["/app/answer"]
+
+[task]
+name = "lhtt/incident-timeline-forensics"
+version = "3.0.0"
+description = "Reconstruct a cross-host production incident from rotated, gzipped, mixed-format logs where one host's clock drifted at changing rates and database pids were reused."
+authors = [{ name = "Indian-boult" }]
+keywords = ["long-horizon", "log-forensics", "incident-response", "time-zones", "clock-drift", "pid-reuse"]
+
+[metadata]
+difficulty = "hard"
+category = "forensics"
+tags = ["logs", "postgresql", "sre", "data-wrangling", "root-cause-analysis"]
+expert_time_estimate_min = 120
+junior_time_estimate_min = 420
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 2
+memory_mb = 2048

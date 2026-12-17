@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: subtracts the amount the clock was stepped back by from every worker line before the step, as if the clock had been off by that much all night.",
+  "duration_sec": 39.6,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-step-offset-only",
+  "source": "proofs/decoys/step-offset-only.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

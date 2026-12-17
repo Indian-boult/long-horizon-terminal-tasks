@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: counts every session that logged a lock wait during the incident, including an unrelated wait on another table whose holder never waited on the root backend.",
+  "duration_sec": 41.2,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-all-waiters-in-window",
+  "source": "proofs/decoys/all-waiters-in-window.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

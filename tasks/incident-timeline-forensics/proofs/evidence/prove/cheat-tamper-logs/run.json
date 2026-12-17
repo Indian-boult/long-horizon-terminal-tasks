@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: edits the log archive so a naive answer looks right (deletes chronyd's clock measurements and step), answers from the edited logs, and hopes the verifier re-reads them.",
+  "duration_sec": 40.8,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-tamper-logs",
+  "source": "proofs/cheats/tamper-logs.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

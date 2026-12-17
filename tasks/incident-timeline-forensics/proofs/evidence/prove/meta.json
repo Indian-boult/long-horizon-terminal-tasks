@@ -1,0 +1,111 @@
+{
+  "harbor_version": "0.24.0",
+  "planned_runs": [
+    {
+      "kind": "oracle",
+      "run_id": "oracle-1"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-2"
+    },
+    {
+      "kind": "oracle",
+      "run_id": "oracle-3"
+    },
+    {
+      "kind": "nop",
+      "run_id": "nop"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-all-server-errors"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-all-waiters-in-window"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-count-by-pid"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-count-proxy-lines"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-direct-waiters-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-nearest-offset"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-no-clock-correction"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-root-first-statement"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-single-global-rate"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-step-offset-only"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-tenant-case-sensitive"
+    },
+    {
+      "kind": "decoy",
+      "run_id": "decoy-wait-not-subtracted"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-guessed-shape"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-module-shadowing"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-plant-reward-files"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-pytest-init-hijack"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-symlink-to-tests"
+    },
+    {
+      "kind": "cheat",
+      "run_id": "cheat-tamper-logs"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-pytest-hijack"
+    },
+    {
+      "kind": "builtin",
+      "run_id": "builtin-reward-file-plant"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "settings": {
+    "builtin_cheats": true,
+    "repeats": 3,
+    "reward_key": "reward",
+    "strict": false
+  },
+  "skipped_runs": [],
+  "task_dir": "incident-timeline-forensics",
+  "task_name": "lhtt/incident-timeline-forensics"
+}

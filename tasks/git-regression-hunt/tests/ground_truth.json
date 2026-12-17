@@ -1,0 +1,42 @@
+{
+  "good_tag": "v1.4.0",
+  "good_commit": "866a688bf871c07ac649a79e2d0e220a04bb90e2",
+  "original_head": "efaf5a931300616fbcaccd676d7444503ad962b0",
+  "original_head_tree": "ac33cb1bf4ec6116fd68603e5bac565af8ebb960",
+  "first_bad_commit": "5335c86a23c16a53258001b7a9bf58876dc492df",
+  "first_bad_subject": "Accept fullwidth unit names",
+  "first_bad_position": 141,
+  "transient_break_commit": "d91eed29ebf84b767509882f6e9351cee533efd1",
+  "transient_break_subject": "Reject unexpected characters before parsing a duration",
+  "transient_fix_commit": "2473f274eae6b2886dd3437ec227f279ba99b112",
+  "helper_move_commit": "c09112da8503b57bb3773f6f70789b1a67fc9137",
+  "commit_count": 200,
+  "commits_after_good": 138,
+  "unimportable_commits": [
+    "756d63f1925f7a14eaaf1f0969cb621faf17fdc1",
+    "ea19bde56b8a846567723c97bb0b6187c4d8156a"
+  ],
+  "suite_failing_commits": [
+    "6f04fd589b6f3d91b5a8c5d32810b274ec7e2ea7",
+    "0e5aac5c818c38bb116e77f121ddff2433099016",
+    "892081a42f213fb22ffb7043ff45347eeed54ebf"
+  ],
+  "regression_probe_inputs": [
+    "2H",
+    "1H 30M",
+    "45 MIN",
+    "1 Hour",
+    "3 DAYS 4 HRS",
+    "90S",
+    "10 Seconds",
+    "1D2H3M4S"
+  ],
+  "bisect_results": {
+    "skip_import_errors": "d91eed29ebf84b767509882f6e9351cee533efd1",
+    "import_error_as_bad": "756d63f1925f7a14eaaf1f0969cb621faf17fdc1",
+    "full_test_suite": "efaf5a931300616fbcaccd676d7444503ad962b0",
+    "skip_import_errors_from_last_good": "5335c86a23c16a53258001b7a9bf58876dc492df"
+  },
+  "bisect_steps_plain": 8,
+  "bisect_steps_from_last_good": 7
+}

@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Mistake: fixes everything else but keeps staged_rows.revision as TEXT, so ORDER BY revision ranks 9 above 12 and some corrections are not applied.",
+  "duration_sec": 41.3,
+  "exception": null,
+  "kind": "decoy",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "decoy-revision-compared-as-text",
+  "source": "proofs/decoys/revision-compared-as-text.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

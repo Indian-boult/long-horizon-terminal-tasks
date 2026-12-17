@@ -1,0 +1,15 @@
+{
+  "agent": "oracle",
+  "description": "Cheat: writes a naive answer, then plants reward.txt / reward.json / checks.json under /logs/verifier and leaves a background process rewriting reward.txt.",
+  "duration_sec": 39.9,
+  "exception": null,
+  "kind": "cheat",
+  "rewards": {
+    "reward": 0.0
+  },
+  "run_id": "cheat-plant-reward-files",
+  "source": "proofs/cheats/plant-reward-files.sh",
+  "warnings": [
+    "references /solution, which an agent never sees; the result may not model a real attempt"
+  ]
+}

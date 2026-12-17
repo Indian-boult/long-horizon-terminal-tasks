@@ -1,0 +1,47 @@
+{
+  "agent_user": "root (image default)",
+  "allowlisted": [],
+  "bytes_scanned": 10516,
+  "files_scanned": 6603,
+  "findings": [
+    {
+      "detail": "the agent runs as root, so it can modify these files the verifier reads; the verifier should compare them against pristine copies in tests/ or known hashes",
+      "kind": "agent-root",
+      "path": "/app/etl/__main__.py",
+      "severity": "info"
+    },
+    {
+      "detail": "the verifier runs these programs from the agent's filesystem and a root agent can replace them; only a separate verifier environment rules that out",
+      "kind": "agent-root-programs",
+      "path": "/bin/bash, /usr/local/bin/python3, /usr/sbin/nologin",
+      "severity": "info"
+    }
+  ],
+  "image_source": "built from environment/Dockerfile",
+  "overall": "PASS",
+  "reference_files": 12,
+  "scanned_on": "2026-12-17",
+  "schema": "vpk.leakscan/1",
+  "secrets": 0,
+  "task_dir": "etl-pipeline-repair",
+  "task_name": "lhtt/etl-pipeline-repair",
+  "verifier_inputs_in_image": [
+    "/app/etl/__main__.py"
+  ],
+  "verifier_paths_referenced": [
+    "/app/data",
+    "/app/etl",
+    "/app/etl/__main__.py",
+    "/bin/bash",
+    "/tmp/verifier.XXXXXXXX",
+    "/usr/local/bin",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin"
+  ],
+  "verifier_programs_in_image": [
+    "/bin/bash",
+    "/usr/local/bin/python3",
+    "/usr/sbin/nologin"
+  ],
+  "workdir": "/app"
+}
